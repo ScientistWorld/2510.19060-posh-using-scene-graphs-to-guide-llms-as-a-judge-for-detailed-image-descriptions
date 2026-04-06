@@ -9,16 +9,16 @@
 #   - Container is built (environment/container.sif)
 #   - Data and models are downloaded (via scripts/download.sh)
 #   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
 
 set -e
-
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+mkdir -p checkpoints/cache logs
+
+echo "=== Running baseline (SPICE) ==="
+bash scripts/baseline.sh spice
+
+echo "=== Running POSH method ==="
+bash scripts/method.sh
+
+echo "=== Full reproduction complete ==="

@@ -1,30 +1,40 @@
 #!/bin/bash
 # Evaluation script — the standard way to evaluate work in this environment.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+# This script evaluates methods on the DOCENT benchmark and writes scores.json.
+# It is self-contained and uses code in eval/.
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
+# OUTPUT CONTRACT: writes scoring/scores.json
 #
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
+# Usage:
+#   ./evaluate.sh <experiment> [options]
+#     experiment: coarse_docent | granular_docent | all
 
 set -e
-
 cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+EXPERIMENT=${1:-all}
+
+if [ "$EXPERIMENT" == "coarse_docent" ] || [ "$EXPERIMENT" == "all" ]; then
+    echo "=== Evaluating on DOCENT coarse ==="
+    python eval/evaluate_posh.py \
+        --experiment coarse_docent \
+        --cache-dir /home/user/checkpoints/cache \
+        --gpu-memory-utilization 0.9 \
+        --verbosity quiet \
+        2>&1 | tee /home/user/logs/posh_coarse.log
+fi
+
+if [ "$EXPERIMENT" == "granular_docent" ] || [ "$EXPERIMENT" == "all" ]; then
+    echo "=== Evaluating on DOCENT granular ==="
+    python eval/evaluate_posh.py \
+        --experiment granular_docent \
+        --cache-dir /home/user/checkpoints/cache \
+        --gpu-memory-utilization 0.9 \
+        --verbosity quiet \
+        2>&1 | tee /home/user/logs/posh_granular.log
+fi
+
+echo "=== Evaluation complete ==="

@@ -1,20 +1,31 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
+# Job script for POSH reproduction.
 #
 # This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
 #   - GPU(s) available
-#   - No internet access
+#   - Workspace mounted at /home/user
 #
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
+# Run coarse and granular evaluations.
 
 set -e
-
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+mkdir -p checkpoints/cache logs scoring
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+echo "=== POSH Coarse Evaluation on DOCENT ==="
+python eval/evaluate_posh.py \
+    --experiment coarse_docent \
+    --cache-dir checkpoints/cache \
+    --gpu-memory-utilization 0.9 \
+    --verbosity quiet \
+    2>&1 | tee logs/posh_coarse.log
+
+echo "=== POSH Granular Evaluation on DOCENT ==="
+python eval/evaluate_posh.py \
+    --experiment granular_docent \
+    --cache-dir checkpoints/cache \
+    --gpu-memory-utilization 0.9 \
+    --verbosity quiet \
+    2>&1 | tee logs/posh_granular.log
+
+echo "=== All evaluations complete ==="

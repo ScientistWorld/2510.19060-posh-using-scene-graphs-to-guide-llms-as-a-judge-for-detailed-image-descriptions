@@ -1,30 +1,72 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
+# Download all data and models needed for POSH reproduction.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
-#
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# Estimated total download size: ~35 GB
+#   - Qwen3-14B model: ~28 GB
+#   - Maverick coref model: ~500 MB
+#   - DOCENT datasets: ~500 MB
+#   - spaCy model: ~500 MB
+#   - CapArena: ~5 GB (images)
 
 set -e
-
 cd "$(dirname "$0")"
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+# Qwen3-14B (QA scorer)
+if [ ! -d "/home/user/checkpoints/Qwen3-14B" ]; then
+    echo "Downloading Qwen3-14B..."
+    python3 -c "
+from huggingface_hub import snapshot_download
+snapshot_download('Qwen/Qwen3-14B', local_dir='/home/user/checkpoints/Qwen3-14B', tqdm_class=None)
+"
+    echo "Done."
+else
+    echo "Qwen3-14B already exists, skipping."
+fi
+
+# Maverick coreference resolution model
+if [ ! -d "/home/user/checkpoints/maverick-mes-ontonotes" ]; then
+    echo "Downloading Maverick coref model..."
+    python3 -c "
+from huggingface_hub import snapshot_download
+snapshot_download('sapienzanlp/maverick-mes-ontonotes', local_dir='/home/user/checkpoints/maverick-mes-ontonotes', tqdm_class=None)
+"
+    echo "Done."
+else
+    echo "Maverick already exists, skipping."
+fi
+
+# DOCENT datasets from HuggingFace
+if [ ! -d "/home/user/data/docent-eval-coarse" ]; then
+    echo "Downloading DOCENT coarse judgments..."
+    python3 -c "
+from huggingface_hub import snapshot_download
+snapshot_download('amitha/docent-eval-coarse', local_dir='/home/user/data/docent-eval-coarse', repo_type='dataset', tqdm_class=None)
+"
+    echo "Done."
+else
+    echo "DOCENT coarse already exists, skipping."
+fi
+
+if [ ! -d "/home/user/data/docent-eval-granular" ]; then
+    echo "Downloading DOCENT granular judgments..."
+    python3 -c "
+from huggingface_hub import snapshot_download
+snapshot_download('amitha/docent-eval-granular', local_dir='/home/user/data/docent-eval-granular', repo_type='dataset', tqdm_class=None)
+"
+    echo "Done."
+else
+    echo "DOCENT granular already exists, skipping."
+fi
+
+if [ ! -d "/home/user/data/docent" ]; then
+    echo "Downloading DOCENT benchmark..."
+    python3 -c "
+from huggingface_hub import snapshot_download
+snapshot_download('amitha/docent', local_dir='/home/user/data/docent', repo_type='dataset', tqdm_class=None)
+"
+    echo "Done."
+else
+    echo "DOCENT already exists, skipping."
+fi
+
+echo "All downloads complete."

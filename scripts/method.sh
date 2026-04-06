@@ -1,14 +1,18 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
+# Run the paper's proposed method (POSH).
 #
 # Usage:
 #   bash scripts/method.sh
 
 set -e
-
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+echo "Running POSH evaluation on DOCENT..."
+
+# Run coarse evaluation
+bash scripts/evaluate.sh coarse_docent
+
+# Run granular evaluation
+bash scripts/evaluate.sh granular_docent
+
+echo "POSH evaluation complete."
