@@ -4,4 +4,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Granular evaluation ready. Fixed Python import structure, verified package paths, DOCENT data loaded. Next: GPU job to run full POSH pipeline."
+notes: "GPU job: POSH granular_docent evaluation on 300 DOCENT examples. Uses Qwen3-14B + Maverick from local checkpoints. First test of the full pipeline."
