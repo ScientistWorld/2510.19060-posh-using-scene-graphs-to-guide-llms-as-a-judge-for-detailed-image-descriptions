@@ -1,3 +1,4 @@
+# Cache-bust: force rebuild - 20260407-2200
 Bootstrap: library
 From: library://apptainer/nvidia/cuda:12.4.0-runtime-ubuntu22.04
 
