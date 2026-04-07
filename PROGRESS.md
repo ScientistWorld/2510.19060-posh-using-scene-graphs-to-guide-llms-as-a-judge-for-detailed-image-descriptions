@@ -1,37 +1,35 @@
 # Progress
 
 ## What Works
-
-<!-- What has been successfully reproduced so far. -->
+- POSH method implementation (method/posh/): scene graph extraction with spaCy + Maverick coreference, QA scoring with Qwen3-14B via vLLM, coarse/granular aggregation
+- Full evaluation pipeline (eval/evaluate_posh.py): granular F1 and coarse correlation metrics
+- Baseline evaluation (eval/evaluate_baseline.py): BLEU, ROUGE-L
+- All Python packages installed to /dev/shm/pylib (root filesystem is 64MB)
+- Models downloaded: Qwen3-14B (28GB), Maverick coreference
+- DOCENT data loaded: 300 granular + 600 coarse pairwise judgments as parquet files
+- GPU job submitted for granular_docent evaluation
 
 ## Results
+Not yet available — waiting for GPU job results.
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+Paper targets:
+- Granular: POSH 0.580 mistakes F1, 0.680 omissions F1
+- Coarse DOCENT: POSH 60.7% acc, 0.519 Spearman (mistakes), 0.581 Spearman (omissions), 0.599 Spearman (overall)
+- Coarse CapArena: POSH 0.931 Spearman, 0.796 Kendall
 
 ## Remaining
-
-<!-- What still needs to be done to reach higher milestones. -->
+1. Wait for granular_docent GPU job results
+2. Run coarse_docent evaluation
+3. Optionally run coarse_caparena (requires downloading CapArena images)
+4. Generate scoring/scores.json
+5. Compare reproduced numbers against reference.json
+6. Run validate.py --compare
 
 ## Issues
-
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Root filesystem is only 64MB — all packages installed to /dev/shm/pylib tmpfs
+- Background install tasks that tried /usr/local failed (no space) — manual install to /dev/shm/pylib succeeded
+- spacy.require_gpu() called unconditionally in POSH — will only work on GPU nodes
 
 ## Deviations from Paper
-
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
+None yet — using paper's exact method, models, and datasets. No scale reductions applied.
 
