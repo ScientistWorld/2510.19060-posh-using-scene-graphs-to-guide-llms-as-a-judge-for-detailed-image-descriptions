@@ -1,5 +1,5 @@
-Bootstrap: docker-archive
-From: https://github.com/NVIDIA/container-images/releases/download/cuda-12.4.0-runtime-ubuntu22.04/cuda-12.4.0-runtime-ubuntu22.04.sif
+Bootstrap: docker
+From: docker://docker.io/nvidia/cuda:12.4.0-runtime-ubuntu22.04
 
 %post
     apt-get update && apt-get install -y --no-install-recommends \
