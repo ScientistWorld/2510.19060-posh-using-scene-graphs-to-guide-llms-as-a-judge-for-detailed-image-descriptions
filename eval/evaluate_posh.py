@@ -21,7 +21,7 @@ from scipy.stats import spearmanr, kendalltau
 from sklearn.metrics import accuracy_score, f1_score
 
 # Add method/ to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'method'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from posh.posh import PoSh
 

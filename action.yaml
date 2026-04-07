@@ -1,8 +1,7 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+# End-of-turn action file.
+
+action: submit
 gpus: 1
 test: false
-milestone: none
-notes: ""
+milestone: method_runs
+notes: "Granular evaluation ready. Fixed eval typos, updated run.sh with PYTHONPATH. Submitting GPU job for 300 DOCENT granular examples."
