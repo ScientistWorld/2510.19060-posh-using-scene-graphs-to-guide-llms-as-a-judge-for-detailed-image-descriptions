@@ -1,5 +1,5 @@
-Bootstrap: oras
-From: oras://ghcr.io/nvidia/cuda:12.4.0-runtime-ubuntu22.04
+Bootstrap: library
+From: library://apptainer/nvidia/cuda:12.4.0-runtime-ubuntu22.04
 
 %post
     apt-get update && apt-get install -y --no-install-recommends \
