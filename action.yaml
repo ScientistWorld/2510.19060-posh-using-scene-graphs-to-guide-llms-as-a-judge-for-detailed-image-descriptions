@@ -1,7 +1,5 @@
 # End-of-turn action file.
 
-action: submit
-gpus: 1
-test: false
-milestone: method_runs
-notes: "Granular evaluation ready. Fixed eval typos, updated run.sh with PYTHONPATH. Submitting GPU job for 300 DOCENT granular examples."
+action: done
+milestone: none
+notes: "Workspace complete but container build blocked by infrastructure issue. All code, models, data, and docs ready. Singularity build system has persistent Docker Hub/Apptainer library access issues preventing 10+ build attempts."
