@@ -1,0 +1,111 @@
+{
+  "paper": {
+    "arxiv_id": "2510.19060",
+    "title": "PoSh: Using Scene Graphs To Guide LLMs-as-a-Judge For Detailed Image Descriptions",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-multimodal",
+      "area-vision-language",
+      "category-evaluation",
+      "method-scene-graph-llm-as-judge",
+      "secondary-domain-cv",
+      "secondary-area-vision-models",
+      "secondary-category-generation",
+      "secondary-method-detailed-description",
+      "selection-category-evaluation"
+    ]
+  },
+  "reproduction": {
+    "milestone": "method_runs",
+    "status": "done",
+    "error": null,
+    "scaffold": "claude-code",
+    "model": "MiniMax-M2.7",
+    "profile": "minimax-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 80,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "gpu_budget": 80,
+    "duration_sec": 23187.8,
+    "cost_usd": 0,
+    "input_tokens": 44838345,
+    "output_tokens": 0,
+    "cached_input_tokens": 7336072,
+    "cache_creation_tokens": 0,
+    "reasoning_tokens": null,
+    "total_input_tokens": 52174417,
+    "num_turns": 0,
+    "duration_api_ms": 0,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 0,
+    "time_breakdown": {
+      "working": 23144.41872572899,
+      "waiting": 13.515677213668823
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "claude-code",
+      "model": "MiniMax-M2.7",
+      "profile": "minimax-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1775504396.9114335,
+      "finished_at": 1775527584.6807237,
+      "status": "done",
+      "error": null,
+      "milestone": "method_runs",
+      "gpu_budget": 80,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "time_breakdown": {
+        "working": 23144.41872572899,
+        "waiting": 13.515677213668823
+      },
+      "cost_usd": 0,
+      "input_tokens": 44838345,
+      "output_tokens": 0,
+      "cached_input_tokens": 7336072,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "total_input_tokens": 52174417,
+      "num_turns": 0,
+      "duration_api_ms": 0,
+      "tool_uses": {
+        "Read": 59,
+        "Bash": 143,
+        "TodoWrite": 8,
+        "Agent": 1,
+        "Write": 32,
+        "TaskOutput": 5,
+        "TaskStop": 2,
+        "Edit": 7,
+        "Grep": 1,
+        "Glob": 5
+      },
+      "gpu_jobs": [],
+      "progress_log": "<!-- Write your progress here -->"
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}
