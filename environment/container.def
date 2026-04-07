@@ -1,5 +1,5 @@
-Bootstrap: docker
-From: https://docker.io/nvidia/cuda:12.4.0-runtime-ubuntu22.04
+Bootstrap: library
+From: docker.io/nvidia/cuda:12.4.0-runtime-ubuntu22.04
 
 %post
     apt-get update && apt-get install -y --no-install-recommends \
