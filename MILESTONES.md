@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -12,3 +12,8 @@
 - Fixed typos in eval/evaluate_posh.py (spearmanr→spearmanr, kendalltau→kendalltau, etc.)
 - Fixed run.sh PYTHONPATH configuration
 - Updated action.yaml to submit GPU job
+
+### [2026-04-07 21:40] - method_runs (restored after audit)
+- Audit completed: implementation is real, evaluation is honest, deliverables complete
+- Restored milestone to `method_runs` - GPU job submitted and pending
+- Waiting for granular DOCENT evaluation results
