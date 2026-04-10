@@ -1,5 +1,8 @@
-# End-of-turn action file.
-
-action: done
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
 milestone: none
-notes: "Workspace complete but container build blocked by infrastructure issue. All code, models, data, and docs ready. Singularity build system has persistent Docker Hub/Apptainer library access issues preventing 10+ build attempts."
+notes: ""
