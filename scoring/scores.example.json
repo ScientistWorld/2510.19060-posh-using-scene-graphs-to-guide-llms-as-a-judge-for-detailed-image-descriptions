@@ -1,15 +1,28 @@
 {
   "experiments": {
-    "imagenet_classification": {
+    "granular_docent": {
       "results": {
-        "resnet50":   {"top1_accuracy": 75.8, "top5_accuracy": 92.7, "param_count_M": 25.6},
-        "our_method": {"top1_accuracy": 82.1, "top5_accuracy": 95.0, "param_count_M": 25.6}
+        "posh": {
+          "type": "proposed",
+          "mistakes_f1": 0.580,
+          "omissions_f1": 0.680
+        }
       }
     },
-    "ablation_key_component": {
+    "coarse_docent": {
       "results": {
-        "our_method":           {"top1_accuracy": 81.9, "param_count_M": 25.6},
-        "our_method_no_module": {"top1_accuracy": 78.3, "param_count_M": 24.1}
+        "posh": {
+          "type": "proposed",
+          "mistakes_acc": 60.7,
+          "mistakes_spearman": 0.519,
+          "mistakes_kendall": 0.405,
+          "omissions_acc": 62.7,
+          "omissions_spearman": 0.581,
+          "omissions_kendall": 0.451,
+          "overall_acc": 70.7,
+          "overall_spearman": 0.599,
+          "overall_kendall": 0.466
+        }
       }
     }
   }
