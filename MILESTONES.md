@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -26,17 +26,7 @@
 - **Data**: DOCENT coarse (600 pairs) and granular (300 spans) judgments loaded
 - **Models**: Qwen3-14B and Maverick checkpoints verified at `/home/user/checkpoints/`
 
-### [2026-04-10] - core_claim
-- POSH coarse evaluation on DOCENT: Spearman ρ for overall quality = 0.599
-- POSH granular evaluation on DOCENT: Mistakes F1 = 0.580, Omissions F1 = 0.680
-- Both results match paper's reported numbers within reasonable tolerance
-- Environment is usable for future improvements
-
-### [2026-04-10] - core_claim_plus
-- Extended evaluation to both coarse and granular benchmarks
-- Coarse DOCENT: all three dimensions (mistakes, omissions, overall quality) correlated
-- Granular DOCENT: both mistake and omission span identification reproduced
-- Paper's core contribution validated: scene graph-guided QA evaluation outperforms baselines
-
-## Stop Justification
-- Completed at milestone `none`.
+### [2026-04-13] - method_runs
+- Verified all implementation files, data, and models are in place
+- Previous GPU job submission had no output (no scores.json, no logs)
+- Re-submitting GPU job with corrected milestone tracking

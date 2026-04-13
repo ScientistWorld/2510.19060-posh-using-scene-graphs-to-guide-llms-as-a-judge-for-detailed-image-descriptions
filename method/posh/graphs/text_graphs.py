@@ -25,7 +25,7 @@ CoreferenceResult = TypedDict(
 class SceneGraphExtractor:
     def __init__(
         self,
-        spacy_model_name: str = "en_core_web_trf",
+        spacy_model_name: str = "/home/user/checkpoints/en_core_web_trf",
         coref_model_name: str = "/home/user/checkpoints/maverick-mes-ontonotes",
         parse_batch_size: int = 32,
         cache_dir: str = None,

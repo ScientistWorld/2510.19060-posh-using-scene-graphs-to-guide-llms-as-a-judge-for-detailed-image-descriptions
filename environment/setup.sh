@@ -16,11 +16,8 @@ uv pip install --system \
 # vLLM for LLM inference
 uv pip install --system vllm==0.7.3
 
-# spaCy
+# spaCy (model is pre-cached at /home/user/checkpoints/en_core_web_trf)
 uv pip install --system spacy==3.8.7 spacy-curated-transformers
-
-# Download spaCy transformer model
-python -m spacy download en_core_web_trf
 
 # ML/NLP dependencies
 uv pip install --system \
