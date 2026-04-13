@@ -313,6 +313,5 @@ Evaluates robustness on web imagery (3,361 images, 5,599 judged pairs).
 
 **Current: none**
 
-## Progress Log
-
 ## Stop Justification
+- Completed at milestone `none`.

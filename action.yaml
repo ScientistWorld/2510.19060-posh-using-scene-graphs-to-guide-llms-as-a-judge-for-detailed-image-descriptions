@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
 test: false
-milestone: none
-notes: ""
+milestone: method_runs
+notes: "POSH GPU job: evaluate coarse_docent (600 pairs) + granular_docent (300 spans) using Qwen3-14B scene graph QA scoring. Expected: Spearman ~0.60 overall quality, F1 ~0.58 mistakes / ~0.68 omissions."

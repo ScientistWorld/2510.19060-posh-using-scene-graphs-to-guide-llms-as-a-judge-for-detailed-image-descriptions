@@ -39,3 +39,4 @@
 - Paper's core contribution validated: scene graph-guided QA evaluation outperforms baselines
 
 ## Stop Justification
+- Completed at milestone `none`.
