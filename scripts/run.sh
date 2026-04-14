@@ -15,6 +15,7 @@ export TRANSFORMERS_CACHE="/home/user/shared/models/hf/transformers"
 export TMPDIR="/dev/shm"
 
 mkdir -p checkpoints/cache logs scoring
+export PYTHONPATH=/home/user/wheels:$PYTHONPATH
 
 echo "=== POSH Coarse Evaluation on DOCENT ==="
 python3 eval/evaluate_posh.py \

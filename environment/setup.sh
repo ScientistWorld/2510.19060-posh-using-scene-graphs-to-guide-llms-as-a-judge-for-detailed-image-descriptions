@@ -1,45 +1,35 @@
 #!/bin/bash
-# Install Python packages into the container overlay.
-#
-# This script runs inside the container with a persistent overlay.
-# Changes persist across job submissions without rebuilding the container.
+# Install Python packages using uv.
+# CRITICAL: /opt/wheels is read-only on the overlay! Use /home/user/wheels instead.
+# PYTHONPATH is set in container.def to find packages there.
 
 set -e
 
-# Core ML dependencies
-uv pip install --system \
-    torch==2.5.1 \
-    torchvision==0.20.1 \
-    torchaudio==2.5.1 \
-    --index-url https://download.pytorch.org/whl/cu124
+WHEELS="/home/user/wheels"
+mkdir -p "$WHEELS"
 
-# vLLM for LLM inference
-uv pip install --system vllm==0.7.3
-
-# spaCy (model is pre-cached at /home/user/checkpoints/en_core_web_trf)
-uv pip install --system spacy==3.8.7 spacy-curated-transformers
-
-# ML/NLP dependencies
-uv pip install --system \
-    transformers==4.48.0 \
+# Install all packages to /home/user/wheels (the writable workspace mount)
+uv pip install --system --target "$WHEELS" \
+    vllm \
+    spacy==3.8.7 \
+    spacy-curated-transformers \
+    transformers \
     sentencepiece \
-    sentence-transformers \
-    scikit-learn \
-    scipy \
     pandas \
-    numpy==1.26.4 \
+    scipy \
+    scikit-learn \
+    "numpy<2.0" \
     tqdm \
     intervaltree \
     ordered-set \
     more-itertools \
-    tabulate \
     datasets \
     huggingface-hub \
     accelerate \
-    pyarrow
+    maverick-coref \
+    hydra-core \
+    "protobuf<4" \
+    jsonlines \
+    nltk
 
-# Maverick coreference
-uv pip install --system maverick-coref
-
-# Hydra and other dependencies
-uv pip install --system hydra-core pytorch-lightning==2.6.1 protobuf==3.20 jsonlines nltk
+echo "Installation complete to $WHEELS"
