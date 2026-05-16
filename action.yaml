@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Simplified to /home/user/wheels everywhere: setup.sh -> /home/user/wheels, PYTHONPATH=/home/user/wheels in container.def %environment and run.sh. Removed /opt/wheels complexity."
+notes: "Adding debug to run.sh: check wheels count and PYTHONPATH before evaluation. This will show if packages are installed and if PYTHONPATH is set correctly."
