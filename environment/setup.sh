@@ -1,14 +1,12 @@
 #!/bin/bash
-# Install Python packages using uv.
-# CRITICAL: /opt/wheels is read-only on the overlay! Use /home/user/wheels instead.
-# PYTHONPATH is set in container.def to find packages there.
+# Install Python packages to /opt/wheels (persistent overlay mount).
+# PYTHONPATH=/opt/wheels is set in container.def %environment.
 
 set -e
 
-WHEELS="/home/user/wheels"
+WHEELS="/opt/wheels"
 mkdir -p "$WHEELS"
 
-# Install all packages to /home/user/wheels (the writable workspace mount)
 uv pip install --system --target "$WHEELS" \
     vllm \
     spacy==3.8.7 \
@@ -23,7 +21,6 @@ uv pip install --system --target "$WHEELS" \
     intervaltree \
     ordered-set \
     more-itertools \
-    datasets \
     huggingface-hub \
     accelerate \
     maverick-coref \

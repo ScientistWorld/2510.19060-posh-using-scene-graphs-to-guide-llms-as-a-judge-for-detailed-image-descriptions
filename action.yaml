@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Removed pip installs from container.def. Setup.sh now handles all Python packages at job startup with uv -> /home/user/wheels. PYTHONPATH updated in run.sh."
+notes: "Container.def cleaned to apt-only. setup.sh handles all pip -> /opt/wheels via uv (overlay persistent). scikit-learn Cython bug in %post fixed by moving to setup.sh."
