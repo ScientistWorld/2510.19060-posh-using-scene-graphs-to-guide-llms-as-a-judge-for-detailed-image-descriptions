@@ -4,7 +4,7 @@
 # This runs inside the compute container with:
 #   - GPU(s) available
 #   - Workspace mounted at /home/user
-#   - All packages installed via setup.sh
+#   - All packages pre-installed in /home/user/wheels via login-node setup
 
 set -e
 cd /home/user
@@ -15,19 +15,9 @@ export TRANSFORMERS_CACHE="/home/user/shared/models/hf/transformers"
 export TMPDIR="/dev/shm"
 
 mkdir -p checkpoints/cache logs scoring
-
-# Source setup.sh if wheels is empty
-if [ -z "$(ls -A /home/user/wheels 2>/dev/null)" ]; then
-    echo "=== Installing packages via setup.sh ==="
-    bash /home/user/environment/setup.sh 2>&1 || echo "setup.sh FAILED"
-fi
-
 export PYTHONPATH="/home/user/wheels:$PYTHONPATH"
 
-# Debug: check what we got
-echo "=== Wheels check ==="
-echo "count: $(ls /home/user/wheels 2>/dev/null | wc -l)"
-python3 -c "import sys; print('PYTHONPATH:', sys.path)"
+echo "=== Wheels ready: $(ls /home/user/wheels | wc -l) packages ==="
 
 echo "=== POSH Coarse Evaluation on DOCENT ==="
 python3 eval/evaluate_posh.py \

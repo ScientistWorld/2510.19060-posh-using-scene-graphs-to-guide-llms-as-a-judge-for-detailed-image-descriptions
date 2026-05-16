@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Adding debug to run.sh: check wheels count and PYTHONPATH before evaluation. This will show if packages are installed and if PYTHONPATH is set correctly."
+notes: "Packages pre-installed to /home/user/wheels on login node (389 packages). Removed runtime install check from run.sh. Packages will be available via bind mount."
