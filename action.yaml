@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Simplified container.def: removed CUDA toolkit apt install (was failing, vLLM bundles its own CUDA). Fixed setup.sh: /home/user/wheels instead of /opt/wheels."
+notes: "Removed pip installs from container.def. Setup.sh now handles all Python packages at job startup with uv -> /home/user/wheels. PYTHONPATH updated in run.sh."

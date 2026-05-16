@@ -25,3 +25,4 @@ From: ubuntu:22.04
 %environment
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
+    export PYTHONPATH=/opt/wheels:$PYTHONPATH
