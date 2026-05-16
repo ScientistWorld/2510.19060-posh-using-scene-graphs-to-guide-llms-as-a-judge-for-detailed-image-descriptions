@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Packages pre-installed to /home/user/wheels on login node (389 packages). Removed runtime install check from run.sh. Packages will be available via bind mount."
+notes: "Reinstalled packages with --python /usr/bin/python3 flag to match container Python 3.10. Verified imports work."
