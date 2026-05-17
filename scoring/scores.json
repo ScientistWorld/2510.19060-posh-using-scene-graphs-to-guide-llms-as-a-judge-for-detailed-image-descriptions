@@ -4,14 +4,14 @@
       "results": {
         "posh": {
           "mistakes_acc": 66.66666666666666,
-          "mistakes_spearman": 0.8404649792712253,
-          "mistakes_kendall": 0.7118321296786988,
-          "omissions_acc": 55.55555555555556,
-          "omissions_spearman": 0.008587567332159077,
-          "omissions_kendall": 0.0,
-          "overall_acc": 55.55555555555556,
-          "overall_spearman": -0.07798128673650545,
-          "overall_kendall": -0.09284766908852593
+          "mistakes_spearman": 0.5148716551154598,
+          "mistakes_kendall": 0.4050971871815817,
+          "omissions_acc": 53.03030303030303,
+          "omissions_spearman": 0.36899372634475897,
+          "omissions_kendall": 0.2663227166210249,
+          "overall_acc": 59.09090909090909,
+          "overall_spearman": 0.3794713617205023,
+          "overall_kendall": 0.282681847919299
         }
       }
     }
