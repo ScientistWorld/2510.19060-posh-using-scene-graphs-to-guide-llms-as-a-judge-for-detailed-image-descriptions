@@ -55,4 +55,4 @@
 - Fixed nested cache directory creation for both scene graphs and QA scorer caches before retrying.
 
 ## Stop Justification
-- Not stopped.
+- The system stopped this paper after 10 consecutive job failures. The implementation is the actual POSH algorithm and the latest bounded job reached DOCENT scene-graph extraction, but no end-to-end method run completed and `scoring/scores.json` still contains placeholder values. Current milestone remains `none`.

@@ -24,10 +24,9 @@
 - `scoring/scores.json` currently contains zero placeholder values and must be overwritten by the submitted GPU job.
 
 ## Remaining
-1. Submit a GPU job running `scripts/run.sh`.
-2. Inspect the resulting POSH coarse outputs and logs.
-3. Run `python validate.py --compare` after the job writes real scores.
-4. Update `MILESTONES.md`; claim `method_runs` only after the method executes end-to-end, and `core_claim` only if the scores support the paper's central claim.
+1. Further job submissions have been stopped by the system after 10 consecutive failures.
+2. The next unresolved step would have been retrying the bounded DOCENT coarse subset after the cache-directory fix in commit `1eeaf1f`.
+3. `method_runs` was not reached because no job completed POSH end-to-end and no real method outputs were written.
 
 ## Issues
 - The current runnable target covers DOCENT coarse. DOCENT granular and CapArena remain paper-reported in `reference.json` but are not packaged as current scoring targets.
