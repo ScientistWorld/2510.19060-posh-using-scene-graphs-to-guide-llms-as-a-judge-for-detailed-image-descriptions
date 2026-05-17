@@ -20,7 +20,9 @@ coreference handling logic.
 
 ## Data
 The scientist must evaluate on the provided DOCENT coarse test set
-(`/home/user/data/docent-eval-coarse/`). The 600 coarse pairwise judgments
+(`/home/user/data/downloads/docent-eval-coarse/` after `scripts/download.sh`;
+this workspace may also contain a local cache at `/home/user/data/docent-eval-coarse/`).
+The 600 coarse pairwise judgments
 are the held-out test split and must not be used for any tuning, prompt
 engineering, or threshold selection.
 For CapArena robustness testing, the scientist must use the provided

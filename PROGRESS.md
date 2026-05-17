@@ -3,6 +3,7 @@
 ## What Works
 - Re-audit on 2026-05-17 05:11 confirmed the existing POSH reproduction remains at `core_claim`; the method code implements scene-graph-guided Qwen3-14B QA and the evaluator reads method outputs rather than rerunning the method.
 - DOCENT coarse loaders now support both the portable fresh-clone download path (`data/downloads/docent-eval-coarse`) and this workspace's local cache path (`data/docent-eval-coarse`).
+- `scripts/run.sh` now regenerates POSH DOCENT coarse outputs via `scripts/method.sh` before running the full, visible-train, and held-out-test evaluators.
 - Continuing-agent audit on 2026-05-17 restored the milestone from the reset `method_runs` assumption to `core_claim` after checking the method code, evaluator separation, documentation, scores, and validation output.
 - The paper's POSH algorithm is implemented under `method/posh/`: text scene graph extraction with spaCy + Maverick coreference, scene-graph component QA with Qwen3-14B through vLLM, granular precision/recall scores, and coarse precision/recall/F1 aggregation.
 - DOCENT coarse and granular parquet files are present locally under `data/`.
@@ -54,6 +55,7 @@
 - Continuing-agent audit on 2026-05-17 found the implementation is a real POSH reproduction and the evaluation boundary is method-independent. It also fixed reference scene-graph caching and made QA cache writes robust against missing directories before resubmission.
 - A follow-up audit fixed local dependency fallbacks in `scripts/evaluate.sh` and `scripts/baseline.sh`, so both wrappers run standalone in the current login environment as well as in the packaged container.
 - The 05:11 re-audit added dataset path fallbacks and reran the full, train-slice, and held-out test-slice evaluators plus `validate.py --compare`; all checks passed.
+- The final packaging pass updated `scripts/run.sh` so future submitted jobs run the method rather than only scoring cached outputs, and aligned the data-path constraint documentation with `scripts/download.sh`.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.

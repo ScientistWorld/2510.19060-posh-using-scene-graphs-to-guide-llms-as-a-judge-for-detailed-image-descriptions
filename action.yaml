@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Core POSH DOCENT coarse reproduction is complete and validated; added dataset path fallbacks and reran full/train/test evaluators plus validate.py --compare."
+notes: "Core POSH DOCENT coarse reproduction is complete and validated; run.sh now regenerates POSH outputs before full/train/test evaluation."
