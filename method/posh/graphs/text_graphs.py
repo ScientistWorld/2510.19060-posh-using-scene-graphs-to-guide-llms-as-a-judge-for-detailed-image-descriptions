@@ -29,7 +29,7 @@ def load_trusted_maverick_checkpoint(coref_model_name: str) -> Maverick:
     original_load = torch.load
 
     def trusted_load(*args, **kwargs):
-        kwargs.setdefault("weights_only", False)
+        kwargs["weights_only"] = False
         return original_load(*args, **kwargs)
 
     torch.load = trusted_load

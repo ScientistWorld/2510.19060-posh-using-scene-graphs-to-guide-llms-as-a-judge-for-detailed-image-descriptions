@@ -34,5 +34,9 @@
 - Reviewed failed job `4ff516ea-4c5`: POSH reached Maverick coreference model loading, then failed on PyTorch 2.6 `weights_only=True` checkpoint loading.
 - Patched Maverick loading to use trusted full checkpoint deserialization for the local downloaded model.
 
+### [2026-05-17 02:31] - none
+- Reviewed failed job `1a90e220-a4e`: the trusted checkpoint patch ran but did not override Lightning's `weights_only=None` argument.
+- Changed the patch to force `weights_only=False` unconditionally for the local Maverick checkpoint load.
+
 ## Stop Justification
 - Not stopped.

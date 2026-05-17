@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry POSH DOCENT coarse after patching trusted Maverick checkpoint loading for PyTorch 2.6 weights_only behavior."
+notes: "Retry POSH DOCENT coarse after forcing weights_only=False for trusted Maverick checkpoint loading under PyTorch 2.6."
