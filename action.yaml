@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Label-stratified DOCENT coarse 50/50 train/test split; 12 train metrics and 12 test metrics for posh; method sets match and train/test are non-identical with primary overall_spearman 0.565 train vs 0.636 test. No nulls or paper-agreement metrics."
+notes: "Packaged fresh-clone downloads: public curl/HF fetches sync to data/downloads and code paths now read those locations."
