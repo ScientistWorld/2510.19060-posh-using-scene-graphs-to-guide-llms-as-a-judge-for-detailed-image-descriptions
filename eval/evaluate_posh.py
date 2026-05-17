@@ -177,8 +177,6 @@ def build_scores(args: argparse.Namespace) -> dict:
                     "overall_acc": float(coarse["overall_quality_accuracy"]),
                     "overall_spearman": float(coarse["overall_quality_spearman"]),
                     "overall_kendall": float(coarse["overall_quality_kendall"]),
-                    "n_pairwise_rows": float(coarse["n_pairwise_rows"]),
-                    "n_scored_outputs": float(coarse["n_scored_outputs"]),
                 }
             }
         }

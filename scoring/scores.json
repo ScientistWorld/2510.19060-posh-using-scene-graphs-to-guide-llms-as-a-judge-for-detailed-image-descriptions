@@ -11,9 +11,7 @@
           "omissions_kendall": 0.0,
           "overall_acc": 55.55555555555556,
           "overall_spearman": -0.07798128673650545,
-          "overall_kendall": -0.09284766908852593,
-          "n_pairwise_rows": 9.0,
-          "n_scored_outputs": 7.0
+          "overall_kendall": -0.09284766908852593
         }
       }
     }

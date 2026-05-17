@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -63,5 +63,10 @@
 - Re-audited the continuing workspace: `method/` implements POSH rather than a surrogate, `eval/` reads method outputs without importing `method/`, and current `scores.json` honestly marks the run as uncompleted.
 - Fixed two cache robustness issues before retrying: reference scene graphs are now cached under references instead of generations, and QA granular-score cache writes create their target directory at write time.
 - Resubmitting the bounded DOCENT coarse run. Current milestone remains `none` until the compute job produces real POSH outputs and scores.
+
+### [2026-05-17 05:02] - method_runs
+- Job `b7b57eca-961` completed with exit code 0 and ran the actual POSH pipeline end-to-end on a bounded DOCENT coarse subset.
+- The run wrote 7 per-description POSH scores and evaluated 9 covered pairwise rows. This is enough for `method_runs`, but the tiny subset does not support the core claim because omissions and overall correlations are weak.
+- Fixed the evaluator output contract by removing diagnostic counts from `scoring/scores.json`, then prepared a larger 64-row DOCENT coarse run to seek a stable core-claim result.
 
 ## Stop Justification

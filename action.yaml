@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Continuing-agent audit found real POSH implementation and honest unrun scores. Retry bounded DOCENT coarse POSH run after cache robustness fixes."
+milestone: method_runs
+notes: "POSH now runs end-to-end on an 8-row DOCENT coarse subset but does not support core claim yet. Run a larger 64-row subset for stabler omission and overall correlations."

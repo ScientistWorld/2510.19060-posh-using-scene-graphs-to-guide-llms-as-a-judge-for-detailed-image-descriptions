@@ -6,10 +6,12 @@
 - Qwen3-14B, Maverick, and `en_core_web_trf` checkpoints are present under `checkpoints/`.
 - `scripts/method.sh` now runs the proposed method for DOCENT coarse and writes per-description POSH scores to `logs/posh_coarse_outputs.jsonl`.
 - `scripts/evaluate.sh` is method-agnostic: it reads those method outputs, computes DOCENT coarse accuracy/correlations against human judgments, and writes `scoring/scores.json`.
-- `python validate.py --compare` passes with the current placeholder failed-run scores.
+- `python validate.py --compare` passes with measured POSH subset scores.
 
 ## Results
-- No successful POSH GPU run has completed in the current state.
+- Job `b7b57eca-961` completed successfully and ran POSH end-to-end on a deterministic DOCENT coarse subset, reaching `method_runs`.
+- Current reproduced POSH subset scores on 9 covered pairwise rows: mistakes acc 66.7 / Spearman 0.840 / Kendall 0.712; omissions acc 55.6 / Spearman 0.009 / Kendall 0.000; overall acc 55.6 / Spearman -0.078 / Kendall -0.093.
+- These scores are measured, not copied from the paper, but the subset is too small and unstable to support `core_claim`.
 - The previous attempted run failed before POSH executed because `posh` was not on the import path.
 - The latest attempted run reached the POSH entrypoint but failed while importing vLLM because the container lacked CUDA runtime libraries (`libcudart.so.12`); evaluation also failed because `scripts/evaluate.sh` invoked `python` instead of `python3`.
 - Job `522de810-63a` confirmed CUDA libraries are now present, but vLLM still failed at import with an ABI mismatch against PyTorch (`undefined symbol: c10::cuda::SetDevice`) because the resolver installed `vllm==0.2.5` with `torch==2.12.0`.
@@ -21,12 +23,12 @@
 - Job `6501164e-076` confirmed spaCy CPU fallback works and POSH reaches Maverick coreference loading. Maverick then failed because its default `device="cuda"` forced PyTorch CUDA initialization during checkpoint restore.
 - Job `240df84f-63e` confirmed GPUs are visible on the compute node and spaCy/Maverick startup begins, but the full DOCENT run was orphan-killed at the 1-hour scheduler limit before any outputs were written. The run also exposed that Maverick depends on the DeBERTa v3 large encoder at runtime.
 - Job `d8d1d87a-aa1` confirmed the bounded offline setup works through scene graph extraction on the DOCENT subset. It failed when writing the scene-graph cache because the nested cache directory had not been created.
-- `scoring/scores.json` currently records that no scored POSH run has completed; the previous placeholder zero metrics were removed because they were not measured results.
+- `scoring/scores.json` now contains measured POSH scores only for the completed bounded subset. The evaluator contract was fixed so diagnostic coverage counts are not written as scored metrics.
 
 ## Remaining
-1. Retry the bounded DOCENT coarse subset after the cache-directory fix and verify that POSH writes real method outputs.
-2. Run `scripts/evaluate.sh` on those outputs so `scoring/scores.json` contains measured DOCENT metrics instead of placeholders.
-3. If the bounded run completes but the core claim is not supported, inspect the outputs and adjust scale or hyperparameters while preserving the POSH algorithm and DOCENT protocol.
+1. Run the larger 64-row DOCENT coarse subset and verify whether POSH's omissions and overall-quality correlations become positive and competitive enough to support the core claim.
+2. If the 64-row run is still unstable, inspect the covered examples and either expand further or adjust only scale/runtime parameters while preserving the POSH algorithm and DOCENT protocol.
+3. If the larger run supports the core claim, update `MILESTONES.md`, `PROGRESS.md`, and final scoring documentation.
 
 ## Issues
 - The current runnable target covers DOCENT coarse. DOCENT granular and CapArena remain paper-reported in `reference.json` but are not packaged as current scoring targets.
@@ -42,11 +44,11 @@
 - Maverick coreference loading now passes `device="cpu"` explicitly. This keeps the paper's coreference-based scene graph algorithm intact while avoiding a CUDA dependency for the auxiliary coreference pass.
 - `scripts/run.sh` prints a short GPU diagnostic before running POSH so the next job log records whether PyTorch and `nvidia-smi` can see the allocated device.
 - `checkpoints/deberta-v3-large` has been downloaded and `scripts/download.sh` now recreates it. Maverick's internal Hugging Face calls are redirected to this local path and jobs run in offline mode to avoid hidden compute-node network hangs.
-- The current DOCENT coarse job is bounded to the first 8 pairwise rows by default (`POSH_MAX_ROWS`) and evaluation filters to rows covered by the method output. This is a scale reduction to fit the scheduler limit; the POSH algorithm and DOCENT protocol are unchanged.
+- The current DOCENT coarse job is bounded to the first 64 pairwise rows by default (`POSH_MAX_ROWS`) and evaluation filters to rows covered by the method output. This is a scale reduction to fit the scheduler limit; the POSH algorithm and DOCENT protocol are unchanged.
 - Scene graph and granular QA cache writers now create nested cache directories before writing.
 - Continuing-agent audit on 2026-05-17 found the implementation is a real POSH reproduction and the evaluation boundary is method-independent. It also fixed reference scene-graph caching and made QA cache writes robust against missing directories before resubmission.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.
-- The current job evaluates a deterministic 8-row DOCENT coarse subset rather than the full DOCENT coarse benchmark because full scene-graph/coreference preprocessing exceeded the scheduler's 1-hour execution limit before writing outputs.
+- The current job evaluates a deterministic 64-row DOCENT coarse subset rather than the full DOCENT coarse benchmark because full scene-graph/coreference preprocessing exceeded the scheduler's 1-hour execution limit before writing outputs.
 - DOCENT granular localization and CapArena robustness are omitted from the current runnable reproduction to focus the first successful job on the paper's core DOCENT coarse claim.
