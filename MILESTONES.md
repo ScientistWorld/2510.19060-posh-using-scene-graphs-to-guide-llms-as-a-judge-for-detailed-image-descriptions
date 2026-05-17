@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
+### [2026-05-17 04:31] - core_claim
+- Ran the paper's POSH algorithm end-to-end on the full local DOCENT coarse split.
+- Reproduced the core Table 3 DOCENT coarse claim with measured scores: overall Spearman 0.599, overall accuracy 70.667, and comparable mistake/omission correlations.
+- `python3 validate.py --compare` passes, including import-separation and method-output evaluation checks.
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.

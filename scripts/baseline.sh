@@ -13,7 +13,8 @@ BASELINE=${1:-bleu}
 
 if [ "$BASELINE" == "bleu" ]; then
     echo "=== Evaluating BLEU-like baseline on DOCENT coarse ==="
-    python eval/evaluate_baseline.py --metric bleu 2>&1 | tee /home/user/logs/bleu_baseline.log
+    mkdir -p /home/user/logs
+    python3 eval/evaluate_baseline.py --metric bleu 2>&1 | tee /home/user/logs/bleu_baseline.log
 else
     echo "Unknown baseline: $BASELINE" >&2
     exit 2
