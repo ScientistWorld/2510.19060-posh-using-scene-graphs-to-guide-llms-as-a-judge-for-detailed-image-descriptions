@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Run split DOCENT coarse scoring: scripts/evaluate_train.sh all followed by scripts/evaluate_test.sh all against existing logs/posh_coarse_outputs.jsonl."
+notes: "Label-stratified DOCENT coarse 50/50 train/test split; 12 train metrics and 12 test metrics for posh; method sets match and train/test are non-identical with primary overall_spearman 0.565 train vs 0.636 test. No nulls or paper-agreement metrics."
