@@ -15,7 +15,7 @@ export TRANSFORMERS_CACHE="/home/user/shared/models/hf/transformers"
 export TMPDIR="/dev/shm"
 
 mkdir -p checkpoints/cache logs scoring
-export PYTHONPATH="/home/user/wheels:$PYTHONPATH"
+export PYTHONPATH="/home/user/wheels:/home/user/method:$PYTHONPATH"
 
 echo "=== /home/user/wheels contents ==="
 ls /home/user/wheels/ | head -20
