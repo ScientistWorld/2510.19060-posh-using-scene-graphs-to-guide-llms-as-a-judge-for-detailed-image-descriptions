@@ -15,6 +15,10 @@ cd /home/user
 
 mkdir -p logs scoring checkpoints/cache
 
+if ! python3 -c "import pandas, scipy, sklearn" >/dev/null 2>&1 && [ -d /home/user/wheels ]; then
+    export PYTHONPATH="/home/user/wheels:${PYTHONPATH:-}"
+fi
+
 EXPERIMENT=${1:-all}
 
 echo "=== Writing scoring/scores.json ==="

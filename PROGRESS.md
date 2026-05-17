@@ -7,6 +7,7 @@
 - `scripts/method.sh` now runs the proposed method for DOCENT coarse and writes per-description POSH scores to `logs/posh_coarse_outputs.jsonl`.
 - `scripts/evaluate.sh` is method-agnostic: it reads those method outputs, computes DOCENT coarse accuracy/correlations against human judgments, and writes `scoring/scores.json`.
 - `python validate.py --compare` passes with measured full DOCENT coarse POSH scores.
+- Continuing-agent audit reran `scripts/evaluate.sh coarse_docent`, `scripts/baseline.sh bleu`, and `python3 validate.py --compare` successfully.
 
 ## Results
 - Job `b7b57eca-961` completed successfully and ran POSH end-to-end on a deterministic DOCENT coarse subset, reaching `method_runs`.
@@ -48,6 +49,7 @@
 - The completed DOCENT coarse job used `POSH_MAX_ROWS=all`, i.e. the full local DOCENT coarse split. `scripts/method.sh` still accepts numeric `POSH_MAX_ROWS` values for bounded retries.
 - Scene graph and granular QA cache writers now create nested cache directories before writing.
 - Continuing-agent audit on 2026-05-17 found the implementation is a real POSH reproduction and the evaluation boundary is method-independent. It also fixed reference scene-graph caching and made QA cache writes robust against missing directories before resubmission.
+- A follow-up audit fixed local dependency fallbacks in `scripts/evaluate.sh` and `scripts/baseline.sh`, so both wrappers run standalone in the current login environment as well as in the packaged container.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.
