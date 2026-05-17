@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-17 05:11] - core_claim
+- Re-audited the existing POSH reproduction with parallel paper/workspace checks and confirmed it implements the paper algorithm rather than a surrogate.
+- Added DOCENT coarse loader fallbacks so method and evaluation scripts read `data/downloads/docent-eval-coarse` after fresh downloads and the existing local `data/docent-eval-coarse` cache in this workspace.
+- Re-ran `bash scripts/evaluate.sh coarse_docent`, `bash scripts/evaluate_train.sh all && bash scripts/evaluate_test.sh all`, and `python3 validate.py --compare`; all passed with the same reproduced POSH DOCENT coarse scores.
+
 ### [2026-05-17 04:40] - core_claim
 - Continuing-agent audit reset the starting assumption to `method_runs` and re-checked the implementation, evaluator boundary, documentation, and recorded scores.
 - Confirmed the implementation is the paper's POSH computation rather than a surrogate: spaCy/Maverick scene graphs, Qwen3-14B graph-component QA, granular score caching, and coarse precision/recall/F1 aggregation.

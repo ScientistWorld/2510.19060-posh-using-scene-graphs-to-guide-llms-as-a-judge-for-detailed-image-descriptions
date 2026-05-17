@@ -69,6 +69,8 @@ DOCENT_LABELS = [
 def load_docent_coarse():
     """Load DOCENT coarse judgments from local parquet files."""
     base = '/home/user/data/downloads/docent-eval-coarse/data'
+    if not os.path.exists(base):
+        base = '/home/user/data/docent-eval-coarse/data'
     dfs = []
     for f in sorted(os.listdir(base)):
         if f.endswith('.parquet'):

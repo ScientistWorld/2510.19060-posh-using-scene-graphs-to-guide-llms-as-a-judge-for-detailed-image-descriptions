@@ -23,6 +23,8 @@ from posh.posh import PoSh
 
 def load_docent_coarse() -> pd.DataFrame:
     base = WORKSPACE / "data" / "downloads" / "docent-eval-coarse" / "data"
+    if not base.exists():
+        base = WORKSPACE / "data" / "docent-eval-coarse" / "data"
     return pd.concat(
         [pd.read_parquet(path) for path in sorted(base.glob("*.parquet"))],
         ignore_index=True,

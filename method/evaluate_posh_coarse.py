@@ -28,7 +28,10 @@ DOCENT_2_BETTER = 2
 # https://github.com/njucckevin/CapArena?tab=readme-ov-file#reproduce-paper-results
 
 CAPARENA_PATH = "corpora/caparena/caparena_annots_eval.json"
-DOCENT_COARSE_PATH = "/home/user/data/downloads/docent-eval-coarse/data"
+if Path("/home/user/data/downloads/docent-eval-coarse/data").exists():
+    DOCENT_COARSE_PATH = "/home/user/data/downloads/docent-eval-coarse/data"
+else:
+    DOCENT_COARSE_PATH = "/home/user/data/docent-eval-coarse/data"
 
 
 def load_coarse_benchmark(benchmark_name, subset):

@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Packaged fresh-clone downloads: public curl/HF fetches sync to data/downloads and code paths now read those locations."
+notes: "Core POSH DOCENT coarse reproduction is complete and validated; added dataset path fallbacks and reran full/train/test evaluators plus validate.py --compare."
