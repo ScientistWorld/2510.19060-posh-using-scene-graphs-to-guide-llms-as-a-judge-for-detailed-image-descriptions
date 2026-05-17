@@ -1,6 +1,8 @@
 # Progress
 
 ## What Works
+- Final packaging pass on 2026-05-17 05:26 hardened the gym interface: `scripts/evaluate.sh` now discovers any `*_coarse_outputs.jsonl` method artifact, enforces full output coverage by default, and can be pinned with `COARSE_OUTPUTS_GLOB` for official POSH-only scoring.
+- A lightweight `baseline/overlap_coarse.py` diagnostic baseline now writes the same per-description JSONL artifact contract and is runnable through `scripts/baseline.sh overlap`.
 - Final verification on 2026-05-17 05:17 confirmed the workspace is ready for gym use at `core_claim`: method-agnostic docs were cleaned, full-run balanced accuracy is now emitted for all nonzero scoring metrics, and full/train/test evaluation plus validation pass.
 - Re-audit on 2026-05-17 05:11 confirmed the existing POSH reproduction remains at `core_claim`; the method code implements scene-graph-guided Qwen3-14B QA and the evaluator reads method outputs rather than rerunning the method.
 - DOCENT coarse loaders now support both the portable fresh-clone download path (`data/downloads/docent-eval-coarse`) and this workspace's local cache path (`data/docent-eval-coarse`).
@@ -20,6 +22,7 @@
 - Job `b84e2844-60c` completed successfully on the full DOCENT coarse split and wrote 400 per-description POSH scores.
 - Current reproduced POSH full DOCENT coarse scores on all 600 pairwise judgments: mistakes acc 60.667 / Spearman 0.515 / Kendall 0.402; omissions acc 61.667 / Spearman 0.579 / Kendall 0.450; overall acc 70.667 / Spearman 0.599 / Kendall 0.466.
 - Final verification additionally reports balanced accuracies for scored class-balance constraints: mistakes 51.714, omissions 53.271, overall 54.662.
+- The overlap diagnostic baseline runs through the standard artifact interface and scores below POSH on DOCENT coarse: mistakes acc 40.333 / Spearman 0.270; omissions acc 57.667 / Spearman 0.518; overall acc 58.333 / Spearman 0.469.
 - These scores are measured, not copied from the paper. They reproduce the paper's reported POSH Table 3 values closely enough to support `core_claim`.
 - The previous attempted run failed before POSH executed because `posh` was not on the import path.
 - The latest attempted run reached the POSH entrypoint but failed while importing vLLM because the container lacked CUDA runtime libraries (`libcudart.so.12`); evaluation also failed because `scripts/evaluate.sh` invoked `python` instead of `python3`.
@@ -58,6 +61,7 @@
 - A follow-up audit fixed local dependency fallbacks in `scripts/evaluate.sh` and `scripts/baseline.sh`, so both wrappers run standalone in the current login environment as well as in the packaged container.
 - The 05:11 re-audit added dataset path fallbacks and reran the full, train-slice, and held-out test-slice evaluators plus `validate.py --compare`; all checks passed.
 - The final packaging pass updated `scripts/run.sh` so future submitted jobs run the method rather than only scoring cached outputs, and aligned the data-path constraint documentation with `scripts/download.sh`.
+- The reusable full evaluator now infers method names from artifact filenames, rejects missing coverage by default, and avoids hardcoding POSH. `scripts/method.sh` and `scripts/run.sh` pin the glob to POSH artifacts when writing official reproduction scores so diagnostic baseline artifacts cannot pollute milestone validation.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.

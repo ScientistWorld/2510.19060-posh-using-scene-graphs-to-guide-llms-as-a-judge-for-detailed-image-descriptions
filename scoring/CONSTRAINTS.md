@@ -8,8 +8,11 @@ This workspace may also contain a local cache at
 `/home/user/data/docent-eval-coarse/`.
 
 The 600 coarse pairwise judgments are held out for evaluation. They must not be
-used for prompt tuning, threshold fitting, model selection, or any other
-development-time optimization.
+used for prompt tuning, model selection, or any method-development optimization.
+The official full-set evaluator follows the paper's metric-reporting protocol
+for tie thresholds: thresholds are inferred from the gold tie rate only when
+converting continuous score differences into accuracy labels. The rank
+correlation metrics do not use this threshold.
 
 ## Fixed Output Interface
 

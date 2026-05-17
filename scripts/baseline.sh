@@ -1,7 +1,7 @@
 #!/bin/bash
 # Run baseline methods from the paper.
 #
-# Baselines: simple BLEU-like word-overlap baseline
+# Baselines: simple unigram-overlap baseline
 #
 # Usage:
 #   bash scripts/baseline.sh [bleu]
@@ -11,13 +11,17 @@ cd /home/user
 
 BASELINE=${1:-bleu}
 
-if [ "$BASELINE" == "bleu" ]; then
-    echo "=== Evaluating BLEU-like baseline on DOCENT coarse ==="
+if [ "$BASELINE" == "bleu" ] || [ "$BASELINE" == "overlap" ]; then
+    echo "=== Running unigram-overlap baseline on DOCENT coarse ==="
     mkdir -p /home/user/logs
     if ! python3 -c "import pandas, scipy, sklearn" >/dev/null 2>&1 && [ -d /home/user/wheels ]; then
         export PYTHONPATH="/home/user/wheels:${PYTHONPATH:-}"
     fi
-    python3 eval/evaluate_baseline.py --metric bleu 2>&1 | tee /home/user/logs/bleu_baseline.log
+    python3 baseline/overlap_coarse.py \
+        --output /home/user/logs/overlap_coarse_outputs.jsonl \
+        2>&1 | tee /home/user/logs/overlap_baseline.log
+    COARSE_OUTPUTS_GLOB=/home/user/logs/overlap_coarse_outputs.jsonl \
+        bash scripts/evaluate.sh coarse_docent
 else
     echo "Unknown baseline: $BASELINE" >&2
     exit 2

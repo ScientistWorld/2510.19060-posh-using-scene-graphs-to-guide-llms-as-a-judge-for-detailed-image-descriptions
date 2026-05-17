@@ -1,13 +1,12 @@
 #!/bin/bash
 # Download all data and models needed for POSH reproduction.
 #
-# Estimated total download size: ~37 GB
+# Estimated total download size: ~32 GB
 #   - Qwen3-14B model: ~28 GB
 #   - Maverick coref model: ~500 MB
 #   - DeBERTa v3 large encoder for Maverick: ~1.4 GB
 #   - DOCENT datasets: ~500 MB
 #   - spaCy transformer model: ~436 MB
-#   - CapArena: ~5 GB (images)
 
 set -e
 cd /home/user

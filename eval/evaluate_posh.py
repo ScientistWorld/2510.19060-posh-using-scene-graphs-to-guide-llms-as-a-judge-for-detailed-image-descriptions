@@ -5,6 +5,7 @@ This module does not import method code.  It reads per-description POSH scores
 written by method/run_posh.py and computes the reusable benchmark metrics.
 """
 import argparse
+import glob
 import json
 import math
 from collections import Counter, defaultdict
@@ -54,16 +55,46 @@ def load_posh_coarse_outputs(path: Path) -> dict[tuple[str, str], dict[str, floa
     return scores
 
 
-def evaluate_coarse_docent(output_path: Path) -> dict[str, float]:
+def method_name_from_path(path: Path) -> str:
+    stem = path.stem
+    for suffix in ("_coarse_outputs", "_outputs"):
+        if stem.endswith(suffix):
+            stem = stem[: -len(suffix)]
+            break
+    if stem.endswith("_coarse"):
+        stem = stem[: -len("_coarse")]
+    return stem
+
+
+def discover_output_files(pattern: str) -> dict[str, Path]:
+    paths = sorted(Path(p) for p in glob.glob(pattern))
+    if not paths:
+        raise FileNotFoundError(f"No method output files matched {pattern!r}")
+
+    discovered = {}
+    for path in paths:
+        method_name = method_name_from_path(path)
+        if method_name in discovered:
+            raise ValueError(
+                f"Multiple output files map to method {method_name!r}: "
+                f"{discovered[method_name]} and {path}"
+            )
+        discovered[method_name] = path
+    return discovered
+
+
+def evaluate_coarse_docent(output_path: Path, min_coverage: float) -> dict[str, float]:
     coarse_df = load_docent_coarse()
     scores = load_posh_coarse_outputs(output_path)
     pairwise_rankings = []
+    missing = 0
 
     for _, row in coarse_df.iterrows():
         if (
             (row["model1_generation"], row["reference"]) not in scores
             or (row["model2_generation"], row["reference"]) not in scores
         ):
+            missing += 1
             continue
 
         pairwise_rankings.append(
@@ -79,6 +110,13 @@ def evaluate_coarse_docent(output_path: Path) -> dict[str, float]:
 
     if not pairwise_rankings:
         raise ValueError(f"No DOCENT coarse rows are covered by {output_path}")
+    coverage = len(pairwise_rankings) / len(coarse_df)
+    if coverage < min_coverage:
+        raise ValueError(
+            f"{output_path} covers {len(pairwise_rankings)}/{len(coarse_df)} "
+            f"DOCENT coarse rows ({coverage:.3f}), below required {min_coverage:.3f}; "
+            f"{missing} rows were missing at least one generation/reference score"
+        )
 
     tie_counts = Counter()
     score_differences = defaultdict(list)
@@ -169,24 +207,26 @@ def evaluate_coarse_docent(output_path: Path) -> dict[str, float]:
 def build_scores(args: argparse.Namespace) -> dict:
     scores = {"experiments": {}}
     if args.experiment in {"coarse_docent", "all"}:
-        coarse = evaluate_coarse_docent(Path(args.coarse_outputs))
-        scores["experiments"]["coarse_docent"] = {
-            "results": {
-                "posh": {
-                    "mistakes_acc": float(coarse["mistakes_accuracy"]),
-                    "mistakes_balanced_acc": float(coarse["mistakes_balanced_accuracy"]),
-                    "mistakes_spearman": float(coarse["mistakes_spearman"]),
-                    "mistakes_kendall": float(coarse["mistakes_kendall"]),
-                    "omissions_acc": float(coarse["omissions_accuracy"]),
-                    "omissions_balanced_acc": float(coarse["omissions_balanced_accuracy"]),
-                    "omissions_spearman": float(coarse["omissions_spearman"]),
-                    "omissions_kendall": float(coarse["omissions_kendall"]),
-                    "overall_acc": float(coarse["overall_quality_accuracy"]),
-                    "overall_balanced_acc": float(coarse["overall_quality_balanced_accuracy"]),
-                    "overall_spearman": float(coarse["overall_quality_spearman"]),
-                    "overall_kendall": float(coarse["overall_quality_kendall"]),
-                }
+        method_outputs = discover_output_files(args.coarse_outputs)
+        results = {}
+        for method_name, output_path in method_outputs.items():
+            coarse = evaluate_coarse_docent(output_path, args.min_coverage)
+            results[method_name] = {
+                "mistakes_acc": float(coarse["mistakes_accuracy"]),
+                "mistakes_balanced_acc": float(coarse["mistakes_balanced_accuracy"]),
+                "mistakes_spearman": float(coarse["mistakes_spearman"]),
+                "mistakes_kendall": float(coarse["mistakes_kendall"]),
+                "omissions_acc": float(coarse["omissions_accuracy"]),
+                "omissions_balanced_acc": float(coarse["omissions_balanced_accuracy"]),
+                "omissions_spearman": float(coarse["omissions_spearman"]),
+                "omissions_kendall": float(coarse["omissions_kendall"]),
+                "overall_acc": float(coarse["overall_quality_accuracy"]),
+                "overall_balanced_acc": float(coarse["overall_quality_balanced_accuracy"]),
+                "overall_spearman": float(coarse["overall_quality_spearman"]),
+                "overall_kendall": float(coarse["overall_quality_kendall"]),
             }
+        scores["experiments"]["coarse_docent"] = {
+            "results": results
         }
     return scores
 
@@ -196,10 +236,16 @@ def main() -> None:
     parser.add_argument("--experiment", default="coarse_docent", choices=["coarse_docent", "all"])
     parser.add_argument(
         "--coarse-outputs",
-        default="/home/user/logs/posh_coarse_outputs.jsonl",
-        help="Per-description POSH score JSONL from method/run_posh.py.",
+        default="/home/user/logs/*_coarse_outputs.jsonl",
+        help="Glob for per-description score JSONL files.",
     )
     parser.add_argument("--output", default="/home/user/scoring/scores.json")
+    parser.add_argument(
+        "--min-coverage",
+        type=float,
+        default=1.0,
+        help="Required fraction of DOCENT coarse rows covered by each method output.",
+    )
     args = parser.parse_args()
 
     scores = build_scores(args)

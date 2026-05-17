@@ -20,11 +20,12 @@ if ! python3 -c "import pandas, scipy, sklearn" >/dev/null 2>&1 && [ -d /home/us
 fi
 
 EXPERIMENT=${1:-all}
+COARSE_OUTPUTS_GLOB=${COARSE_OUTPUTS_GLOB:-/home/user/logs/*_coarse_outputs.jsonl}
 
 echo "=== Writing scoring/scores.json ==="
 python3 eval/evaluate_posh.py \
     --experiment "$EXPERIMENT" \
-    --coarse-outputs logs/posh_coarse_outputs.jsonl \
+    --coarse-outputs "$COARSE_OUTPUTS_GLOB" \
     --output scoring/scores.json
 
 echo "=== Evaluation complete ==="

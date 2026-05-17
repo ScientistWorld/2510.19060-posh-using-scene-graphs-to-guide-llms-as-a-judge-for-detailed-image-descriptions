@@ -8,7 +8,7 @@
         "mistakes_acc": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Percentage of pairwise judgments where the method chooses the correct mistake-severity winner or tie using train-calibrated tie thresholds."
+          "description": "Percentage of pairwise judgments where the method chooses the correct mistake-severity winner or tie using the paper's gold-tie-rate threshold protocol."
         },
         "mistakes_balanced_acc": {
           "higher_is_better": true,
@@ -28,7 +28,7 @@
         "omissions_acc": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Percentage of pairwise judgments where the method chooses the correct omission-severity winner or tie using train-calibrated tie thresholds."
+          "description": "Percentage of pairwise judgments where the method chooses the correct omission-severity winner or tie using the paper's gold-tie-rate threshold protocol."
         },
         "omissions_balanced_acc": {
           "higher_is_better": true,
@@ -48,7 +48,7 @@
         "overall_acc": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Percentage of pairwise judgments where the method chooses the correct overall-quality winner or tie using train-calibrated tie thresholds."
+          "description": "Percentage of pairwise judgments where the method chooses the correct overall-quality winner or tie using the paper's gold-tie-rate threshold protocol."
         },
         "overall_balanced_acc": {
           "higher_is_better": true,

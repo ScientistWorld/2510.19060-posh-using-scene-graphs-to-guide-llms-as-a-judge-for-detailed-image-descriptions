@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-05-17 05:26] - core_claim
+- Hardened the reusable evaluator contract: method artifacts are discovered from `*_coarse_outputs.jsonl`, method names are inferred from filenames, and missing DOCENT coarse coverage is now an error by default.
+- Added a diagnostic overlap baseline that writes the same output schema and can be scored through `scripts/baseline.sh overlap`.
+- Pinned official POSH scoring paths in `scripts/method.sh` and `scripts/run.sh` so baseline artifacts do not affect milestone scores.
+- Re-ran full, train, and test POSH evaluations plus `python3 validate.py --compare --post-reproducer`; all passed.
+
 ### [2026-05-17 05:17] - core_claim
 - Final verification confirmed the `core_claim` milestone remains justified.
 - Cleaned method-agnostic and method-safe documentation so from-scratch scientists see only the task, constraints, and scoring contract.

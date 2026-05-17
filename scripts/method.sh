@@ -27,6 +27,6 @@ python3 method/run_posh.py \
     --verbosity quiet \
     2>&1 | tee logs/posh_coarse.log
 
-bash scripts/evaluate.sh coarse_docent
+COARSE_OUTPUTS_GLOB=/home/user/logs/posh_coarse_outputs.jsonl bash scripts/evaluate.sh coarse_docent
 
 echo "POSH evaluation complete."

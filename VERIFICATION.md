@@ -25,6 +25,12 @@ closely reproduce the paper's reported Table 3 results.
   regenerated `scoring/scores.json`.
 - Clarified in `scoring/reference.json` that balanced accuracy is a
   reproduction-added anti-shortcut metric rather than a paper-reported value.
+- Generalized the full DOCENT coarse evaluator to discover method artifacts by
+  filename, infer method names, and enforce full coverage by default.
+- Added a simple overlap baseline that writes the same JSONL artifact contract;
+  `scripts/baseline.sh overlap` scores it through the reusable evaluator.
+- Pinned official POSH scoring calls to `logs/posh_coarse_outputs.jsonl` so
+  diagnostic baseline artifacts cannot enter the reproduction scores.
 - Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`,
   `scripts/evaluate_test.sh`, and `python3 validate.py --compare
   --post-reproducer`; all passed.

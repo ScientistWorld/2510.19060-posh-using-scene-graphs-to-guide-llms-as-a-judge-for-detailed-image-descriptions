@@ -2,7 +2,7 @@
   "metadata": {
     "slice": "test",
     "split": "docent_coarse_label_stratified_sha256_odd_rows",
-    "method_outputs_glob": "/home/user/logs/*_coarse_outputs.jsonl",
+    "method_outputs_glob": "/home/user/logs/posh_coarse_outputs.jsonl",
     "train_scores": "scoring/scores_train.json"
   },
   "experiments": {
