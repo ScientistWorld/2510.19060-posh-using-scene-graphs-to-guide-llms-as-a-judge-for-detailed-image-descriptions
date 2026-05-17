@@ -69,4 +69,9 @@
 - The run wrote 7 per-description POSH scores and evaluated 9 covered pairwise rows. This is enough for `method_runs`, but the tiny subset does not support the core claim because omissions and overall correlations are weak.
 - Fixed the evaluator output contract by removing diagnostic counts from `scoring/scores.json`, then prepared a larger 64-row DOCENT coarse run to seek a stable core-claim result.
 
+### [2026-05-17 05:26] - method_runs
+- Job `d2ce5e5a-58e` completed with exit code 0 on the 64-row DOCENT coarse subset and wrote 44 per-description POSH scores.
+- Reproduced positive correlations across all DOCENT coarse dimensions: mistakes Spearman 0.515, omissions Spearman 0.369, and overall Spearman 0.379. This validates the method path but remains below the paper's overall/omission claim on this prefix subset.
+- Updated the run scripts to support `POSH_MAX_ROWS=all` and submitted a full DOCENT coarse run, reusing caches from the successful subset jobs.
+
 ## Stop Justification

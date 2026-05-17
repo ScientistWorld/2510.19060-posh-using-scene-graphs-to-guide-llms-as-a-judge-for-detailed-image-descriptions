@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "POSH now runs end-to-end on an 8-row DOCENT coarse subset but does not support core claim yet. Run a larger 64-row subset for stabler omission and overall correlations."
+notes: "64-row POSH run completed with positive but still sub-claim correlations. Run full DOCENT coarse split with caches to test the paper's core claim."

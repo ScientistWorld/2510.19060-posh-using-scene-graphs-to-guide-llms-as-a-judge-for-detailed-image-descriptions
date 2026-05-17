@@ -11,7 +11,9 @@
 ## Results
 - Job `b7b57eca-961` completed successfully and ran POSH end-to-end on a deterministic DOCENT coarse subset, reaching `method_runs`.
 - Current reproduced POSH subset scores on 9 covered pairwise rows: mistakes acc 66.7 / Spearman 0.840 / Kendall 0.712; omissions acc 55.6 / Spearman 0.009 / Kendall 0.000; overall acc 55.6 / Spearman -0.078 / Kendall -0.093.
-- These scores are measured, not copied from the paper, but the subset is too small and unstable to support `core_claim`.
+- Job `d2ce5e5a-58e` completed successfully on a 64-row DOCENT coarse subset and wrote 44 per-description POSH scores.
+- Current reproduced POSH 64-row subset scores: mistakes acc 66.7 / Spearman 0.515 / Kendall 0.405; omissions acc 53.0 / Spearman 0.369 / Kendall 0.266; overall acc 59.1 / Spearman 0.379 / Kendall 0.283.
+- These scores are measured, not copied from the paper. They validate the method path but remain too weak on omissions and overall quality to support `core_claim`.
 - The previous attempted run failed before POSH executed because `posh` was not on the import path.
 - The latest attempted run reached the POSH entrypoint but failed while importing vLLM because the container lacked CUDA runtime libraries (`libcudart.so.12`); evaluation also failed because `scripts/evaluate.sh` invoked `python` instead of `python3`.
 - Job `522de810-63a` confirmed CUDA libraries are now present, but vLLM still failed at import with an ABI mismatch against PyTorch (`undefined symbol: c10::cuda::SetDevice`) because the resolver installed `vllm==0.2.5` with `torch==2.12.0`.
@@ -26,9 +28,9 @@
 - `scoring/scores.json` now contains measured POSH scores only for the completed bounded subset. The evaluator contract was fixed so diagnostic coverage counts are not written as scored metrics.
 
 ## Remaining
-1. Run the larger 64-row DOCENT coarse subset and verify whether POSH's omissions and overall-quality correlations become positive and competitive enough to support the core claim.
-2. If the 64-row run is still unstable, inspect the covered examples and either expand further or adjust only scale/runtime parameters while preserving the POSH algorithm and DOCENT protocol.
-3. If the larger run supports the core claim, update `MILESTONES.md`, `PROGRESS.md`, and final scoring documentation.
+1. Run the full DOCENT coarse split and verify whether POSH's omissions and overall-quality correlations approach the paper's reported behavior.
+2. If the full run is still below the core claim, inspect the covered examples and metric implementation while preserving the POSH algorithm and DOCENT protocol.
+3. If the full run supports the core claim, update `MILESTONES.md`, `PROGRESS.md`, and final scoring documentation.
 
 ## Issues
 - The current runnable target covers DOCENT coarse. DOCENT granular and CapArena remain paper-reported in `reference.json` but are not packaged as current scoring targets.
@@ -44,11 +46,11 @@
 - Maverick coreference loading now passes `device="cpu"` explicitly. This keeps the paper's coreference-based scene graph algorithm intact while avoiding a CUDA dependency for the auxiliary coreference pass.
 - `scripts/run.sh` prints a short GPU diagnostic before running POSH so the next job log records whether PyTorch and `nvidia-smi` can see the allocated device.
 - `checkpoints/deberta-v3-large` has been downloaded and `scripts/download.sh` now recreates it. Maverick's internal Hugging Face calls are redirected to this local path and jobs run in offline mode to avoid hidden compute-node network hangs.
-- The current DOCENT coarse job is bounded to the first 64 pairwise rows by default (`POSH_MAX_ROWS`) and evaluation filters to rows covered by the method output. This is a scale reduction to fit the scheduler limit; the POSH algorithm and DOCENT protocol are unchanged.
+- The next DOCENT coarse job uses `POSH_MAX_ROWS=all`, i.e. the full local DOCENT coarse split. `scripts/method.sh` still accepts numeric `POSH_MAX_ROWS` values for bounded retries.
 - Scene graph and granular QA cache writers now create nested cache directories before writing.
 - Continuing-agent audit on 2026-05-17 found the implementation is a real POSH reproduction and the evaluation boundary is method-independent. It also fixed reference scene-graph caching and made QA cache writes robust against missing directories before resubmission.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.
-- The current job evaluates a deterministic 64-row DOCENT coarse subset rather than the full DOCENT coarse benchmark because full scene-graph/coreference preprocessing exceeded the scheduler's 1-hour execution limit before writing outputs.
+- The current completed scores are from a deterministic 64-row DOCENT coarse subset. The next submitted run targets the full DOCENT coarse benchmark now that cache and runtime issues are resolved.
 - DOCENT granular localization and CapArena robustness are omitted from the current runnable reproduction to focus the first successful job on the paper's core DOCENT coarse claim.
