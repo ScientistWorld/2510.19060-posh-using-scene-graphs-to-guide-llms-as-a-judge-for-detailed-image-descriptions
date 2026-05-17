@@ -15,7 +15,7 @@ export TRANSFORMERS_CACHE="/home/user/shared/models/hf/transformers"
 export TMPDIR="/dev/shm"
 
 mkdir -p checkpoints/cache logs scoring
-export PYTHONPATH="/home/user/wheels:$PYTHONPATH"
+export PYTHONPATH="/opt/wheels:$PYTHONPATH"
 
 echo "=== Wheels ready: $(ls /home/user/wheels | wc -l) packages ==="
 

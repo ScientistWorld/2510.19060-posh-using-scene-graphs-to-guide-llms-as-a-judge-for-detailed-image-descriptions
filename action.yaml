@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Reinstalled packages with --python /usr/bin/python3 flag to match container Python 3.10. Verified imports work."
+notes: "Synced container.def and setup.sh: both now use protobuf==3.20 (not 3.20.3), jsonlines==4.0.0, nltk==3.8.1, pytorch-lightning>=1.8.0. All pinned versions match maverick-coref's requirements."
