@@ -54,5 +54,6 @@
 - Reviewed failed job `d8d1d87a-aa1`: the bounded offline run completed scene graph extraction but failed when writing the scene graph cache.
 - Fixed nested cache directory creation for both scene graphs and QA scorer caches before retrying.
 
-## Stop Justification
-- The system stopped this paper after 10 consecutive job failures. The implementation is the actual POSH algorithm and the latest bounded job reached DOCENT scene-graph extraction, but no end-to-end method run completed and `scoring/scores.json` still contains placeholder values. Current milestone remains `none`.
+### [2026-05-17 04:05] - none
+- The previous forced stop is superseded by the push-forward instruction; the minimum target remains `core_claim`.
+- Resubmitting the bounded DOCENT coarse run after the cache-directory fix. Current milestone remains `none` until POSH completes end-to-end and writes real scores.

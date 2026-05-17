@@ -24,9 +24,9 @@
 - `scoring/scores.json` currently contains zero placeholder values and must be overwritten by the submitted GPU job.
 
 ## Remaining
-1. Further job submissions have been stopped by the system after 10 consecutive failures.
-2. The next unresolved step would have been retrying the bounded DOCENT coarse subset after the cache-directory fix in commit `1eeaf1f`.
-3. `method_runs` was not reached because no job completed POSH end-to-end and no real method outputs were written.
+1. Retry the bounded DOCENT coarse subset after the cache-directory fix and verify that POSH writes real method outputs.
+2. Run `scripts/evaluate.sh` on those outputs so `scoring/scores.json` contains measured DOCENT metrics instead of placeholders.
+3. If the bounded run completes but the core claim is not supported, inspect the outputs and adjust scale or hyperparameters while preserving the POSH algorithm and DOCENT protocol.
 
 ## Issues
 - The current runnable target covers DOCENT coarse. DOCENT granular and CapArena remain paper-reported in `reference.json` but are not packaged as current scoring targets.

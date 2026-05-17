@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Stopped by system after 10 consecutive job failures. Latest code reaches bounded POSH scene-graph extraction, but no completed method run or real scores were produced."
+notes: "Retry bounded POSH DOCENT coarse subset after cache-directory fixes; previous run reached scene-graph extraction and failed only while saving cache."
