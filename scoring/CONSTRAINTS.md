@@ -1,37 +1,46 @@
 # Scientist Constraints
 
-## Model
-The scientist must use Qwen3-14B as the QA scorer (loaded from
-`/home/user/checkpoints/Qwen3-14B`). The paper's contribution is
-the scene-graph-guided QA evaluation framework, not the underlying LLM.
-Using a different or larger LLM (e.g., GPT-4o, Claude, Llama-3-70B)
-would change the evaluation system itself, not demonstrate methodological
-improvement. The scientist may modify the QA prompts, question templates,
-scoring thresholds, or answer parsing logic.
+## Fixed Evaluation Data
 
-## Scene Graph Extraction
-The scientist must use the provided scene graph extractor (spaCy
-`en_core_web_trf` + Maverick coreference model at
-`/home/user/checkpoints/maverick-mes-ontonotes`). The contribution
-focuses on how scene graphs guide evaluation — switching the extractor
-to a different NLP pipeline alters the method's foundation. The scientist
-may modify extraction parameters, entity/relation definitions, or
-coreference handling logic.
+The scored benchmark is the provided DOCENT coarse test set:
+`/home/user/data/downloads/docent-eval-coarse/` after `scripts/download.sh`.
+This workspace may also contain a local cache at
+`/home/user/data/docent-eval-coarse/`.
 
-## Data
-The scientist must evaluate on the provided DOCENT coarse test set
-(`/home/user/data/downloads/docent-eval-coarse/` after `scripts/download.sh`;
-this workspace may also contain a local cache at `/home/user/data/docent-eval-coarse/`).
-The 600 coarse pairwise judgments
-are the held-out test split and must not be used for any tuning, prompt
-engineering, or threshold selection.
-For CapArena robustness testing, the scientist must use the provided
-CapArena annotations (`/home/user/data/corpora/caparena/`).
+The 600 coarse pairwise judgments are held out for evaluation. They must not be
+used for prompt tuning, threshold fitting, model selection, or any other
+development-time optimization.
+
+## Fixed Output Interface
+
+Every candidate method must produce a JSONL artifact with one row per scored
+`(generation, reference)` pair and these fields:
+
+- `generation`
+- `reference`
+- `precision`
+- `recall`
+- `f1`
+
+Higher values must consistently mean better quality. `scripts/evaluate.sh`,
+`scripts/evaluate_train.sh`, and `scripts/evaluate_test.sh` read this artifact
+without importing candidate-method code.
+
+## Resource and Data Limits
+
+Scientists may change the metric implementation, but they must not change the
+human labels, add external evaluation judgments, or evaluate on a different
+test set when reporting the official score.
+
+Closed or paid APIs are out of scope for scored submissions because the gym must
+remain reproducible. Open local models or deterministic non-model methods are
+allowed if they respect the output interface and data rules.
 
 ## Compliance Checklist
-- [ ] QA scorer uses Qwen3-14B from the provided checkpoint
-- [ ] Scene graph extraction uses spaCy + Maverick from provided checkpoints
-- [ ] No external image description datasets used for evaluation
-- [ ] DOCENT test split not used for any tuning or calibration
-- [ ] Evaluation runs on the full 600 DOCENT coarse pairwise judgments
-- [ ] Coarse accuracy and correlation metrics computed as specified
+
+- [ ] Uses the fixed DOCENT coarse evaluation set
+- [ ] Does not tune on held-out pairwise judgments
+- [ ] Produces the required JSONL score artifact
+- [ ] Does not require paid APIs or network access during evaluation
+- [ ] Evaluation runs on all 600 DOCENT coarse pairwise judgments
+- [ ] Accuracy, balanced accuracy, Spearman, and Kendall metrics are computed by the supplied evaluator

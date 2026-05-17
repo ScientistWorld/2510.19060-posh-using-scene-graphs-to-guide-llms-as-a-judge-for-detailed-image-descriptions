@@ -13,7 +13,7 @@
         "mistakes_balanced_acc": {
           "higher_is_better": true,
           "coefficient": 0.6,
-          "description": "Class-balanced mistake-severity winner accuracy, included to expose majority-class or tie-heavy shortcuts."
+          "description": "Class-balanced mistake-severity winner accuracy, included to expose majority-class or tie-heavy shortcuts. Reproduction-added metric; not paper-reported."
         },
         "mistakes_spearman": {
           "higher_is_better": true,
@@ -33,7 +33,7 @@
         "omissions_balanced_acc": {
           "higher_is_better": true,
           "coefficient": 0.6,
-          "description": "Class-balanced omission-severity winner accuracy, included to expose majority-class or tie-heavy shortcuts."
+          "description": "Class-balanced omission-severity winner accuracy, included to expose majority-class or tie-heavy shortcuts. Reproduction-added metric; not paper-reported."
         },
         "omissions_spearman": {
           "higher_is_better": true,
@@ -53,7 +53,7 @@
         "overall_balanced_acc": {
           "higher_is_better": true,
           "coefficient": 0.6,
-          "description": "Class-balanced overall-quality winner accuracy, included to expose majority-class or tie-heavy shortcuts."
+          "description": "Class-balanced overall-quality winner accuracy, included to expose majority-class or tie-heavy shortcuts. Reproduction-added metric; not paper-reported."
         },
         "overall_spearman": {
           "higher_is_better": true,

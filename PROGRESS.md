@@ -1,6 +1,7 @@
 # Progress
 
 ## What Works
+- Final verification on 2026-05-17 05:17 confirmed the workspace is ready for gym use at `core_claim`: method-agnostic docs were cleaned, full-run balanced accuracy is now emitted for all nonzero scoring metrics, and full/train/test evaluation plus validation pass.
 - Re-audit on 2026-05-17 05:11 confirmed the existing POSH reproduction remains at `core_claim`; the method code implements scene-graph-guided Qwen3-14B QA and the evaluator reads method outputs rather than rerunning the method.
 - DOCENT coarse loaders now support both the portable fresh-clone download path (`data/downloads/docent-eval-coarse`) and this workspace's local cache path (`data/docent-eval-coarse`).
 - `scripts/run.sh` now regenerates POSH DOCENT coarse outputs via `scripts/method.sh` before running the full, visible-train, and held-out-test evaluators.
@@ -18,6 +19,7 @@
 - Job `d2ce5e5a-58e` completed successfully on a 64-row DOCENT coarse subset and wrote 44 per-description POSH scores. That subset validated the method path but remained too weak on omissions and overall quality to support `core_claim`.
 - Job `b84e2844-60c` completed successfully on the full DOCENT coarse split and wrote 400 per-description POSH scores.
 - Current reproduced POSH full DOCENT coarse scores on all 600 pairwise judgments: mistakes acc 60.667 / Spearman 0.515 / Kendall 0.402; omissions acc 61.667 / Spearman 0.579 / Kendall 0.450; overall acc 70.667 / Spearman 0.599 / Kendall 0.466.
+- Final verification additionally reports balanced accuracies for scored class-balance constraints: mistakes 51.714, omissions 53.271, overall 54.662.
 - These scores are measured, not copied from the paper. They reproduce the paper's reported POSH Table 3 values closely enough to support `core_claim`.
 - The previous attempted run failed before POSH executed because `posh` was not on the import path.
 - The latest attempted run reached the POSH entrypoint but failed while importing vLLM because the container lacked CUDA runtime libraries (`libcudart.so.12`); evaluation also failed because `scripts/evaluate.sh` invoked `python` instead of `python3`.

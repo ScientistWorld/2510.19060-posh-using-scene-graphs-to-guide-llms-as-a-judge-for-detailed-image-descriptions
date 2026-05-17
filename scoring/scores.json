@@ -4,12 +4,15 @@
       "results": {
         "posh": {
           "mistakes_acc": 60.66666666666667,
+          "mistakes_balanced_acc": 51.71392600315205,
           "mistakes_spearman": 0.5148993807284614,
           "mistakes_kendall": 0.4019758029797679,
           "omissions_acc": 61.66666666666667,
+          "omissions_balanced_acc": 53.270734697948384,
           "omissions_spearman": 0.5792947647909727,
           "omissions_kendall": 0.4502244028407556,
           "overall_acc": 70.66666666666667,
+          "overall_balanced_acc": 54.66163841467381,
           "overall_spearman": 0.5987291095890047,
           "overall_kendall": 0.4660007904931655
         }

@@ -1,51 +1,49 @@
 # Evaluation Protocol
 
-## Metrics
+## Current Runnable Target
 
-### Granular Evaluation (Table 2)
-Evaluates whether a metric can localize specific text spans as mistakes (in the generation) or omissions (in the reference).
+The packaged benchmark evaluates automatic metrics for detailed image
+description on DOCENT coarse pairwise judgments. A candidate method must write
+one numeric score triplet per unique `(generation, reference)` pair:
 
-- **Mistakes F1**: Macro-averaged F1 score for identifying spans containing incorrect details in a generated description
-- **Omissions F1**: Macro-averaged F1 score for identifying spans in the reference that are missing from the generation
-- Evaluation on DOCENT with 300 granular judgments across 75 images
-- Reported numbers are maximum F1 across all alerting thresholds
+- `precision`: higher means fewer incorrect details in the generation
+- `recall`: higher means fewer missing details relative to the reference
+- `f1`: higher means better overall quality
 
-### Coarse Evaluation on DOCENT (Table 3)
-Evaluates whether a metric's scores correctly rank generation pairs relative to human pairwise rankings.
+The standard artifact is a JSONL file such as
+`logs/<method>_coarse_outputs.jsonl`, where each row contains:
 
-- **Accuracy**: Whether the metric picks the correct winner (or "tie") in each judged pair
-- **Spearman ρ**: Spearman rank correlation between metric score differences and human ranking scores
-- **Kendall τ**: Kendall's tau correlation between metric score differences and human ranking scores
-- Three dimensions: mistakes (precision), omissions (recall), overall quality
-- Evaluation on 600 paired generations with coarse judgments from art history students
+- `generation`
+- `reference`
+- `precision`
+- `recall`
+- `f1`
 
-### Coarse Evaluation on CapArena (Table 3, paper-reported only)
-Evaluates robustness on web imagery (3,361 images, 5,599 judged pairs).
-The paper reports this benchmark in `scoring/reference.json`, but this
-workspace's runnable reproduction targets DOCENT coarse first. CapArena is
-not included in `scripts/evaluate.sh` in the current packaged run.
+## DOCENT Coarse Metrics
 
-- **Caption-level accuracy**: Whether the metric picks the correct winner in each judged pair
-- **Model-level correlations**: Spearman ρ and Kendall τ between model ELO rankings derived from metric scores and human judgments
+The evaluator compares score differences for each judged pair against human
+pairwise preferences from art-history annotators. It reports three dimensions:
 
-## Baselines and Targets
+- **Mistakes**: judged with the `precision` score
+- **Omissions**: judged with the `recall` score
+- **Overall quality**: judged with the `f1` score
 
-| Method | Granular Mistakes F1 | Granular Omissions F1 |
-|--------|---------------------|----------------------|
-| Random | ~0.50 | ~0.50 |
-| 4GramEmbed | 0.483 | 0.641 |
-| SGEmbed | 0.514 | 0.658 |
-| **POSH** | **0.580** | **0.680** |
+For each dimension, the evaluator reports:
 
-| Method | DOCENT Mistakes ρ | DOCENT Omissions ρ | DOCENT Overall ρ | CapArena Model ρ |
-|--------|------------------|-------------------|-----------------|-----------------|
-| SPICE | 0.308 | 0.464 | 0.458 | 0.275 |
-| CAPTURE | 0.259 | 0.447 | 0.453 | 0.613 |
-| GPT4o | 0.484 | 0.380 | 0.510 | 0.890 |
-| **POSH** | **0.519** | **0.581** | **0.599** | **0.931** |
+- **Accuracy**: percentage of pairs where the method chooses the same winner,
+  loser, or tie as the human label
+- **Balanced accuracy**: class-balanced winner/tie/loser accuracy, included to
+  discourage tie-heavy or majority-class shortcuts
+- **Spearman rho**: rank correlation between method score differences and human
+  preference strengths
+- **Kendall tau**: pair-ordering correlation between method score differences
+  and human preference strengths
 
-## Evaluation Protocol
+The current reproducible target is `coarse_docent`, covering 600 pairwise
+judgments from DOCENT.
 
-1. **Granular evaluation**: Load DOCENT granular judgments. For each generation-reference pair, compute predicted error spans. Compare against human-annotated error spans using macro F1 at optimal threshold.
-2. **Coarse evaluation on DOCENT**: Load DOCENT coarse judgments. For each judged pair, compute metric scores. Evaluate pairwise accuracy, Spearman ρ, and Kendall τ with human rankings. This is the current runnable scoring target.
-3. **CapArena extension**: The paper also evaluates transfer to web imagery. This remains a paper-reported target for future expansion rather than part of the current runnable scoring suite.
+## Optional Extensions
+
+Additional paper-reported evaluations exist for granular span localization and
+transfer to a web-image benchmark. They are useful future extensions, but they
+are not part of the current `scripts/evaluate.sh` scoring contract.

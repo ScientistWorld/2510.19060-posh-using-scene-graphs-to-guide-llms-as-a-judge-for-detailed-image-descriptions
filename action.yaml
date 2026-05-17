@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Core POSH DOCENT coarse reproduction is complete and validated; run.sh now regenerates POSH outputs before full/train/test evaluation."
+notes: "Final verification passed; fixed method-safe docs and aligned balanced-accuracy scoring."

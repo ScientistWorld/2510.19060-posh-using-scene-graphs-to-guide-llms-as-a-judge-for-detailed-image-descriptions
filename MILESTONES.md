@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-05-17 05:17] - core_claim
+- Final verification confirmed the `core_claim` milestone remains justified.
+- Cleaned method-agnostic and method-safe documentation so from-scratch scientists see only the task, constraints, and scoring contract.
+- Added full-run balanced accuracy outputs to match the nonzero scoring metrics in `reference.json`.
+- Re-ran full, train, and test evaluators plus `python3 validate.py --compare --post-reproducer`; all passed.
+
 ### [2026-05-17 05:11] - core_claim
 - Re-audited the existing POSH reproduction with parallel paper/workspace checks and confirmed it implements the paper algorithm rather than a surrogate.
 - Added DOCENT coarse loader fallbacks so method and evaluation scripts read `data/downloads/docent-eval-coarse` after fresh downloads and the existing local `data/docent-eval-coarse` cache in this workspace.

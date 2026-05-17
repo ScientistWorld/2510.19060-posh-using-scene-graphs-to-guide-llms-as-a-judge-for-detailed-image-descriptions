@@ -14,4 +14,5 @@ model2 better, or tie) in paired comparisons. Accuracy is measured by
 matching predicted and human labels at computed tie thresholds.
 Must maintain high accuracy to be a useful proxy for human judgments.
 - **Metric**: mistakes_acc, omissions_acc, overall_acc
+- **Anti-shortcut check**: mistakes_balanced_acc, omissions_balanced_acc, overall_balanced_acc
 - **How to run**: `bash scripts/evaluate.sh coarse_docent`

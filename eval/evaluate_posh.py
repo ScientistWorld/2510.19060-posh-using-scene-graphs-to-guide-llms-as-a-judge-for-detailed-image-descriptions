@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 from scipy.stats import kendalltau, spearmanr
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, balanced_accuracy_score
 
 
 WORKSPACE = Path("/home/user")
@@ -156,6 +156,9 @@ def evaluate_coarse_docent(output_path: Path) -> dict[str, float]:
         results[f"{ranking_type}_accuracy"] = (
             accuracy_score(acc_labels[ranking_type], acc_preds[ranking_type]) * 100
         )
+        results[f"{ranking_type}_balanced_accuracy"] = (
+            balanced_accuracy_score(acc_labels[ranking_type], acc_preds[ranking_type]) * 100
+        )
         results[f"{ranking_type}_spearman"] = finite_stat(rho.statistic)
         results[f"{ranking_type}_kendall"] = finite_stat(tau.statistic)
     results["n_pairwise_rows"] = float(len(pairwise_rankings))
@@ -171,12 +174,15 @@ def build_scores(args: argparse.Namespace) -> dict:
             "results": {
                 "posh": {
                     "mistakes_acc": float(coarse["mistakes_accuracy"]),
+                    "mistakes_balanced_acc": float(coarse["mistakes_balanced_accuracy"]),
                     "mistakes_spearman": float(coarse["mistakes_spearman"]),
                     "mistakes_kendall": float(coarse["mistakes_kendall"]),
                     "omissions_acc": float(coarse["omissions_accuracy"]),
+                    "omissions_balanced_acc": float(coarse["omissions_balanced_accuracy"]),
                     "omissions_spearman": float(coarse["omissions_spearman"]),
                     "omissions_kendall": float(coarse["omissions_kendall"]),
                     "overall_acc": float(coarse["overall_quality_accuracy"]),
+                    "overall_balanced_acc": float(coarse["overall_quality_balanced_accuracy"]),
                     "overall_spearman": float(coarse["overall_quality_spearman"]),
                     "overall_kendall": float(coarse["overall_quality_kendall"]),
                 }
