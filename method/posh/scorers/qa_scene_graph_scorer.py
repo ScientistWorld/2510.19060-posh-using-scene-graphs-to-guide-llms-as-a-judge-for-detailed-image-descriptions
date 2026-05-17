@@ -1011,6 +1011,7 @@ class QASceneGraphScorer:
                             print()
 
         if self.cache_dir is not None and cache_keys is not None:
+            os.makedirs(cache_dir, exist_ok=True)
             for idx, cache_key in enumerate(cache_keys):
                 cache_path = os.path.join(cache_dir, f"{cache_key}.pkl")
                 if not os.path.exists(cache_path) or overwrite_cache:

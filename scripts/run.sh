@@ -32,7 +32,8 @@ if torch.cuda.is_available():
 PY
 echo "=== End GPU diagnostics ==="
 
+export POSH_MAX_ROWS="${POSH_MAX_ROWS:-8}"
 bash scripts/method.sh
 
 echo "=== Full evaluation complete ==="
-# Updated: Sun May 17 00:54:10 UTC 2026
+# Updated: Sun May 17 04:39:00 UTC 2026

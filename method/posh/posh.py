@@ -93,7 +93,7 @@ class PoSh:
             for source_text in source_texts:
                 if source == "generation" or source_text not in self.ref_sg_cache:
                     sg = extracted_sgs[source_text]
-                    if source == "generation":
+                    if source == "reference":
                         self.ref_sg_cache[source_text] = sg
                 else:
                     sg = self.ref_sg_cache[source_text]

@@ -59,4 +59,9 @@
 - Verified `eval/` remains method-agnostic and `python3 validate.py --compare` passes.
 - Preparing a bounded DOCENT coarse GPU run after fixing nested cache-directory creation. Current milestone remains `none` until the method completes end-to-end and writes measured scores.
 
+### [2026-05-17 04:39] - none
+- Re-audited the continuing workspace: `method/` implements POSH rather than a surrogate, `eval/` reads method outputs without importing `method/`, and current `scores.json` honestly marks the run as uncompleted.
+- Fixed two cache robustness issues before retrying: reference scene graphs are now cached under references instead of generations, and QA granular-score cache writes create their target directory at write time.
+- Resubmitting the bounded DOCENT coarse run. Current milestone remains `none` until the compute job produces real POSH outputs and scores.
+
 ## Stop Justification

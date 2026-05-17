@@ -44,6 +44,7 @@
 - `checkpoints/deberta-v3-large` has been downloaded and `scripts/download.sh` now recreates it. Maverick's internal Hugging Face calls are redirected to this local path and jobs run in offline mode to avoid hidden compute-node network hangs.
 - The current DOCENT coarse job is bounded to the first 8 pairwise rows by default (`POSH_MAX_ROWS`) and evaluation filters to rows covered by the method output. This is a scale reduction to fit the scheduler limit; the POSH algorithm and DOCENT protocol are unchanged.
 - Scene graph and granular QA cache writers now create nested cache directories before writing.
+- Continuing-agent audit on 2026-05-17 found the implementation is a real POSH reproduction and the evaluation boundary is method-independent. It also fixed reference scene-graph caching and made QA cache writes robust against missing directories before resubmission.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.

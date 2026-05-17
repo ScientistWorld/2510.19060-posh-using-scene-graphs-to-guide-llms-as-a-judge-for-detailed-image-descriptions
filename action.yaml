@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry bounded DOCENT coarse POSH run after cache-directory fix. Expected to write real POSH outputs and scoring/scores.json if Qwen QA completes."
+notes: "Continuing-agent audit found real POSH implementation and honest unrun scores. Retry bounded DOCENT coarse POSH run after cache robustness fixes."
