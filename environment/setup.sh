@@ -18,6 +18,7 @@ uv pip install --system \
     transformers==4.51.3 \
     sentencepiece \
     pandas==2.2.3 \
+    pyarrow==24.0.0 \
     scipy==1.15.0 \
     scikit-learn==1.6.1 \
     "numpy<2.0" \

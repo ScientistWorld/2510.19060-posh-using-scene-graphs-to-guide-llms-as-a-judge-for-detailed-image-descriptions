@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry POSH DOCENT coarse with pinned torch 2.6.0/vLLM 0.8.5.post1 stack to fix the vLLM-PyTorch ABI mismatch, with pipefail enabled."
+notes: "Retry POSH DOCENT coarse after confirmed vLLM CUDA import; adds pyarrow so DOCENT parquet files load before running POSH scoring."

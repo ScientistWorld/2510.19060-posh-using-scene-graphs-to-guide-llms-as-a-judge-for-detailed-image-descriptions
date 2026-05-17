@@ -22,5 +22,9 @@
 - Reviewed failed job `522de810-63a`: CUDA runtime loading progressed, but vLLM import failed from a torch/vLLM ABI mismatch after dependency resolution chose `vllm==0.2.5` with `torch==2.12.0`.
 - Pinned torch, vLLM, transformers, and Hugging Face Hub to a coherent modern stack and enabled shell `pipefail` in method execution.
 
+### [2026-05-17 02:07] - none
+- Reviewed failed job `c2112731-f56`: vLLM now imports and detects CUDA, so the previous ABI issue is fixed.
+- Added explicit `pyarrow` installation after the run failed while loading DOCENT parquet files.
+
 ## Stop Justification
 - Not stopped.
