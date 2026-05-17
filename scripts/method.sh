@@ -4,7 +4,7 @@
 # Usage:
 #   bash scripts/method.sh
 
-set -e
+set -euo pipefail
 cd /home/user
 
 mkdir -p checkpoints/cache logs scoring

@@ -12,6 +12,7 @@
 - No successful POSH GPU run has completed in the current state.
 - The previous attempted run failed before POSH executed because `posh` was not on the import path.
 - The latest attempted run reached the POSH entrypoint but failed while importing vLLM because the container lacked CUDA runtime libraries (`libcudart.so.12`); evaluation also failed because `scripts/evaluate.sh` invoked `python` instead of `python3`.
+- Job `522de810-63a` confirmed CUDA libraries are now present, but vLLM still failed at import with an ABI mismatch against PyTorch (`undefined symbol: c10::cuda::SetDevice`) because the resolver installed `vllm==0.2.5` with `torch==2.12.0`.
 - `scoring/scores.json` currently contains zero placeholder values and must be overwritten by the submitted GPU job.
 
 ## Remaining
@@ -25,6 +26,7 @@
 - `environment/setup.sh` has been corrected to install Python packages with `uv pip install --system`; the next job will verify the container setup.
 - The first retry container build failed because `container.def` used the deadsnakes PPA, and `add-apt-repository` failed under fakeroot when starting `gpg-agent`. The container now uses Ubuntu 22.04's default Python 3.10 packages and avoids that PPA.
 - The next retry adds CUDA 12.4 system libraries to the container, switches evaluation to `python3`, and uses workspace-local Hugging Face caches so the job can write tokenizer/model cache metadata.
+- The next overlay install pins a coherent `torch==2.6.0`, `vllm==0.8.5.post1`, `transformers==4.51.3`, and `huggingface-hub==0.36.2` stack. `scripts/method.sh` now uses `pipefail` so evaluator failures cannot mask method-run failures.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.

@@ -18,5 +18,9 @@
 - Reviewed failed job `f7d97b1f-586`: POSH reached the method runner, then vLLM import failed on missing `libcudart.so.12`; the evaluator also failed because `python` was unavailable.
 - Added CUDA 12.4 toolkit libraries to the container, changed evaluation to `python3`, and moved runtime caches to writable workspace paths.
 
+### [2026-05-17 01:52] - none
+- Reviewed failed job `522de810-63a`: CUDA runtime loading progressed, but vLLM import failed from a torch/vLLM ABI mismatch after dependency resolution chose `vllm==0.2.5` with `torch==2.12.0`.
+- Pinned torch, vLLM, transformers, and Hugging Face Hub to a coherent modern stack and enabled shell `pipefail` in method execution.
+
 ## Stop Justification
 - Not stopped.

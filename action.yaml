@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry POSH DOCENT coarse after adding CUDA 12.4 runtime libraries, using writable HF caches, and fixing evaluate.sh to invoke python3."
+notes: "Retry POSH DOCENT coarse with pinned torch 2.6.0/vLLM 0.8.5.post1 stack to fix the vLLM-PyTorch ABI mismatch, with pipefail enabled."

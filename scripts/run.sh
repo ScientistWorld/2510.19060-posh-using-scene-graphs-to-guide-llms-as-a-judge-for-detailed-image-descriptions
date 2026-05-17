@@ -6,7 +6,7 @@
 #   - Workspace mounted at /home/user
 #   - All packages pre-installed in /home/user/wheels via login-node setup
 
-set -e
+set -euo pipefail
 cd /home/user
 
 export PYTHONUNBUFFERED=1
