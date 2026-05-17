@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry POSH DOCENT coarse after forcing weights_only=False for trusted Maverick checkpoint loading under PyTorch 2.6."
+notes: "Retry POSH DOCENT coarse after allowing spaCy scene graph parsing to fall back to CPU when CuPy-backed GPU support is unavailable."

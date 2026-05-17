@@ -1,5 +1,6 @@
 import os
 import pickle
+import re
 from tqdm import tqdm
 from operator import itemgetter
 from collections import defaultdict
@@ -58,12 +59,14 @@ class SceneGraphExtractor:
 
         self.nlp = None
         self.maverick = None
-        spacy.require_gpu()
+        self.spacy_uses_gpu = spacy.prefer_gpu()
 
     def get_cache_path(self) -> str:
         assert self.cache_dir is not None, "cache directory not set"
+        spacy_name = re.sub(r"[^A-Za-z0-9_.-]+", "-", self.spacy_model_name).strip("-")
+        coref_name = re.sub(r"[^A-Za-z0-9_.-]+", "-", self.coref_model_name).strip("-")
         cache_path_suffix = "__".join(
-            [self.spacy_model_name.replace("_", "-"), self.coref_model_name.split("/")[-1]]
+            [spacy_name, coref_name]
         )
         return os.path.join(self.cache_dir, f"{cache_path_suffix}.pkl")
 

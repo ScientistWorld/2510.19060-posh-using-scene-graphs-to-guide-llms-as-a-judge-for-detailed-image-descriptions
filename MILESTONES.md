@@ -38,5 +38,9 @@
 - Reviewed failed job `1a90e220-a4e`: the trusted checkpoint patch ran but did not override Lightning's `weights_only=None` argument.
 - Changed the patch to force `weights_only=False` unconditionally for the local Maverick checkpoint load.
 
+### [2026-05-17 02:35] - none
+- Reviewed failed job `a9544960-242`: POSH now gets past the Maverick checkpoint fix but fails at spaCy GPU enforcement because the container lacks spaCy's CuPy GPU backend.
+- Changed scene graph extraction to prefer spaCy GPU when usable and otherwise run the same parser on CPU, while leaving Qwen/vLLM scoring on GPU.
+
 ## Stop Justification
 - Not stopped.

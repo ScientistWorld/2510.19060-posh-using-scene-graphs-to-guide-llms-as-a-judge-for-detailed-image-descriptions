@@ -17,6 +17,7 @@
 - Job `e1eebf0c-7fe` confirmed DOCENT parquet loading proceeds into POSH scene graph extraction, then failed because `spacy.load("en_core_web_trf")` could not find an installed package in the compute overlay.
 - Job `4ff516ea-4c5` confirmed spaCy parsing starts and Maverick loading is reached. It failed because PyTorch 2.6 defaults `torch.load` to `weights_only=True`, while the trusted Maverick Lightning checkpoint contains OmegaConf configuration objects.
 - Job `1a90e220-a4e` confirmed the trusted checkpoint-loading patch was invoked, but Lightning passed `weights_only=None`, so the first patch did not override the argument.
+- Job `a9544960-242` confirmed the Maverick checkpoint issue was cleared far enough to re-enter POSH initialization, but spaCy failed on `require_gpu()` because the compute image does not include spaCy's CuPy-backed GPU stack even though vLLM can see CUDA.
 - `scoring/scores.json` currently contains zero placeholder values and must be overwritten by the submitted GPU job.
 
 ## Remaining
@@ -34,6 +35,8 @@
 - `pyarrow==24.0.0` is now explicitly installed so DOCENT parquet files load under both `method/` and `eval/`.
 - POSH now loads the spaCy transformer model by filesystem path (`checkpoints/en_core_web_trf`) instead of by package name. `scripts/download.sh` extracts that checkpoint from the verified wheel so fresh clones can recreate it.
 - Maverick checkpoint loading is patched locally to force `torch.load(..., weights_only=False)` for the trusted downloaded checkpoint, matching the behavior expected by the Maverick release before PyTorch 2.6 changed the default.
+- Scene graph parsing now uses `spacy.prefer_gpu()` instead of `spacy.require_gpu()`, preserving GPU use when available while allowing the parser to run on CPU when spaCy lacks GPU support. The Qwen/vLLM QA step still runs on the requested GPU.
+- Scene-graph cache filenames are sanitized so filesystem model paths remain inside `checkpoints/cache`.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.
