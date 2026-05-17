@@ -54,6 +54,9 @@
 - Reviewed failed job `d8d1d87a-aa1`: the bounded offline run completed scene graph extraction but failed when writing the scene graph cache.
 - Fixed nested cache directory creation for both scene graphs and QA scorer caches before retrying.
 
-### [2026-05-17 04:05] - none
-- The previous forced stop is superseded by the push-forward instruction; the minimum target remains `core_claim`.
-- Resubmitting the bounded DOCENT coarse run after the cache-directory fix. Current milestone remains `none` until POSH completes end-to-end and writes real scores.
+### [2026-05-17 04:20] - none
+- Confirmed the workspace already implements POSH's actual computational pipeline: spaCy dependency scene graphs, Maverick coreference merging, Qwen3-14B scene-graph QA scoring, and coarse precision/recall/F1 aggregation.
+- Verified `eval/` remains method-agnostic and `python3 validate.py --compare` passes.
+- Preparing a bounded DOCENT coarse GPU run after fixing nested cache-directory creation. Current milestone remains `none` until the method completes end-to-end and writes measured scores.
+
+## Stop Justification

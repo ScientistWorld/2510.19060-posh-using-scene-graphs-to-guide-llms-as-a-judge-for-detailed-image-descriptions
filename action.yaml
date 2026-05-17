@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Validation fix: removed unmeasured placeholder POSH zero scores that conflicted with paper reference values. No completed end-to-end POSH run or real scores are available, so milestone remains none."
+notes: "Retry bounded DOCENT coarse POSH run after cache-directory fix. Expected to write real POSH outputs and scoring/scores.json if Qwen QA completes."
