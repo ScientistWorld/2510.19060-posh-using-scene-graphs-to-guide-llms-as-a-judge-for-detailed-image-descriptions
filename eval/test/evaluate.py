@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 from scipy.stats import kendalltau, spearmanr
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, balanced_accuracy_score
 
 
 WORKSPACE = Path("/home/user")
@@ -56,8 +56,8 @@ def row_hash(row: pd.Series) -> str:
     return hashlib.sha256(key.encode("utf-8")).hexdigest()
 
 
-def select_split(df: pd.DataFrame) -> pd.DataFrame:
-    """Return the held-out complement of the train slice.
+def select_split(df: pd.DataFrame, slice_name: str = SLICE_NAME) -> pd.DataFrame:
+    """Return a deterministic slice of the coarse DOCENT rows.
 
     Rows are grouped by the three human labels, sorted by a stable hash, and
     alternated into train/test. This file duplicates the split logic rather than
@@ -68,7 +68,8 @@ def select_split(df: pd.DataFrame) -> pd.DataFrame:
     parts = []
     for _, group in work.groupby(["mistakes", "omissions", "overall_quality"], sort=True):
         group = group.sort_values("_split_hash").reset_index(drop=True)
-        parts.append(group[group.index % 2 == 1])
+        keep_mod = 0 if slice_name == "train" else 1
+        parts.append(group[group.index % 2 == keep_mod])
     selected = pd.concat(parts, ignore_index=True).drop(columns=["_split_hash"])
     return selected
 
@@ -142,9 +143,13 @@ def load_coarse_outputs(path: Path) -> dict[tuple[str, str], dict[str, float]]:
     return scores
 
 
-def evaluate_coarse_docent(output_path: Path, min_coverage: float) -> dict[str, float]:
-    coarse_df = select_split(load_docent_coarse())
-    scores = load_coarse_outputs(output_path)
+def build_pairwise_rankings(
+    coarse_df: pd.DataFrame,
+    scores: dict[tuple[str, str], dict[str, float]],
+    output_path: Path,
+    min_coverage: float,
+    slice_name: str,
+) -> list[dict]:
     pairwise_rankings = []
     missing = 0
 
@@ -169,16 +174,22 @@ def evaluate_coarse_docent(output_path: Path, min_coverage: float) -> dict[str, 
         )
 
     if not pairwise_rankings:
-        raise ValueError(f"No {SLICE_NAME} DOCENT rows are covered by {output_path}")
+        raise ValueError(f"No {slice_name} DOCENT rows are covered by {output_path}")
 
     coverage = len(pairwise_rankings) / len(coarse_df)
     if coverage < min_coverage:
         raise ValueError(
             f"{output_path} covers {len(pairwise_rankings)}/{len(coarse_df)} "
-            f"{SLICE_NAME} rows ({coverage:.3f}), below required {min_coverage:.3f}; "
+            f"{slice_name} rows ({coverage:.3f}), below required {min_coverage:.3f}; "
             f"{missing} rows were missing at least one generation/reference score"
         )
+    return pairwise_rankings
 
+
+def calibrate_tie_thresholds(
+    pairwise_rankings: list[dict],
+    scores: dict[tuple[str, str], dict[str, float]],
+) -> dict[str, float]:
     tie_counts = Counter()
     score_differences = defaultdict(list)
     for pairwise_ranking in pairwise_rankings:
@@ -211,7 +222,14 @@ def evaluate_coarse_docent(output_path: Path, min_coverage: float) -> dict[str, 
             tie_thresholds[metric_type] = sorted_diffs[tie_counts[ranking_type]]
         else:
             tie_thresholds[metric_type] = max(sorted_diffs) + 0.001
+    return tie_thresholds
 
+
+def score_pairwise_rankings(
+    pairwise_rankings: list[dict],
+    scores: dict[tuple[str, str], dict[str, float]],
+    tie_thresholds: dict[str, float],
+) -> dict[str, float]:
     acc_preds = defaultdict(list)
     acc_labels = defaultdict(list)
     diff_labels = defaultdict(list)
@@ -255,9 +273,25 @@ def evaluate_coarse_docent(output_path: Path, min_coverage: float) -> dict[str, 
         results[f"{ranking_type}_accuracy"] = (
             accuracy_score(acc_labels[ranking_type], acc_preds[ranking_type]) * 100
         )
+        results[f"{ranking_type}_balanced_accuracy"] = (
+            balanced_accuracy_score(acc_labels[ranking_type], acc_preds[ranking_type]) * 100
+        )
         results[f"{ranking_type}_spearman"] = finite_stat(rho.statistic)
         results[f"{ranking_type}_kendall"] = finite_stat(tau.statistic)
     return results
+
+
+def evaluate_coarse_docent(output_path: Path, min_coverage: float) -> dict[str, float]:
+    all_rows = load_docent_coarse()
+    scores = load_coarse_outputs(output_path)
+    train_rankings = build_pairwise_rankings(
+        select_split(all_rows, "train"), scores, output_path, min_coverage, "train"
+    )
+    test_rankings = build_pairwise_rankings(
+        select_split(all_rows, SLICE_NAME), scores, output_path, min_coverage, SLICE_NAME
+    )
+    train_tie_thresholds = calibrate_tie_thresholds(train_rankings, scores)
+    return score_pairwise_rankings(test_rankings, scores, train_tie_thresholds)
 
 
 def build_scores(args: argparse.Namespace) -> dict:
@@ -285,12 +319,15 @@ def build_scores(args: argparse.Namespace) -> dict:
             coarse = evaluate_coarse_docent(method_outputs[method_name], args.min_coverage)
             results[method_name] = {
                 "mistakes_acc": float(coarse["mistakes_accuracy"]),
+                "mistakes_balanced_acc": float(coarse["mistakes_balanced_accuracy"]),
                 "mistakes_spearman": float(coarse["mistakes_spearman"]),
                 "mistakes_kendall": float(coarse["mistakes_kendall"]),
                 "omissions_acc": float(coarse["omissions_accuracy"]),
+                "omissions_balanced_acc": float(coarse["omissions_balanced_accuracy"]),
                 "omissions_spearman": float(coarse["omissions_spearman"]),
                 "omissions_kendall": float(coarse["omissions_kendall"]),
                 "overall_acc": float(coarse["overall_quality_accuracy"]),
+                "overall_balanced_acc": float(coarse["overall_quality_balanced_accuracy"]),
                 "overall_spearman": float(coarse["overall_quality_spearman"]),
                 "overall_kendall": float(coarse["overall_quality_kendall"]),
             }

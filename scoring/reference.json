@@ -1,56 +1,120 @@
 {
   "experiments": {
-    "granular_docent": {
-      "description": "Granular evaluation on DOCENT — maximum F1 for identifying mistake and omission spans across all alerting thresholds (Table 2)",
-      "weight": 0.35,
-      "primary_metric": "mistakes_f1",
-      "metrics": {
-        "mistakes_f1": {"higher_is_better": true, "coefficient": 1.0},
-        "omissions_f1": {"higher_is_better": true, "coefficient": 1.0}
-      },
-      "results": {
-        "random":     {"type": "baseline", "mistakes_f1": 0.503, "omissions_f1": 0.499},
-        "4gram_embed": {"type": "baseline", "mistakes_f1": 0.483, "omissions_f1": 0.641},
-        "sg_embed":   {"type": "baseline", "mistakes_f1": 0.514, "omissions_f1": 0.658},
-        "posh":       {"type": "proposed", "mistakes_f1": 0.580, "omissions_f1": 0.680}
-      }
-    },
     "coarse_docent": {
-      "description": "Coarse evaluation on DOCENT — pairwise accuracy, Spearman rho, and Kendall tau for mistakes, omissions, and overall quality (Table 3)",
-      "weight": 0.40,
+      "description": "Coarse evaluation on DOCENT: pairwise accuracy, balanced accuracy, Spearman rho, and Kendall tau for mistakes, omissions, and overall quality.",
+      "weight": 1.0,
       "primary_metric": "overall_spearman",
       "metrics": {
-        "mistakes_acc":      {"higher_is_better": true,  "coefficient": 0.5},
-        "mistakes_spearman": {"higher_is_better": true,  "coefficient": 1.0},
-        "mistakes_kendall":  {"higher_is_better": true,  "coefficient": 0.8},
-        "omissions_acc":      {"higher_is_better": true,  "coefficient": 0.5},
-        "omissions_spearman": {"higher_is_better": true,  "coefficient": 1.0},
-        "omissions_kendall":  {"higher_is_better": true,  "coefficient": 0.8},
-        "overall_acc":       {"higher_is_better": true,  "coefficient": 0.5},
-        "overall_spearman":   {"higher_is_better": true,  "coefficient": 1.0},
-        "overall_kendall":    {"higher_is_better": true,  "coefficient": 0.8}
+        "mistakes_acc": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Percentage of pairwise judgments where the method chooses the correct mistake-severity winner or tie using train-calibrated tie thresholds."
+        },
+        "mistakes_balanced_acc": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Class-balanced mistake-severity winner accuracy, included to expose majority-class or tie-heavy shortcuts."
+        },
+        "mistakes_spearman": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Spearman correlation between method score differences and human mistake-severity ranking differences."
+        },
+        "mistakes_kendall": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Kendall tau rank correlation for mistake-severity pair ordering."
+        },
+        "omissions_acc": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Percentage of pairwise judgments where the method chooses the correct omission-severity winner or tie using train-calibrated tie thresholds."
+        },
+        "omissions_balanced_acc": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Class-balanced omission-severity winner accuracy, included to expose majority-class or tie-heavy shortcuts."
+        },
+        "omissions_spearman": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Spearman correlation between method score differences and human omission-severity ranking differences."
+        },
+        "omissions_kendall": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Kendall tau rank correlation for omission-severity pair ordering."
+        },
+        "overall_acc": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Percentage of pairwise judgments where the method chooses the correct overall-quality winner or tie using train-calibrated tie thresholds."
+        },
+        "overall_balanced_acc": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Class-balanced overall-quality winner accuracy, included to expose majority-class or tie-heavy shortcuts."
+        },
+        "overall_spearman": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Spearman correlation between method score differences and human overall-quality ranking differences."
+        },
+        "overall_kendall": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Kendall tau rank correlation for overall-quality pair ordering."
+        }
       },
       "results": {
-        "spice":  {"type": "baseline", "mistakes_acc": 41.3, "mistakes_spearman": 0.308, "mistakes_kendall": 0.234, "omissions_acc": 55.0, "omissions_spearman": 0.464, "omissions_kendall": 0.360, "overall_acc": 58.5, "overall_spearman": 0.458, "overall_kendall": 0.349},
-        "capture": {"type": "baseline", "mistakes_acc": 43.3, "mistakes_spearman": 0.259, "mistakes_kendall": 0.194, "omissions_acc": 53.8, "omissions_spearman": 0.447, "omissions_kendall": 0.340, "overall_acc": 56.0, "overall_spearman": 0.453, "overall_kendall": 0.347},
-        "gpt4o":  {"type": "baseline", "mistakes_acc": 58.5, "mistakes_spearman": 0.484, "mistakes_kendall": 0.396, "omissions_acc": 56.0, "omissions_spearman": 0.380, "omissions_kendall": 0.303, "overall_acc": 67.3, "overall_spearman": 0.510, "overall_kendall": 0.402},
-        "posh":   {"type": "proposed", "mistakes_acc": 60.7, "mistakes_spearman": 0.519, "mistakes_kendall": 0.405, "omissions_acc": 62.7, "omissions_spearman": 0.581, "omissions_kendall": 0.451, "overall_acc": 70.7, "overall_spearman": 0.599, "overall_kendall": 0.466}
-      }
-    },
-    "coarse_caparena": {
-      "description": "Coarse evaluation on CapArena — robustness to web imagery (Table 3)",
-      "weight": 0.25,
-      "primary_metric": "model_spearman",
-      "metrics": {
-        "caption_acc":    {"higher_is_better": true, "coefficient": 0.8},
-        "model_spearman": {"higher_is_better": true, "coefficient": 1.0},
-        "model_kendall":  {"higher_is_better": true, "coefficient": 0.8}
-      },
-      "results": {
-        "spice":  {"type": "baseline", "caption_acc": 41.7, "model_spearman": 0.275, "model_kendall": 0.231},
-        "capture": {"type": "baseline", "caption_acc": 52.5, "model_spearman": 0.613, "model_kendall": 0.538},
-        "gpt4o":  {"type": "baseline", "caption_acc": 55.4, "model_spearman": 0.890, "model_kendall": 0.802},
-        "posh":   {"type": "proposed", "caption_acc": 59.2, "model_spearman": 0.931, "model_kendall": 0.796}
+        "spice": {
+          "type": "baseline",
+          "mistakes_acc": 41.3,
+          "mistakes_spearman": 0.308,
+          "mistakes_kendall": 0.234,
+          "omissions_acc": 55.0,
+          "omissions_spearman": 0.464,
+          "omissions_kendall": 0.360,
+          "overall_acc": 58.5,
+          "overall_spearman": 0.458,
+          "overall_kendall": 0.349
+        },
+        "capture": {
+          "type": "baseline",
+          "mistakes_acc": 43.3,
+          "mistakes_spearman": 0.259,
+          "mistakes_kendall": 0.194,
+          "omissions_acc": 53.8,
+          "omissions_spearman": 0.447,
+          "omissions_kendall": 0.340,
+          "overall_acc": 56.0,
+          "overall_spearman": 0.453,
+          "overall_kendall": 0.347
+        },
+        "gpt4o": {
+          "type": "baseline",
+          "mistakes_acc": 58.5,
+          "mistakes_spearman": 0.484,
+          "mistakes_kendall": 0.396,
+          "omissions_acc": 56.0,
+          "omissions_spearman": 0.380,
+          "omissions_kendall": 0.303,
+          "overall_acc": 67.3,
+          "overall_spearman": 0.510,
+          "overall_kendall": 0.402
+        },
+        "posh": {
+          "type": "proposed",
+          "mistakes_acc": 60.7,
+          "mistakes_spearman": 0.519,
+          "mistakes_kendall": 0.405,
+          "omissions_acc": 62.7,
+          "omissions_spearman": 0.581,
+          "omissions_kendall": 0.451,
+          "overall_acc": 70.7,
+          "overall_spearman": 0.599,
+          "overall_kendall": 0.466
+        }
       }
     }
   }
