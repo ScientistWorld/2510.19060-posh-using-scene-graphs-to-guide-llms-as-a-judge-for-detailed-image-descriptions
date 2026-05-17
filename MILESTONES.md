@@ -80,4 +80,4 @@
 - `python3 validate.py --compare` passes, with reproduced POSH scores matching the paper's reported Table 3 values within normal rounding noise across mistakes, omissions, and overall quality.
 
 ## Stop Justification
-- Reached `core_claim` on the paper's central DOCENT coarse benchmark with the actual POSH algorithm and packaged reusable method/evaluation scripts. Remaining paper settings, DOCENT granular localization and CapArena robustness, are documented but not run in this reproduction.
+- Completed at milestone `core_claim`.
