@@ -1,15 +1,15 @@
 #!/bin/bash
-# Install Python packages to /opt/wheels (persistent overlay mount).
-# PYTHONPATH=/opt/wheels is set in container.def %environment.
+# Install Python packages to /home/user/wheels (workspace bind mount).
+# PYTHONPATH=/home/user/wheels is set in run.sh.
 # Pinned versions must match maverick-coref's requirements:
 #   protobuf==3.20, jsonlines==4.0.0, nltk==3.8.1, pytorch-lightning>=1.8.0
 
 set -e
 
-WHEELS="/opt/wheels"
+WHEELS="/home/user/wheels"
 mkdir -p "$WHEELS"
 
-python3 -m pip install --system --target "$WHEELS" \
+python3 -m pip install --target "$WHEELS" \
     vllm \
     spacy==3.8.7 \
     spacy-curated-transformers \
