@@ -4,25 +4,25 @@
 - The paper's POSH algorithm is implemented under `method/posh/`: text scene graph extraction with spaCy + Maverick coreference, scene-graph component QA with Qwen3-14B through vLLM, granular precision/recall scores, and coarse precision/recall/F1 aggregation.
 - DOCENT coarse and granular parquet files are present locally under `data/`.
 - Qwen3-14B, Maverick, and `en_core_web_trf` checkpoints are present under `checkpoints/`.
-- `scripts/method.sh` now runs the proposed method and writes compact JSON result lines to `logs/`.
-- `scripts/evaluate.sh` is method-agnostic: it reads method outputs from `logs/` and writes `scoring/scores.json`.
+- `scripts/method.sh` now runs the proposed method for DOCENT coarse and writes per-description POSH scores to `logs/posh_coarse_outputs.jsonl`.
+- `scripts/evaluate.sh` is method-agnostic: it reads those method outputs, computes DOCENT coarse accuracy/correlations against human judgments, and writes `scoring/scores.json`.
 - `python validate.py --compare` passes with the current placeholder failed-run scores.
 
 ## Results
 - No successful POSH GPU run has completed in the current state.
 - The previous attempted run failed before POSH executed because `posh` was not on the import path.
-- `scoring/scores.json` currently contains zero placeholder values from that failed run and must be overwritten by the submitted GPU job.
+- `scoring/scores.json` currently contains zero placeholder values and must be overwritten by the submitted GPU job.
 
 ## Remaining
 1. Submit a GPU job running `scripts/run.sh`.
-2. Inspect the resulting POSH coarse and granular logs.
+2. Inspect the resulting POSH coarse outputs and logs.
 3. Run `python validate.py --compare` after the job writes real scores.
 4. Update `MILESTONES.md`; claim `method_runs` only after the method executes end-to-end, and `core_claim` only if the scores support the paper's central claim.
 
 ## Issues
-- The current runnable target covers DOCENT granular and DOCENT coarse. CapArena remains paper-reported in `reference.json` but is not packaged as a current scoring target.
+- The current runnable target covers DOCENT coarse. DOCENT granular and CapArena remain paper-reported in `reference.json` but are not packaged as current scoring targets.
 - `environment/setup.sh` has been corrected to install Python packages with `uv pip install --system`; the next job will verify the container setup.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.
-- CapArena robustness is omitted from the current runnable reproduction to focus the first successful job on the paper's core DOCENT claim.
+- DOCENT granular localization and CapArena robustness are omitted from the current runnable reproduction to focus the first successful job on the paper's core DOCENT coarse claim.

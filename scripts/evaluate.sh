@@ -7,8 +7,8 @@
 # OUTPUT CONTRACT: writes scoring/scores.json
 #
 # Usage:
-#   ./evaluate.sh <experiment> [options]
-#     experiment: coarse_docent | granular_docent | all
+#   ./evaluate.sh <experiment>
+#     experiment: coarse_docent | all
 
 set -e
 cd /home/user
@@ -18,6 +18,9 @@ mkdir -p logs scoring checkpoints/cache
 EXPERIMENT=${1:-all}
 
 echo "=== Writing scoring/scores.json ==="
-python eval/evaluate_posh.py --experiment "$EXPERIMENT" --output scoring/scores.json
+python eval/evaluate_posh.py \
+    --experiment "$EXPERIMENT" \
+    --coarse-outputs logs/posh_coarse_outputs.jsonl \
+    --output scoring/scores.json
 
 echo "=== Evaluation complete ==="

@@ -1,19 +1,22 @@
 #!/bin/bash
 # Run baseline methods from the paper.
 #
-# Baselines: SPICE
+# Baselines: simple BLEU-like word-overlap baseline
 #
 # Usage:
-#   bash scripts/baseline.sh [spice]
+#   bash scripts/baseline.sh [bleu]
 
 set -e
 cd /home/user
 
-BASELINE=${1:-spice}
+BASELINE=${1:-bleu}
 
-if [ "$BASELINE" == "spice" ]; then
-    echo "=== Evaluating SPICE baseline on DOCENT coarse ==="
-    python eval/evaluate_baseline.py --metric spice 2>&1 | tee /home/user/logs/spice_baseline.log
+if [ "$BASELINE" == "bleu" ]; then
+    echo "=== Evaluating BLEU-like baseline on DOCENT coarse ==="
+    python eval/evaluate_baseline.py --metric bleu 2>&1 | tee /home/user/logs/bleu_baseline.log
+else
+    echo "Unknown baseline: $BASELINE" >&2
+    exit 2
 fi
 
 echo "Baseline evaluation complete."

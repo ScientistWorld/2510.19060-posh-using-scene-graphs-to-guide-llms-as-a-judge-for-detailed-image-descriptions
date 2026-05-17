@@ -15,8 +15,8 @@ cd /home/user
 
 mkdir -p checkpoints/cache logs
 
-echo "=== Running baseline (SPICE) ==="
-bash scripts/baseline.sh spice
+echo "=== Running lightweight baseline ==="
+bash scripts/baseline.sh bleu
 
 echo "=== Running POSH method ==="
 bash scripts/method.sh

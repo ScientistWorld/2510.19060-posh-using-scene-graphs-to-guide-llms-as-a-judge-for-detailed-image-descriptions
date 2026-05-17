@@ -1,86 +1,184 @@
 #!/usr/bin/env python3
-"""Package POSH run outputs into the reusable scoring contract.
+"""Evaluate POSH outputs against DOCENT human judgments.
 
-This module deliberately does not import from method/.  The proposed method
-must first write compact JSON result lines to logs/posh_coarse.log and/or
-logs/posh_granular.log.  Evaluation reads those artifacts and writes
-scoring/scores.json in the same experiment structure as reference.json.
+This module does not import method code.  It reads per-description POSH scores
+written by method/run_posh.py and computes the reusable benchmark metrics.
 """
 import argparse
 import json
+from collections import Counter, defaultdict
 from pathlib import Path
+
+import pandas as pd
+from scipy.stats import kendalltau, spearmanr
+from sklearn.metrics import accuracy_score
 
 
 WORKSPACE = Path("/home/user")
+DOCENT_LABELS = [
+    "1_much_better",
+    "1_slightly_better",
+    "equal",
+    "2_slightly_better",
+    "2_much_better",
+]
 
 
-def read_last_json(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    parsed = {}
-    for line in path.read_text().splitlines():
-        line = line.strip()
-        if not line.startswith("{"):
-            continue
-        try:
-            parsed = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-    return parsed
+def load_docent_coarse() -> pd.DataFrame:
+    base = WORKSPACE / "data" / "docent-eval-coarse" / "data"
+    return pd.concat(
+        [pd.read_parquet(path) for path in sorted(base.glob("*.parquet"))],
+        ignore_index=True,
+    )
 
 
-def build_scores(experiment: str) -> dict:
+def load_posh_coarse_outputs(path: Path) -> dict[tuple[str, str], dict[str, float]]:
+    scores = {}
+    with path.open() as f:
+        for line in f:
+            if not line.strip():
+                continue
+            item = json.loads(line)
+            scores[(item["generation"], item["reference"])] = {
+                "precision": float(item["precision"]),
+                "recall": float(item["recall"]),
+                "f1": float(item["f1"]),
+            }
+    return scores
+
+
+def evaluate_coarse_docent(output_path: Path) -> dict[str, float]:
+    coarse_df = load_docent_coarse()
+    scores = load_posh_coarse_outputs(output_path)
+    pairwise_rankings = []
+
+    for _, row in coarse_df.iterrows():
+        pairwise_rankings.append(
+            {
+                "model1_generation": row["model1_generation"],
+                "model2_generation": row["model2_generation"],
+                "reference": row["reference"],
+                "mistakes": DOCENT_LABELS.index(row["mistakes"]),
+                "omissions": DOCENT_LABELS.index(row["omissions"]),
+                "overall_quality": DOCENT_LABELS.index(row["overall_quality"]),
+            }
+        )
+
+    tie_counts = Counter()
+    score_differences = defaultdict(list)
+    for pairwise_ranking in pairwise_rankings:
+        model1_score = scores[
+            (pairwise_ranking["model1_generation"], pairwise_ranking["reference"])
+        ]
+        model2_score = scores[
+            (pairwise_ranking["model2_generation"], pairwise_ranking["reference"])
+        ]
+
+        for ranking_type, metric_type in [
+            ("mistakes", "precision"),
+            ("omissions", "recall"),
+            ("overall_quality", "f1"),
+        ]:
+            if pairwise_ranking[ranking_type] == 2:
+                tie_counts[ranking_type] += 1
+            score_differences[metric_type].append(
+                abs(model1_score[metric_type] - model2_score[metric_type])
+            )
+
+    tie_thresholds = {}
+    for ranking_type, metric_type in [
+        ("mistakes", "precision"),
+        ("omissions", "recall"),
+        ("overall_quality", "f1"),
+    ]:
+        sorted_diffs = sorted(score_differences[metric_type])
+        if tie_counts[ranking_type] < len(sorted_diffs):
+            tie_thresholds[metric_type] = sorted_diffs[tie_counts[ranking_type]]
+        else:
+            tie_thresholds[metric_type] = max(sorted_diffs) + 0.001
+
+    acc_preds = defaultdict(list)
+    acc_labels = defaultdict(list)
+    diff_labels = defaultdict(list)
+    diff_preds = defaultdict(list)
+
+    for pairwise_ranking in pairwise_rankings:
+        model1_score = scores[
+            (pairwise_ranking["model1_generation"], pairwise_ranking["reference"])
+        ]
+        model2_score = scores[
+            (pairwise_ranking["model2_generation"], pairwise_ranking["reference"])
+        ]
+
+        for ranking_type, metric_type in [
+            ("mistakes", "precision"),
+            ("omissions", "recall"),
+            ("overall_quality", "f1"),
+        ]:
+            acc_labels[ranking_type].append(
+                {0: 0, 1: 0, 2: 1, 3: 2, 4: 2}[pairwise_ranking[ranking_type]]
+            )
+
+            diff = model1_score[metric_type] - model2_score[metric_type]
+            if diff >= tie_thresholds[metric_type]:
+                pred = 0
+            elif -diff >= tie_thresholds[metric_type]:
+                pred = 2
+            else:
+                pred = 1
+            acc_preds[ranking_type].append(pred)
+
+            diff_labels[ranking_type].append(
+                {0: 2, 1: 1, 2: 0, 3: -1, 4: -2}[pairwise_ranking[ranking_type]]
+            )
+            diff_preds[ranking_type].append(diff)
+
+    results = {}
+    for ranking_type in ["mistakes", "omissions", "overall_quality"]:
+        rho = spearmanr(diff_labels[ranking_type], diff_preds[ranking_type])
+        tau = kendalltau(diff_labels[ranking_type], diff_preds[ranking_type])
+        results[f"{ranking_type}_accuracy"] = (
+            accuracy_score(acc_labels[ranking_type], acc_preds[ranking_type]) * 100
+        )
+        results[f"{ranking_type}_spearman"] = float(rho.statistic)
+        results[f"{ranking_type}_kendall"] = float(tau.statistic)
+    return results
+
+
+def build_scores(args: argparse.Namespace) -> dict:
     scores = {"experiments": {}}
-
-    if experiment in {"granular_docent", "all"}:
-        granular = read_last_json(WORKSPACE / "logs" / "posh_granular.log")
-        if granular:
-            scores["experiments"]["granular_docent"] = {
-                "results": {
-                    "posh": {
-                        "mistakes_f1": float(granular.get("mistakes_f1", 0.0)),
-                        "omissions_f1": float(granular.get("omissions_f1", 0.0)),
-                    }
+    if args.experiment in {"coarse_docent", "all"}:
+        coarse = evaluate_coarse_docent(Path(args.coarse_outputs))
+        scores["experiments"]["coarse_docent"] = {
+            "results": {
+                "posh": {
+                    "mistakes_acc": float(coarse["mistakes_accuracy"]),
+                    "mistakes_spearman": float(coarse["mistakes_spearman"]),
+                    "mistakes_kendall": float(coarse["mistakes_kendall"]),
+                    "omissions_acc": float(coarse["omissions_accuracy"]),
+                    "omissions_spearman": float(coarse["omissions_spearman"]),
+                    "omissions_kendall": float(coarse["omissions_kendall"]),
+                    "overall_acc": float(coarse["overall_quality_accuracy"]),
+                    "overall_spearman": float(coarse["overall_quality_spearman"]),
+                    "overall_kendall": float(coarse["overall_quality_kendall"]),
                 }
             }
-
-    if experiment in {"coarse_docent", "all"}:
-        coarse = read_last_json(WORKSPACE / "logs" / "posh_coarse.log")
-        if coarse:
-            scores["experiments"]["coarse_docent"] = {
-                "results": {
-                    "posh": {
-                        "mistakes_acc": float(coarse.get("mistakes_accuracy", 0.0)),
-                        "mistakes_spearman": float(coarse.get("mistakes_spearman", 0.0)),
-                        "mistakes_kendall": float(coarse.get("mistakes_kendall", 0.0)),
-                        "omissions_acc": float(coarse.get("omissions_accuracy", 0.0)),
-                        "omissions_spearman": float(coarse.get("omissions_spearman", 0.0)),
-                        "omissions_kendall": float(coarse.get("omissions_kendall", 0.0)),
-                        "overall_acc": float(coarse.get("overall_quality_accuracy", 0.0)),
-                        "overall_spearman": float(coarse.get("overall_quality_spearman", 0.0)),
-                        "overall_kendall": float(coarse.get("overall_quality_kendall", 0.0)),
-                    }
-                }
-            }
-
+        }
     return scores
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--experiment", default="coarse_docent", choices=["coarse_docent", "all"])
     parser.add_argument(
-        "--experiment",
-        default="all",
-        choices=["coarse_docent", "granular_docent", "all"],
+        "--coarse-outputs",
+        default="/home/user/logs/posh_coarse_outputs.jsonl",
+        help="Per-description POSH score JSONL from method/run_posh.py.",
     )
-    parser.add_argument(
-        "--output",
-        default="/home/user/scoring/scores.json",
-        help="Path to write scores.json.",
-    )
+    parser.add_argument("--output", default="/home/user/scoring/scores.json")
     args = parser.parse_args()
 
-    scores = build_scores(args.experiment)
+    scores = build_scores(args)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(scores, indent=2) + "\n")

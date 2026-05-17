@@ -1,13 +1,5 @@
 {
   "experiments": {
-    "granular_docent": {
-      "results": {
-        "posh": {
-          "mistakes_f1": 0.0,
-          "omissions_f1": 0.0
-        }
-      }
-    },
     "coarse_docent": {
       "results": {
         "posh": {

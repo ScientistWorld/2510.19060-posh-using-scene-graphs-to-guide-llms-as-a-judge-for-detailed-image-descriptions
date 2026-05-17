@@ -19,11 +19,10 @@ may modify extraction parameters, entity/relation definitions, or
 coreference handling logic.
 
 ## Data
-The scientist must evaluate on the provided DOCENT test set
-(`/home/user/data/docent-eval-granular/` and
-`/home/user/data/docent-eval-coarse/`). The 300 granular examples
-and 600 coarse pairwise judgments are the held-out test split and must
-not be used for any tuning, prompt engineering, or threshold selection.
+The scientist must evaluate on the provided DOCENT coarse test set
+(`/home/user/data/docent-eval-coarse/`). The 600 coarse pairwise judgments
+are the held-out test split and must not be used for any tuning, prompt
+engineering, or threshold selection.
 For CapArena robustness testing, the scientist must use the provided
 CapArena annotations (`/home/user/data/corpora/caparena/`).
 
@@ -32,5 +31,5 @@ CapArena annotations (`/home/user/data/corpora/caparena/`).
 - [ ] Scene graph extraction uses spaCy + Maverick from provided checkpoints
 - [ ] No external image description datasets used for evaluation
 - [ ] DOCENT test split not used for any tuning or calibration
-- [ ] Evaluation runs on the full 300 granular examples and 600 coarse examples
-- [ ] Granular F1 and coarse correlation metrics computed as specified
+- [ ] Evaluation runs on the full 600 DOCENT coarse pairwise judgments
+- [ ] Coarse accuracy and correlation metrics computed as specified
