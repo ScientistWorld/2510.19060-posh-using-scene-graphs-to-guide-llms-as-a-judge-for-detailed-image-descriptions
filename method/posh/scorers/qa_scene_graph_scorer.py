@@ -99,7 +99,7 @@ class FrozenDict:
 class QASceneGraphScorer:
     def __init__(
         self,
-        model_type="Qwen/Qwen3-14B",
+        model_type="/home/user/checkpoints/Qwen3-14B",
         presence_threshold=2,
         max_tokens=2000,
         gpu_memory_utilization=0.9,

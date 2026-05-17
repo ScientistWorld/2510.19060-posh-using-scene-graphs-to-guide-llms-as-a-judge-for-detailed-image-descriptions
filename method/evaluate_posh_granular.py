@@ -7,11 +7,12 @@ import random
 import string
 import argparse
 import numpy as np
+import pandas as pd
 from tqdm import tqdm
 from functools import partial
 from tabulate import tabulate
 from operator import itemgetter
-from datasets import load_dataset
+from pathlib import Path
 from collections import defaultdict
 from intervaltree import Interval, IntervalTree
 
@@ -22,6 +23,15 @@ from posh.posh import PoSh
 from posh.graphs.text_graphs import SceneGraphExtractor
 
 LABELED_TOKENS_TO_SKIP = set(string.punctuation) | {""}
+DOCENT_GRANULAR_PATH = "/home/user/data/downloads/docent-eval-granular/data"
+
+
+def load_docent_granular():
+    df = pd.concat(
+        [pd.read_parquet(path) for path in sorted(Path(DOCENT_GRANULAR_PATH).glob("*.parquet"))],
+        ignore_index=True,
+    )
+    return df.to_dict("records")
 
 
 def get_texts(docent):
@@ -33,7 +43,7 @@ def get_texts(docent):
 
 def get_parsed_texts(texts):
     spacy.prefer_gpu()
-    nlp = spacy.load("en_core_web_trf")
+    nlp = spacy.load("/home/user/checkpoints/en_core_web_trf")
     return {
         text: doc
         for text, doc in zip(
@@ -386,7 +396,7 @@ if __name__ == "__main__":
     parser.add_argument("--cache-dir", type=str, default=None)
     args = parser.parse_args()
 
-    docent = load_dataset("amitha/docent-eval-granular", split="test")
+    docent = load_docent_granular()
     docent_texts = get_texts(docent)
     docent_parsed_texts = get_parsed_texts(docent_texts)
     docent_sgs = get_sgs(

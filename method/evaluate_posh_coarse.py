@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from datetime import datetime
 from operator import itemgetter
-from datasets import load_dataset
+from pathlib import Path
 from sklearn.metrics import accuracy_score
 from collections import defaultdict, Counter
 from scipy.stats import spearmanr, kendalltau
@@ -28,13 +28,17 @@ DOCENT_2_BETTER = 2
 # https://github.com/njucckevin/CapArena?tab=readme-ov-file#reproduce-paper-results
 
 CAPARENA_PATH = "corpora/caparena/caparena_annots_eval.json"
+DOCENT_COARSE_PATH = "/home/user/data/downloads/docent-eval-coarse/data"
 
 
 def load_coarse_benchmark(benchmark_name, subset):
     generation_reference_pairs, pairwise_rankings = set(), []
     if benchmark_name == "docent":
-        docent = load_dataset("amitha/docent-eval-coarse", split="test")
-        for row in docent:
+        docent = pd.concat(
+            [pd.read_parquet(path) for path in sorted(Path(DOCENT_COARSE_PATH).glob("*.parquet"))],
+            ignore_index=True,
+        )
+        for _, row in docent.iterrows():
             if subset is not None and row['uuid'] not in subset:
                 continue
 

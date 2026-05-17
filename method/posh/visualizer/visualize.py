@@ -39,10 +39,11 @@ from typing import Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 import argparse
 import json
 
+import pandas as pd
 from PIL import Image
-from datasets import load_dataset
 
 SpanInput = Union[Sequence[int], Tuple[int, int], Mapping[str, int]]
+DOCENT_GRANULAR_PATH = "/home/user/data/downloads/docent-eval-granular/data"
 
 
 @dataclass(frozen=True)
@@ -381,13 +382,19 @@ if __name__ == "__main__":
     parser.add_argument("--save-path", type=str, default="visualization.html")
     args = parser.parse_args()
 
-    dataset = load_dataset("amitha/docent-eval-granular")
+    dataset = pd.concat(
+        [pd.read_parquet(path) for path in sorted(Path(DOCENT_GRANULAR_PATH).glob("*.parquet"))],
+        ignore_index=True,
+    )
 
-    assert args.idx < len(dataset["test"]), f"Index {args.idx} out of range!"
+    assert args.idx < len(dataset), f"Index {args.idx} out of range!"
 
-    item = dataset["test"][args.idx]
+    item = dataset.iloc[args.idx].to_dict()
+    image = item["image"]
+    if isinstance(image, dict) and image.get("bytes") is not None:
+        image = Image.open(BytesIO(image["bytes"]))
     save_visualization(
-        item["image"],
+        image,
         item["reference"],
         item["generation"],
         json.loads(item["mistakes"]),

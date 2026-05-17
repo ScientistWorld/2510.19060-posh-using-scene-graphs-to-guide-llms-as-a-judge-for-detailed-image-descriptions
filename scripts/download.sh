@@ -12,7 +12,67 @@
 set -e
 cd /home/user
 
-mkdir -p data/downloads
+mkdir -p data/downloads checkpoints
+
+download_hf_repo() {
+    local repo_id="$1"
+    local repo_type="$2"
+    local local_dir="$3"
+    shift 3
+
+    mkdir -p "$local_dir"
+
+    local file_list
+    file_list="$(mktemp)"
+    python3 - "$repo_id" "$repo_type" "$@" > "$file_list" <<'PY'
+import fnmatch
+import json
+import sys
+import urllib.request
+
+repo_id = sys.argv[1]
+repo_type = sys.argv[2]
+exclude_patterns = sys.argv[3:]
+api_kind = "datasets" if repo_type == "dataset" else "models"
+api_url = f"https://huggingface.co/api/{api_kind}/{repo_id}"
+
+with urllib.request.urlopen(api_url) as response:
+    metadata = json.load(response)
+
+for sibling in metadata.get("siblings", []):
+    filename = sibling.get("rfilename")
+    if not filename:
+        continue
+    if any(fnmatch.fnmatch(filename, pattern) for pattern in exclude_patterns):
+        continue
+    print(filename)
+PY
+
+    while IFS= read -r relpath; do
+        [ -n "$relpath" ] || continue
+        local target="$local_dir/$relpath"
+        mkdir -p "$(dirname "$target")"
+        if [ -f "$target" ]; then
+            echo "$target already exists, skipping."
+            continue
+        fi
+
+        local url
+        url="$(python3 - "$repo_id" "$repo_type" "$relpath" <<'PY'
+import sys
+from urllib.parse import quote
+
+repo_id, repo_type, relpath = sys.argv[1:4]
+prefix = "datasets/" if repo_type == "dataset" else ""
+print(f"https://huggingface.co/{prefix}{repo_id}/resolve/main/{quote(relpath)}")
+PY
+)"
+        echo "Downloading $url"
+        curl -L -C - --fail "$url" -o "$target"
+    done < "$file_list"
+
+    rm -f "$file_list"
+}
 
 SPACY_WHEEL="data/downloads/en_core_web_trf-3.8.0-py3-none-any.whl"
 SPACY_MODEL_DIR="checkpoints/en_core_web_trf"
@@ -56,78 +116,31 @@ else
 fi
 
 # Qwen3-14B (QA scorer)
-if [ ! -d "/home/user/checkpoints/Qwen3-14B" ]; then
-    echo "Downloading Qwen3-14B..."
-    python3 -c "
-from huggingface_hub import snapshot_download
-snapshot_download('Qwen/Qwen3-14B', local_dir='/home/user/checkpoints/Qwen3-14B', tqdm_class=None)
-"
-    echo "Done."
-else
-    echo "Qwen3-14B already exists, skipping."
-fi
+echo "Syncing Qwen3-14B..."
+download_hf_repo "Qwen/Qwen3-14B" "model" "/home/user/checkpoints/Qwen3-14B"
+echo "Done."
 
 # Maverick coreference resolution model
-if [ ! -d "/home/user/checkpoints/maverick-mes-ontonotes" ]; then
-    echo "Downloading Maverick coref model..."
-    python3 -c "
-from huggingface_hub import snapshot_download
-snapshot_download('sapienzanlp/maverick-mes-ontonotes', local_dir='/home/user/checkpoints/maverick-mes-ontonotes', tqdm_class=None)
-"
-    echo "Done."
-else
-    echo "Maverick already exists, skipping."
-fi
+echo "Syncing Maverick coref model..."
+download_hf_repo "sapienzanlp/maverick-mes-ontonotes" "model" "/home/user/checkpoints/maverick-mes-ontonotes"
+echo "Done."
 
 # Maverick's encoder backbone, loaded by the maverick-coref package at runtime.
-if [ ! -d "/home/user/checkpoints/deberta-v3-large" ]; then
-    echo "Downloading microsoft/deberta-v3-large for Maverick..."
-    python3 -c "
-from huggingface_hub import snapshot_download
-snapshot_download(
-    'microsoft/deberta-v3-large',
-    local_dir='/home/user/checkpoints/deberta-v3-large',
-    ignore_patterns=['*.h5', '*.msgpack', '*.onnx', '*.tflite'],
-    tqdm_class=None,
-)
-"
-    echo "Done."
-else
-    echo "DeBERTa v3 large already exists, skipping."
-fi
+echo "Syncing microsoft/deberta-v3-large for Maverick..."
+download_hf_repo "microsoft/deberta-v3-large" "model" "/home/user/checkpoints/deberta-v3-large" "*.h5" "*.msgpack" "*.onnx" "*.tflite"
+echo "Done."
 
 # DOCENT datasets from HuggingFace
-if [ ! -d "/home/user/data/docent-eval-coarse" ]; then
-    echo "Downloading DOCENT coarse judgments..."
-    python3 -c "
-from huggingface_hub import snapshot_download
-snapshot_download('amitha/docent-eval-coarse', local_dir='/home/user/data/docent-eval-coarse', repo_type='dataset', tqdm_class=None)
-"
-    echo "Done."
-else
-    echo "DOCENT coarse already exists, skipping."
-fi
+echo "Syncing DOCENT coarse judgments..."
+download_hf_repo "amitha/docent-eval-coarse" "dataset" "/home/user/data/downloads/docent-eval-coarse"
+echo "Done."
 
-if [ ! -d "/home/user/data/docent-eval-granular" ]; then
-    echo "Downloading DOCENT granular judgments..."
-    python3 -c "
-from huggingface_hub import snapshot_download
-snapshot_download('amitha/docent-eval-granular', local_dir='/home/user/data/docent-eval-granular', repo_type='dataset', tqdm_class=None)
-"
-    echo "Done."
-else
-    echo "DOCENT granular already exists, skipping."
-fi
+echo "Syncing DOCENT granular judgments..."
+download_hf_repo "amitha/docent-eval-granular" "dataset" "/home/user/data/downloads/docent-eval-granular"
+echo "Done."
 
-if [ ! -d "/home/user/data/docent" ]; then
-    echo "Downloading DOCENT benchmark..."
-    python3 -c "
-from huggingface_hub import snapshot_download
-snapshot_download('amitha/docent', local_dir='/home/user/data/docent', repo_type='dataset', tqdm_class=None)
-"
-    echo "Done."
-else
-    echo "DOCENT already exists, skipping."
-fi
+echo "Syncing DOCENT benchmark..."
+download_hf_repo "amitha/docent" "dataset" "/home/user/data/downloads/docent"
+echo "Done."
 
 echo "All downloads complete."
