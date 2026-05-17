@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: method_runs
-notes: "Fixed scores.json format: removed type field from results, using flat structure matching validator expectations. Format now valid. Swarm job stuck - packages ready in /home/user/wheels, Python 3.12 configured in container.def. Actual evaluation scores (0.0 placeholders) are expected - next agent needs GPU access to run POSH evaluation."
+action: pending
+gpus: 1
+test: false
+milestone: none
+notes: ""
