@@ -20,6 +20,7 @@
 - Job `a9544960-242` confirmed the Maverick checkpoint issue was cleared far enough to re-enter POSH initialization, but spaCy failed on `require_gpu()` because the compute image does not include spaCy's CuPy-backed GPU stack even though vLLM can see CUDA.
 - Job `6501164e-076` confirmed spaCy CPU fallback works and POSH reaches Maverick coreference loading. Maverick then failed because its default `device="cuda"` forced PyTorch CUDA initialization during checkpoint restore.
 - Job `240df84f-63e` confirmed GPUs are visible on the compute node and spaCy/Maverick startup begins, but the full DOCENT run was orphan-killed at the 1-hour scheduler limit before any outputs were written. The run also exposed that Maverick depends on the DeBERTa v3 large encoder at runtime.
+- Job `d8d1d87a-aa1` confirmed the bounded offline setup works through scene graph extraction on the DOCENT subset. It failed when writing the scene-graph cache because the nested cache directory had not been created.
 - `scoring/scores.json` currently contains zero placeholder values and must be overwritten by the submitted GPU job.
 
 ## Remaining
@@ -43,6 +44,7 @@
 - `scripts/run.sh` prints a short GPU diagnostic before running POSH so the next job log records whether PyTorch and `nvidia-smi` can see the allocated device.
 - `checkpoints/deberta-v3-large` has been downloaded and `scripts/download.sh` now recreates it. Maverick's internal Hugging Face calls are redirected to this local path and jobs run in offline mode to avoid hidden compute-node network hangs.
 - The current DOCENT coarse job is bounded to the first 8 pairwise rows by default (`POSH_MAX_ROWS`) and evaluation filters to rows covered by the method output. This is a scale reduction to fit the scheduler limit; the POSH algorithm and DOCENT protocol are unchanged.
+- Scene graph and granular QA cache writers now create nested cache directories before writing.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.

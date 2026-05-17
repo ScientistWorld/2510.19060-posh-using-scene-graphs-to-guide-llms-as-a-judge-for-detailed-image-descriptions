@@ -1280,6 +1280,7 @@ class SceneGraphExtractor:
                 sgs.append(self.cache[text])
 
         if cache_path is not None and cache_updated:
+            os.makedirs(os.path.dirname(cache_path), exist_ok=True)
             with open(cache_path, "wb") as f:
                 pickle.dump(self.cache, f)
 

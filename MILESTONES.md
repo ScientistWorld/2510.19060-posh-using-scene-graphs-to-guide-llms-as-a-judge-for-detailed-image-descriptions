@@ -50,5 +50,9 @@
 - Reviewed killed job `240df84f-63e`: GPUs are visible, but the full DOCENT coarse run exceeded the 1-hour scheduler window before writing method outputs.
 - Downloaded Maverick's DeBERTa encoder dependency, redirected Maverick's Hugging Face loads to local offline files, and bounded the next run to a deterministic DOCENT coarse subset.
 
+### [2026-05-17 03:53] - none
+- Reviewed failed job `d8d1d87a-aa1`: the bounded offline run completed scene graph extraction but failed when writing the scene graph cache.
+- Fixed nested cache directory creation for both scene graphs and QA scorer caches before retrying.
+
 ## Stop Justification
 - Not stopped.

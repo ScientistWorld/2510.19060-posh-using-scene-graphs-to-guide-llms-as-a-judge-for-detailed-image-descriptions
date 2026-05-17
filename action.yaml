@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Run bounded POSH DOCENT coarse subset with local offline Maverick DeBERTa dependency to produce first real method outputs under the 1-hour job limit."
+notes: "Retry bounded POSH DOCENT coarse subset after fixing nested cache directory creation for scene graph and QA caches."
