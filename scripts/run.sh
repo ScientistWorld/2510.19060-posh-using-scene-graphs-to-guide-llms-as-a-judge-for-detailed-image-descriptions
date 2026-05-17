@@ -19,6 +19,17 @@ export TMPDIR="/dev/shm"
 mkdir -p "$TRANSFORMERS_CACHE" "$HF_DATASETS_CACHE" "$TORCH_HOME" checkpoints/cache logs scoring
 export PYTHONPATH="/home/user/method:${PYTHONPATH:-}"
 
+echo "=== GPU diagnostics ==="
+nvidia-smi || true
+python3 - <<'PY' || true
+import torch
+print("torch_cuda_available=", torch.cuda.is_available())
+print("torch_cuda_device_count=", torch.cuda.device_count())
+if torch.cuda.is_available():
+    print("torch_cuda_device_name=", torch.cuda.get_device_name(0))
+PY
+echo "=== End GPU diagnostics ==="
+
 bash scripts/method.sh
 
 echo "=== Full evaluation complete ==="

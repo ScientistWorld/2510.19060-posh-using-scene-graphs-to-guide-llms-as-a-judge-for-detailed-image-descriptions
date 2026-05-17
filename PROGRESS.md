@@ -18,6 +18,7 @@
 - Job `4ff516ea-4c5` confirmed spaCy parsing starts and Maverick loading is reached. It failed because PyTorch 2.6 defaults `torch.load` to `weights_only=True`, while the trusted Maverick Lightning checkpoint contains OmegaConf configuration objects.
 - Job `1a90e220-a4e` confirmed the trusted checkpoint-loading patch was invoked, but Lightning passed `weights_only=None`, so the first patch did not override the argument.
 - Job `a9544960-242` confirmed the Maverick checkpoint issue was cleared far enough to re-enter POSH initialization, but spaCy failed on `require_gpu()` because the compute image does not include spaCy's CuPy-backed GPU stack even though vLLM can see CUDA.
+- Job `6501164e-076` confirmed spaCy CPU fallback works and POSH reaches Maverick coreference loading. Maverick then failed because its default `device="cuda"` forced PyTorch CUDA initialization during checkpoint restore.
 - `scoring/scores.json` currently contains zero placeholder values and must be overwritten by the submitted GPU job.
 
 ## Remaining
@@ -37,6 +38,8 @@
 - Maverick checkpoint loading is patched locally to force `torch.load(..., weights_only=False)` for the trusted downloaded checkpoint, matching the behavior expected by the Maverick release before PyTorch 2.6 changed the default.
 - Scene graph parsing now uses `spacy.prefer_gpu()` instead of `spacy.require_gpu()`, preserving GPU use when available while allowing the parser to run on CPU when spaCy lacks GPU support. The Qwen/vLLM QA step still runs on the requested GPU.
 - Scene-graph cache filenames are sanitized so filesystem model paths remain inside `checkpoints/cache`.
+- Maverick coreference loading now passes `device="cpu"` explicitly. This keeps the paper's coreference-based scene graph algorithm intact while avoiding a CUDA dependency for the auxiliary coreference pass.
+- `scripts/run.sh` prints a short GPU diagnostic before running POSH so the next job log records whether PyTorch and `nvidia-smi` can see the allocated device.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.

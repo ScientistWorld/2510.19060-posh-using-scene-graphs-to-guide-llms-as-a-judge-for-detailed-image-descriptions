@@ -42,5 +42,9 @@
 - Reviewed failed job `a9544960-242`: POSH now gets past the Maverick checkpoint fix but fails at spaCy GPU enforcement because the container lacks spaCy's CuPy GPU backend.
 - Changed scene graph extraction to prefer spaCy GPU when usable and otherwise run the same parser on CPU, while leaving Qwen/vLLM scoring on GPU.
 
+### [2026-05-17 02:40] - none
+- Reviewed failed job `6501164e-076`: spaCy fallback works and POSH reaches Maverick, but Maverick's default CUDA device causes checkpoint restore to fail when PyTorch cannot initialize CUDA.
+- Forced Maverick coreference to CPU and added job-start GPU diagnostics before retrying the same POSH DOCENT coarse run.
+
 ## Stop Justification
 - Not stopped.

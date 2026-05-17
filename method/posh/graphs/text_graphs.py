@@ -23,7 +23,7 @@ CoreferenceResult = TypedDict(
 )
 
 
-def load_trusted_maverick_checkpoint(coref_model_name: str) -> Maverick:
+def load_trusted_maverick_checkpoint(coref_model_name: str, device: str = "cpu") -> Maverick:
     """Load Maverick checkpoints saved with Lightning configs under PyTorch 2.6."""
     import torch
 
@@ -35,7 +35,7 @@ def load_trusted_maverick_checkpoint(coref_model_name: str) -> Maverick:
 
     torch.load = trusted_load
     try:
-        return Maverick(coref_model_name)
+        return Maverick(coref_model_name, device=device)
     finally:
         torch.load = original_load
 
