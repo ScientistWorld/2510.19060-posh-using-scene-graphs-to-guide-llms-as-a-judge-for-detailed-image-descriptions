@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry POSH DOCENT coarse after confirmed vLLM CUDA import; adds pyarrow so DOCENT parquet files load before running POSH scoring."
+notes: "Retry POSH DOCENT coarse after switching spaCy model loading to checkpoints/en_core_web_trf and making download.sh recreate that checkpoint."

@@ -26,5 +26,9 @@
 - Reviewed failed job `c2112731-f56`: vLLM now imports and detects CUDA, so the previous ABI issue is fixed.
 - Added explicit `pyarrow` installation after the run failed while loading DOCENT parquet files.
 
+### [2026-05-17 02:18] - none
+- Reviewed failed job `e1eebf0c-7fe`: POSH reached scene graph extraction but failed to load `en_core_web_trf` as a spaCy package.
+- Switched POSH to load the existing `checkpoints/en_core_web_trf` model directory and updated `download.sh` to recreate that directory from the verified wheel.
+
 ## Stop Justification
 - Not stopped.

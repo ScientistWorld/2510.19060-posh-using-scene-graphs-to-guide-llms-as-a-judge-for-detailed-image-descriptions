@@ -14,6 +14,7 @@
 - The latest attempted run reached the POSH entrypoint but failed while importing vLLM because the container lacked CUDA runtime libraries (`libcudart.so.12`); evaluation also failed because `scripts/evaluate.sh` invoked `python` instead of `python3`.
 - Job `522de810-63a` confirmed CUDA libraries are now present, but vLLM still failed at import with an ABI mismatch against PyTorch (`undefined symbol: c10::cuda::SetDevice`) because the resolver installed `vllm==0.2.5` with `torch==2.12.0`.
 - Job `c2112731-f56` confirmed the pinned torch/vLLM stack imports and detects CUDA. POSH then failed at DOCENT parquet loading because the new dependency set did not include a parquet engine.
+- Job `e1eebf0c-7fe` confirmed DOCENT parquet loading proceeds into POSH scene graph extraction, then failed because `spacy.load("en_core_web_trf")` could not find an installed package in the compute overlay.
 - `scoring/scores.json` currently contains zero placeholder values and must be overwritten by the submitted GPU job.
 
 ## Remaining
@@ -29,6 +30,7 @@
 - The next retry adds CUDA 12.4 system libraries to the container, switches evaluation to `python3`, and uses workspace-local Hugging Face caches so the job can write tokenizer/model cache metadata.
 - The next overlay install pins a coherent `torch==2.6.0`, `vllm==0.8.5.post1`, `transformers==4.51.3`, and `huggingface-hub==0.36.2` stack. `scripts/method.sh` now uses `pipefail` so evaluator failures cannot mask method-run failures.
 - `pyarrow==24.0.0` is now explicitly installed so DOCENT parquet files load under both `method/` and `eval/`.
+- POSH now loads the spaCy transformer model by filesystem path (`checkpoints/en_core_web_trf`) instead of by package name. `scripts/download.sh` extracts that checkpoint from the verified wheel so fresh clones can recreate it.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.

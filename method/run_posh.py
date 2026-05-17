@@ -46,6 +46,7 @@ def run_coarse_docent(args: argparse.Namespace) -> None:
     references = list(map(itemgetter(2), generation_reference_pairs))
 
     posh = PoSh(
+        sg_spacy_model=args.sg_spacy_model,
         qa_gpu_memory_utilization=args.gpu_memory_utilization,
         qa_tensor_parallel_size=1,
         qa_enable_prefix_caching=True,
@@ -91,6 +92,7 @@ def main() -> None:
     parser.add_argument("--output", default="/home/user/logs/posh_coarse_outputs.jsonl")
     parser.add_argument("--cache-dir", default=None)
     parser.add_argument("--overwrite-cache", action="store_true")
+    parser.add_argument("--sg-spacy-model", default="/home/user/checkpoints/en_core_web_trf")
     parser.add_argument("--gpu-memory-utilization", type=float, default=0.9)
     parser.add_argument("--verbosity", default="quiet")
     args = parser.parse_args()

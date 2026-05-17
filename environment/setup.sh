@@ -35,9 +35,5 @@ uv pip install --system \
     "pytorch-lightning>=1.8.0" \
     maverick-coref
 
-if [ -f /home/user/data/downloads/en_core_web_trf-3.8.0-py3-none-any.whl ]; then
-    uv pip install --system /home/user/data/downloads/en_core_web_trf-3.8.0-py3-none-any.whl
-fi
-
 echo "Installation complete"
 # Updated setup: Sun May 17 02:02:00 UTC 2026

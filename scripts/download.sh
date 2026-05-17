@@ -14,6 +14,7 @@ cd /home/user
 mkdir -p data/downloads
 
 SPACY_WHEEL="data/downloads/en_core_web_trf-3.8.0-py3-none-any.whl"
+SPACY_MODEL_DIR="checkpoints/en_core_web_trf"
 if [ ! -f "$SPACY_WHEEL" ]; then
     echo "Downloading spaCy en_core_web_trf model wheel..."
     curl -L \
@@ -22,6 +23,35 @@ if [ ! -f "$SPACY_WHEEL" ]; then
     echo "Done."
 else
     echo "spaCy en_core_web_trf wheel already exists, skipping."
+fi
+if [ ! -f "$SPACY_MODEL_DIR/meta.json" ]; then
+    echo "Extracting spaCy en_core_web_trf model to checkpoints..."
+    python3 - <<'PY'
+from pathlib import Path
+import shutil
+import zipfile
+
+wheel = Path("data/downloads/en_core_web_trf-3.8.0-py3-none-any.whl")
+target = Path("checkpoints/en_core_web_trf")
+tmp = Path("data/downloads/en_core_web_trf_extract")
+
+if tmp.exists():
+    shutil.rmtree(tmp)
+tmp.mkdir(parents=True)
+
+with zipfile.ZipFile(wheel) as archive:
+    members = [name for name in archive.namelist() if name.startswith("en_core_web_trf/")]
+    archive.extractall(tmp, members)
+
+if target.exists():
+    shutil.rmtree(target)
+target.parent.mkdir(parents=True, exist_ok=True)
+shutil.move(str(tmp / "en_core_web_trf"), target)
+shutil.rmtree(tmp)
+PY
+    echo "Done."
+else
+    echo "spaCy en_core_web_trf checkpoint already exists, skipping."
 fi
 
 # Qwen3-14B (QA scorer)
