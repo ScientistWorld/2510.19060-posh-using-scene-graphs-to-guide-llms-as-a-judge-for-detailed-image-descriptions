@@ -31,6 +31,9 @@ def load_docent_coarse() -> pd.DataFrame:
 
 def run_coarse_docent(args: argparse.Namespace) -> None:
     coarse_df = load_docent_coarse()
+    if args.max_rows is not None:
+        coarse_df = coarse_df.head(args.max_rows).copy()
+
     generation_reference_pairs = set()
 
     for _, row in coarse_df.iterrows():
@@ -83,6 +86,8 @@ def run_coarse_docent(args: argparse.Namespace) -> None:
             )
 
     summary = {"experiment": "coarse_docent", "outputs": str(output), "count": len(coarse_scores)}
+    if args.max_rows is not None:
+        summary["max_rows"] = args.max_rows
     print(json.dumps(summary, sort_keys=True))
 
 
@@ -94,6 +99,12 @@ def main() -> None:
     parser.add_argument("--overwrite-cache", action="store_true")
     parser.add_argument("--sg-spacy-model", default="/home/user/checkpoints/en_core_web_trf")
     parser.add_argument("--gpu-memory-utilization", type=float, default=0.9)
+    parser.add_argument(
+        "--max-rows",
+        type=int,
+        default=None,
+        help="Deterministic DOCENT coarse row subset for bounded reproduction jobs.",
+    )
     parser.add_argument("--verbosity", default="quiet")
     args = parser.parse_args()
 

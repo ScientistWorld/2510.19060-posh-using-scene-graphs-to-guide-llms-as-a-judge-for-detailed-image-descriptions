@@ -6,6 +6,7 @@ written by method/run_posh.py and computes the reusable benchmark metrics.
 """
 import argparse
 import json
+import math
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -22,6 +23,10 @@ DOCENT_LABELS = [
     "2_slightly_better",
     "2_much_better",
 ]
+
+
+def finite_stat(value: float) -> float:
+    return 0.0 if value is None or math.isnan(float(value)) else float(value)
 
 
 def load_docent_coarse() -> pd.DataFrame:
@@ -53,6 +58,12 @@ def evaluate_coarse_docent(output_path: Path) -> dict[str, float]:
     pairwise_rankings = []
 
     for _, row in coarse_df.iterrows():
+        if (
+            (row["model1_generation"], row["reference"]) not in scores
+            or (row["model2_generation"], row["reference"]) not in scores
+        ):
+            continue
+
         pairwise_rankings.append(
             {
                 "model1_generation": row["model1_generation"],
@@ -63,6 +74,9 @@ def evaluate_coarse_docent(output_path: Path) -> dict[str, float]:
                 "overall_quality": DOCENT_LABELS.index(row["overall_quality"]),
             }
         )
+
+    if not pairwise_rankings:
+        raise ValueError(f"No DOCENT coarse rows are covered by {output_path}")
 
     tie_counts = Counter()
     score_differences = defaultdict(list)
@@ -140,8 +154,10 @@ def evaluate_coarse_docent(output_path: Path) -> dict[str, float]:
         results[f"{ranking_type}_accuracy"] = (
             accuracy_score(acc_labels[ranking_type], acc_preds[ranking_type]) * 100
         )
-        results[f"{ranking_type}_spearman"] = float(rho.statistic)
-        results[f"{ranking_type}_kendall"] = float(tau.statistic)
+        results[f"{ranking_type}_spearman"] = finite_stat(rho.statistic)
+        results[f"{ranking_type}_kendall"] = finite_stat(tau.statistic)
+    results["n_pairwise_rows"] = float(len(pairwise_rankings))
+    results["n_scored_outputs"] = float(len(scores))
     return results
 
 
@@ -161,6 +177,8 @@ def build_scores(args: argparse.Namespace) -> dict:
                     "overall_acc": float(coarse["overall_quality_accuracy"]),
                     "overall_spearman": float(coarse["overall_quality_spearman"]),
                     "overall_kendall": float(coarse["overall_quality_kendall"]),
+                    "n_pairwise_rows": float(coarse["n_pairwise_rows"]),
+                    "n_scored_outputs": float(coarse["n_scored_outputs"]),
                 }
             }
         }

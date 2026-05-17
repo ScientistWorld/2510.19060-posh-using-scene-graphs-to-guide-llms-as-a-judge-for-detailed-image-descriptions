@@ -46,5 +46,9 @@
 - Reviewed failed job `6501164e-076`: spaCy fallback works and POSH reaches Maverick, but Maverick's default CUDA device causes checkpoint restore to fail when PyTorch cannot initialize CUDA.
 - Forced Maverick coreference to CPU and added job-start GPU diagnostics before retrying the same POSH DOCENT coarse run.
 
+### [2026-05-17 03:52] - none
+- Reviewed killed job `240df84f-63e`: GPUs are visible, but the full DOCENT coarse run exceeded the 1-hour scheduler window before writing method outputs.
+- Downloaded Maverick's DeBERTa encoder dependency, redirected Maverick's Hugging Face loads to local offline files, and bounded the next run to a deterministic DOCENT coarse subset.
+
 ## Stop Justification
 - Not stopped.

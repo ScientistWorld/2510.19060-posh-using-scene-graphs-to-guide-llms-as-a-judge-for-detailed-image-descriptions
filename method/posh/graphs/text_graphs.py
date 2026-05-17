@@ -26,18 +26,46 @@ CoreferenceResult = TypedDict(
 def load_trusted_maverick_checkpoint(coref_model_name: str, device: str = "cpu") -> Maverick:
     """Load Maverick checkpoints saved with Lightning configs under PyTorch 2.6."""
     import torch
+    from transformers import AutoConfig, AutoModel, AutoTokenizer
 
     original_load = torch.load
+    original_model_from_pretrained = AutoModel.from_pretrained
+    original_config_from_pretrained = AutoConfig.from_pretrained
+    original_tokenizer_from_pretrained = AutoTokenizer.from_pretrained
+    local_deberta = "/home/user/checkpoints/deberta-v3-large"
+
+    def local_model_name(name):
+        if name == "microsoft/deberta-v3-large" and os.path.exists(local_deberta):
+            return local_deberta
+        return name
 
     def trusted_load(*args, **kwargs):
         kwargs["weights_only"] = False
         return original_load(*args, **kwargs)
 
+    def local_model_from_pretrained(cls, name, *args, **kwargs):
+        kwargs.setdefault("local_files_only", True)
+        return original_model_from_pretrained(local_model_name(name), *args, **kwargs)
+
+    def local_config_from_pretrained(cls, name, *args, **kwargs):
+        kwargs.setdefault("local_files_only", True)
+        return original_config_from_pretrained(local_model_name(name), *args, **kwargs)
+
+    def local_tokenizer_from_pretrained(cls, name, *args, **kwargs):
+        kwargs.setdefault("local_files_only", True)
+        return original_tokenizer_from_pretrained(local_model_name(name), *args, **kwargs)
+
     torch.load = trusted_load
+    AutoModel.from_pretrained = classmethod(local_model_from_pretrained)
+    AutoConfig.from_pretrained = classmethod(local_config_from_pretrained)
+    AutoTokenizer.from_pretrained = classmethod(local_tokenizer_from_pretrained)
     try:
         return Maverick(coref_model_name, device=device)
     finally:
         torch.load = original_load
+        AutoModel.from_pretrained = original_model_from_pretrained
+        AutoConfig.from_pretrained = original_config_from_pretrained
+        AutoTokenizer.from_pretrained = original_tokenizer_from_pretrained
 
 
 class SceneGraphExtractor:

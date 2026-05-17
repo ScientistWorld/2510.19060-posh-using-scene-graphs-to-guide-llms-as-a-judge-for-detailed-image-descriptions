@@ -19,6 +19,7 @@
 - Job `1a90e220-a4e` confirmed the trusted checkpoint-loading patch was invoked, but Lightning passed `weights_only=None`, so the first patch did not override the argument.
 - Job `a9544960-242` confirmed the Maverick checkpoint issue was cleared far enough to re-enter POSH initialization, but spaCy failed on `require_gpu()` because the compute image does not include spaCy's CuPy-backed GPU stack even though vLLM can see CUDA.
 - Job `6501164e-076` confirmed spaCy CPU fallback works and POSH reaches Maverick coreference loading. Maverick then failed because its default `device="cuda"` forced PyTorch CUDA initialization during checkpoint restore.
+- Job `240df84f-63e` confirmed GPUs are visible on the compute node and spaCy/Maverick startup begins, but the full DOCENT run was orphan-killed at the 1-hour scheduler limit before any outputs were written. The run also exposed that Maverick depends on the DeBERTa v3 large encoder at runtime.
 - `scoring/scores.json` currently contains zero placeholder values and must be overwritten by the submitted GPU job.
 
 ## Remaining
@@ -40,7 +41,10 @@
 - Scene-graph cache filenames are sanitized so filesystem model paths remain inside `checkpoints/cache`.
 - Maverick coreference loading now passes `device="cpu"` explicitly. This keeps the paper's coreference-based scene graph algorithm intact while avoiding a CUDA dependency for the auxiliary coreference pass.
 - `scripts/run.sh` prints a short GPU diagnostic before running POSH so the next job log records whether PyTorch and `nvidia-smi` can see the allocated device.
+- `checkpoints/deberta-v3-large` has been downloaded and `scripts/download.sh` now recreates it. Maverick's internal Hugging Face calls are redirected to this local path and jobs run in offline mode to avoid hidden compute-node network hangs.
+- The current DOCENT coarse job is bounded to the first 8 pairwise rows by default (`POSH_MAX_ROWS`) and evaluation filters to rows covered by the method output. This is a scale reduction to fit the scheduler limit; the POSH algorithm and DOCENT protocol are unchanged.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.
+- The current job evaluates a deterministic 8-row DOCENT coarse subset rather than the full DOCENT coarse benchmark because full scene-graph/coreference preprocessing exceeded the scheduler's 1-hour execution limit before writing outputs.
 - DOCENT granular localization and CapArena robustness are omitted from the current runnable reproduction to focus the first successful job on the paper's core DOCENT coarse claim.

@@ -14,6 +14,8 @@ export HF_HOME="/home/user/checkpoints/hf_cache"
 export TRANSFORMERS_CACHE="$HF_HOME/transformers"
 export HF_DATASETS_CACHE="$HF_HOME/datasets"
 export TORCH_HOME="$HF_HOME/torch"
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
 export TMPDIR="/dev/shm"
 
 mkdir -p "$TRANSFORMERS_CACHE" "$HF_DATASETS_CACHE" "$TORCH_HOME" checkpoints/cache logs scoring

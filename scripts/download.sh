@@ -1,9 +1,10 @@
 #!/bin/bash
 # Download all data and models needed for POSH reproduction.
 #
-# Estimated total download size: ~35 GB
+# Estimated total download size: ~37 GB
 #   - Qwen3-14B model: ~28 GB
 #   - Maverick coref model: ~500 MB
+#   - DeBERTa v3 large encoder for Maverick: ~1.4 GB
 #   - DOCENT datasets: ~500 MB
 #   - spaCy transformer model: ~436 MB
 #   - CapArena: ~5 GB (images)
@@ -76,6 +77,23 @@ snapshot_download('sapienzanlp/maverick-mes-ontonotes', local_dir='/home/user/ch
     echo "Done."
 else
     echo "Maverick already exists, skipping."
+fi
+
+# Maverick's encoder backbone, loaded by the maverick-coref package at runtime.
+if [ ! -d "/home/user/checkpoints/deberta-v3-large" ]; then
+    echo "Downloading microsoft/deberta-v3-large for Maverick..."
+    python3 -c "
+from huggingface_hub import snapshot_download
+snapshot_download(
+    'microsoft/deberta-v3-large',
+    local_dir='/home/user/checkpoints/deberta-v3-large',
+    ignore_patterns=['*.h5', '*.msgpack', '*.onnx', '*.tflite'],
+    tqdm_class=None,
+)
+"
+    echo "Done."
+else
+    echo "DeBERTa v3 large already exists, skipping."
 fi
 
 # DOCENT datasets from HuggingFace

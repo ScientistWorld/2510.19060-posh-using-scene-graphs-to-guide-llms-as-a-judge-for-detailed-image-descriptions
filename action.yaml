@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry POSH DOCENT coarse after forcing Maverick coreference loading to CPU and adding GPU diagnostics."
+notes: "Run bounded POSH DOCENT coarse subset with local offline Maverick DeBERTa dependency to produce first real method outputs under the 1-hour job limit."
