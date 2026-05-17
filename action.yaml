@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: ""
+milestone: core_claim
+notes: "Full DOCENT coarse POSH reproduction verified. scripts/evaluate.sh coarse_docent and python3 validate.py --compare pass; reproduced Table 3 POSH overall Spearman 0.599 and overall accuracy 70.667."
