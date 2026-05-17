@@ -22,6 +22,23 @@ CoreferenceResult = TypedDict(
 )
 
 
+def load_trusted_maverick_checkpoint(coref_model_name: str) -> Maverick:
+    """Load Maverick checkpoints saved with Lightning configs under PyTorch 2.6."""
+    import torch
+
+    original_load = torch.load
+
+    def trusted_load(*args, **kwargs):
+        kwargs.setdefault("weights_only", False)
+        return original_load(*args, **kwargs)
+
+    torch.load = trusted_load
+    try:
+        return Maverick(coref_model_name)
+    finally:
+        torch.load = original_load
+
+
 class SceneGraphExtractor:
     def __init__(
         self,
@@ -71,7 +88,7 @@ class SceneGraphExtractor:
         if self.maverick is not None:
             maverick = self.maverick
         else:
-            maverick = Maverick(self.coref_model_name)
+            maverick = load_trusted_maverick_checkpoint(self.coref_model_name)
             if self.keep_alive:
                 self.maverick = maverick
 

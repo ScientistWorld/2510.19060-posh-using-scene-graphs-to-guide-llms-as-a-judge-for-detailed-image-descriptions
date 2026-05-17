@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry POSH DOCENT coarse after switching spaCy model loading to checkpoints/en_core_web_trf and making download.sh recreate that checkpoint."
+notes: "Retry POSH DOCENT coarse after patching trusted Maverick checkpoint loading for PyTorch 2.6 weights_only behavior."

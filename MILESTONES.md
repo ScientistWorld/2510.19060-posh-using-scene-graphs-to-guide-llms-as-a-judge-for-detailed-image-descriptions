@@ -30,5 +30,9 @@
 - Reviewed failed job `e1eebf0c-7fe`: POSH reached scene graph extraction but failed to load `en_core_web_trf` as a spaCy package.
 - Switched POSH to load the existing `checkpoints/en_core_web_trf` model directory and updated `download.sh` to recreate that directory from the verified wheel.
 
+### [2026-05-17 02:29] - none
+- Reviewed failed job `4ff516ea-4c5`: POSH reached Maverick coreference model loading, then failed on PyTorch 2.6 `weights_only=True` checkpoint loading.
+- Patched Maverick loading to use trusted full checkpoint deserialization for the local downloaded model.
+
 ## Stop Justification
 - Not stopped.
