@@ -21,4 +21,4 @@
 - The implemented computation follows the paper's algorithm: scene graph extraction with spaCy and Maverick, scene-graph-guided Qwen3-14B QA, granular precision/recall scoring, and coarse aggregation.
 
 ## Stop Justification
-- Completed at milestone `core_claim`. Higher milestones would require packaging additional paper settings such as DOCENT granular localization or CapArena robustness, but the reusable environment now reproduces the paper's central DOCENT coarse claim with measured scores.
+- Completed at milestone `core_claim`.
