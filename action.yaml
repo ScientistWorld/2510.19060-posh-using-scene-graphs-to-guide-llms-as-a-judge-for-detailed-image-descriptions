@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: "64-row POSH run completed with positive but still sub-claim correlations. Run full DOCENT coarse split with caches to test the paper's core claim."
+milestone: core_claim
+notes: "Full DOCENT coarse POSH run completed successfully; reproduced the paper's central Table 3 claim with measured scores and packaged reusable method/evaluation scripts."

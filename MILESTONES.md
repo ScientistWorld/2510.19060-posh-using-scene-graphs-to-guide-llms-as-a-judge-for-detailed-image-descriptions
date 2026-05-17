@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -74,4 +74,10 @@
 - Reproduced positive correlations across all DOCENT coarse dimensions: mistakes Spearman 0.515, omissions Spearman 0.369, and overall Spearman 0.379. This validates the method path but remains below the paper's overall/omission claim on this prefix subset.
 - Updated the run scripts to support `POSH_MAX_ROWS=all` and submitted a full DOCENT coarse run, reusing caches from the successful subset jobs.
 
+### [2026-05-17 05:45] - core_claim
+- Job `b84e2844-60c` completed with exit code 0 on the full DOCENT coarse split and wrote 400 per-description POSH scores.
+- `scripts/evaluate.sh coarse_docent` evaluated all 600 DOCENT coarse pairwise judgments and reproduced the paper's central POSH claim: overall accuracy 70.667, Spearman 0.599, Kendall 0.466.
+- `python3 validate.py --compare` passes, with reproduced POSH scores matching the paper's reported Table 3 values within normal rounding noise across mistakes, omissions, and overall quality.
+
 ## Stop Justification
+- Reached `core_claim` on the paper's central DOCENT coarse benchmark with the actual POSH algorithm and packaged reusable method/evaluation scripts. Remaining paper settings, DOCENT granular localization and CapArena robustness, are documented but not run in this reproduction.
