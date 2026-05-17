@@ -5,11 +5,24 @@
 #   - Qwen3-14B model: ~28 GB
 #   - Maverick coref model: ~500 MB
 #   - DOCENT datasets: ~500 MB
-#   - spaCy model: ~500 MB
+#   - spaCy transformer model: ~436 MB
 #   - CapArena: ~5 GB (images)
 
 set -e
-cd "$(dirname "$0")"
+cd /home/user
+
+mkdir -p data/downloads
+
+SPACY_WHEEL="data/downloads/en_core_web_trf-3.8.0-py3-none-any.whl"
+if [ ! -f "$SPACY_WHEEL" ]; then
+    echo "Downloading spaCy en_core_web_trf model wheel..."
+    curl -L \
+        https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.8.0/en_core_web_trf-3.8.0-py3-none-any.whl \
+        -o "$SPACY_WHEEL"
+    echo "Done."
+else
+    echo "spaCy en_core_web_trf wheel already exists, skipping."
+fi
 
 # Qwen3-14B (QA scorer)
 if [ ! -d "/home/user/checkpoints/Qwen3-14B" ]; then

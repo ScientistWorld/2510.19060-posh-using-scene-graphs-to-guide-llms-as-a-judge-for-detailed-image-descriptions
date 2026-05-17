@@ -7,7 +7,7 @@ from .scorers.qa_scene_graph_scorer import QASceneGraphScorer
 class PoSh:
     def __init__(
         self,
-        sg_spacy_model = "/home/user/checkpoints/en_core_web_trf",
+        sg_spacy_model="en_core_web_trf",
         sg_coref_model="/home/user/checkpoints/maverick-mes-ontonotes",
         sg_parse_batch_size=128,
         qa_model="/home/user/checkpoints/Qwen3-14B",

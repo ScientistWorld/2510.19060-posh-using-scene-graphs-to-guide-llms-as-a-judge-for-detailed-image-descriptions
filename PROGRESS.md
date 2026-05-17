@@ -1,29 +1,28 @@
 # Progress
 
 ## What Works
-- POSH method implementation (method/posh/): scene graph extraction with spaCy + Maverick coreference, QA scoring with Qwen3-14B via vLLM, coarse/granular aggregation
-- Full evaluation pipeline (eval/evaluate_posh.py): granular F1 and coarse correlation metrics
-- Baseline evaluation (eval/evaluate_baseline.py): BLEU, ROUGE-L
-- DOCENT data loaded: 300 granular + 600 coarse pairwise judgments as parquet files
-- Container definition fixed (container.def: apt-get only; setup.sh: pip + model download)
-- Qwen3-14B and Maverick models verified at /home/user/checkpoints/
-- Container build ready for submission
+- The paper's POSH algorithm is implemented under `method/posh/`: text scene graph extraction with spaCy + Maverick coreference, scene-graph component QA with Qwen3-14B through vLLM, granular precision/recall scores, and coarse precision/recall/F1 aggregation.
+- DOCENT coarse and granular parquet files are present locally under `data/`.
+- Qwen3-14B, Maverick, and `en_core_web_trf` checkpoints are present under `checkpoints/`.
+- `scripts/method.sh` now runs the proposed method and writes compact JSON result lines to `logs/`.
+- `scripts/evaluate.sh` is method-agnostic: it reads method outputs from `logs/` and writes `scoring/scores.json`.
+- `python validate.py --compare` passes with the current placeholder failed-run scores.
 
 ## Results
-GPU job submitted. Awaiting results from compute cluster.
-
-Paper targets:
-- Granular: POSH 0.580 mistakes F1, 0.680 omissions F1
-- Coarse DOCENT: POSH 60.7% acc, 0.519 Spearman (mistakes), 0.581 Spearman (omissions), 0.599 Spearman (overall)
+- No successful POSH GPU run has completed in the current state.
+- The previous attempted run failed before POSH executed because `posh` was not on the import path.
+- `scoring/scores.json` currently contains zero placeholder values from that failed run and must be overwritten by the submitted GPU job.
 
 ## Remaining
-1. Wait for GPU job results
-2. Verify scores against reference.json
-3. Run validate.py --compare
+1. Submit a GPU job running `scripts/run.sh`.
+2. Inspect the resulting POSH coarse and granular logs.
+3. Run `python validate.py --compare` after the job writes real scores.
+4. Update `MILESTONES.md`; claim `method_runs` only after the method executes end-to-end, and `core_claim` only if the scores support the paper's central claim.
 
 ## Issues
-- Root filesystem is only 64MB — all packages need to be installed via setup.sh on compute node
-- Container build is handled by scheduler — needs proper container.def and setup.sh
+- The current runnable target covers DOCENT granular and DOCENT coarse. CapArena remains paper-reported in `reference.json` but is not packaged as a current scoring target.
+- `environment/setup.sh` has been corrected to install Python packages with `uv pip install --system`; the next job will verify the container setup.
 
 ## Deviations from Paper
-None — using paper's exact method, models, and datasets. No scale reductions applied.
+- No algorithmic deviation is intended for POSH on DOCENT.
+- CapArena robustness is omitted from the current runnable reproduction to focus the first successful job on the paper's core DOCENT claim.

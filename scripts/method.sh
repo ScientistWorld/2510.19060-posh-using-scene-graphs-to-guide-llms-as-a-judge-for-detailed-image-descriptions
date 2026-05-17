@@ -7,12 +7,25 @@
 set -e
 cd /home/user
 
-echo "Running POSH evaluation on DOCENT..."
+mkdir -p checkpoints/cache logs scoring
+export PYTHONPATH="/home/user/method:${PYTHONPATH:-}"
 
-# Run coarse evaluation
-bash scripts/evaluate.sh coarse_docent
+echo "Running POSH method on DOCENT..."
 
-# Run granular evaluation
-bash scripts/evaluate.sh granular_docent
+python3 method/run_posh_eval.py \
+    --experiment coarse_docent \
+    --cache-dir checkpoints/cache \
+    --gpu-memory-utilization 0.9 \
+    --verbosity quiet \
+    2>&1 | tee logs/posh_coarse.log
+
+python3 method/run_posh_eval.py \
+    --experiment granular_docent \
+    --cache-dir checkpoints/cache \
+    --gpu-memory-utilization 0.9 \
+    --verbosity quiet \
+    2>&1 | tee logs/posh_granular.log
+
+bash scripts/evaluate.sh all
 
 echo "POSH evaluation complete."

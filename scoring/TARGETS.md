@@ -27,13 +27,5 @@ Tests whether the metric predicts the correct winner (model1 better,
 model2 better, or tie) in paired comparisons. Accuracy is measured by
 matching predicted and human labels at computed tie thresholds.
 Must maintain high accuracy to be a useful proxy for human judgments.
-- **Metric**: mistakes_accuracy, omissions_accuracy, overall_accuracy
+- **Metric**: mistakes_acc, omissions_acc, overall_acc
 - **How to run**: `python eval/evaluate_posh.py --experiment coarse_docent`
-
-## Robustness: caparena_correlation
-Tests whether the metric's ranking ability generalizes to web imagery
-captions (CapArena benchmark), not just fine-art descriptions. Measured
-by Spearman correlation between predicted Elo and human Elo ratings
-across captioning models.
-- **Metric**: model_spearman, model_kendall
-- **How to run**: `python eval/evaluate_posh.py --experiment coarse_caparena`

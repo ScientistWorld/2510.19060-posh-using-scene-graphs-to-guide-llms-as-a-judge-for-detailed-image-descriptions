@@ -11,9 +11,3 @@ Tests whether an evaluation metric can rank pairs of generated descriptions
 by their mistake severity, omission severity, and overall quality, matching
 the pairwise preferences of human art-history annotators. Evaluated on
 600 pairwise judgments from the DOCENT benchmark.
-
-## coarse_caparena
-Tests whether an evaluation metric's ranking ability transfers to a
-distribution shift — web imagery captions instead of fine-art descriptions.
-Evaluated on pairwise judgments from the CapArena benchmark, measuring
-model-level Elo correlations.

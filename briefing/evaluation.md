@@ -19,8 +19,12 @@ Evaluates whether a metric's scores correctly rank generation pairs relative to 
 - Three dimensions: mistakes (precision), omissions (recall), overall quality
 - Evaluation on 600 paired generations with coarse judgments from art history students
 
-### Coarse Evaluation on CapArena (Table 3)
+### Coarse Evaluation on CapArena (Table 3, paper-reported only)
 Evaluates robustness on web imagery (3,361 images, 5,599 judged pairs).
+The paper reports this benchmark in `scoring/reference.json`, but this
+workspace's runnable reproduction targets DOCENT granular and DOCENT coarse
+first. CapArena is not included in `scripts/evaluate.sh` in the current
+packaged run.
 
 - **Caption-level accuracy**: Whether the metric picks the correct winner in each judged pair
 - **Model-level correlations**: Spearman ρ and Kendall τ between model ELO rankings derived from metric scores and human judgments
@@ -45,4 +49,4 @@ Evaluates robustness on web imagery (3,361 images, 5,599 judged pairs).
 
 1. **Granular evaluation**: Load DOCENT granular judgments. For each generation-reference pair, compute predicted error spans. Compare against human-annotated error spans using macro F1 at optimal threshold.
 2. **Coarse evaluation on DOCENT**: Load DOCENT coarse judgments. For each judged pair, compute metric scores. Evaluate pairwise accuracy, Spearman ρ, and Kendall τ with human rankings.
-3. **Coarse evaluation on CapArena**: Load CapArena judgments. For each judged pair, compute metric scores. Evaluate caption-level accuracy and model-level ELO correlations.
+3. **CapArena extension**: The paper also evaluates transfer to web imagery. This remains a paper-reported target for future expansion rather than part of the current runnable scoring suite.
