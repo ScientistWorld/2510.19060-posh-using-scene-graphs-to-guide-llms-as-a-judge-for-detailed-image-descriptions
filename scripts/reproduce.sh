@@ -16,7 +16,7 @@ cd /home/user
 mkdir -p checkpoints/cache logs
 
 echo "=== Running lightweight baseline ==="
-bash scripts/baseline.sh bleu
+bash scripts/baseline.sh overlap
 
 echo "=== Running POSH method ==="
 bash scripts/method.sh

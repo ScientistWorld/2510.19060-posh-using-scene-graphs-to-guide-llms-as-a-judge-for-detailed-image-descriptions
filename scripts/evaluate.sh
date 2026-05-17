@@ -23,7 +23,7 @@ EXPERIMENT=${1:-all}
 COARSE_OUTPUTS_GLOB=${COARSE_OUTPUTS_GLOB:-/home/user/logs/*_coarse_outputs.jsonl}
 
 echo "=== Writing scoring/scores.json ==="
-python3 eval/evaluate_posh.py \
+python3 eval/evaluate_coarse.py \
     --experiment "$EXPERIMENT" \
     --coarse-outputs "$COARSE_OUTPUTS_GLOB" \
     --output scoring/scores.json

@@ -2,44 +2,46 @@
 
 ## Initial Assessment
 
-The workspace started at `core_claim` with a completed POSH DOCENT coarse
-reproduction. The claimed milestone was justified: the method implementation
-matches the paper's algorithmic structure, evaluation reads cached method
-outputs rather than importing method code, and the full DOCENT coarse scores
-closely reproduce the paper's reported Table 3 results.
+The workspace started at `core_claim`. That milestone is justified: the method
+artifacts implement the paper's described computation, the scored DOCENT coarse
+results closely match the paper's Table 3 POSH numbers, and evaluation reads
+JSONL artifacts rather than importing or rerunning method code.
 
 ## Issues Found
 
-- Minor: `briefing/evaluation.md`, `scoring/CONSTRAINTS.md`, and
-  `scoring/DIRECTION.md` exposed method details that should not appear in
-  method-agnostic or method-safe files for from-scratch scientists.
-- Minor: `scoring/reference.json` assigned nonzero coefficients to balanced
-  accuracy metrics, but the full `scripts/evaluate.sh` path did not emit those
-  metrics in `scoring/scores.json`.
+- Minor: the reusable top-level evaluator had already been generalized, but its
+  filename and comments still named the reproduced method. This was a
+  method-agnostic cleanup issue, not a scoring bug.
+- Cosmetic: `scripts/baseline.sh` still documented its legacy `bleu` alias as
+  the default even though the implemented diagnostic baseline is unigram
+  overlap.
 
 ## Fixes Applied
 
-- Rewrote the affected documentation to describe only the problem, output
-  interface, fixed data, constraints, and allowed research direction.
-- Added balanced accuracy computation to the full DOCENT coarse evaluator and
-  regenerated `scoring/scores.json`.
-- Clarified in `scoring/reference.json` that balanced accuracy is a
-  reproduction-added anti-shortcut metric rather than a paper-reported value.
-- Generalized the full DOCENT coarse evaluator to discover method artifacts by
-  filename, infer method names, and enforce full coverage by default.
-- Added a simple overlap baseline that writes the same JSONL artifact contract;
-  `scripts/baseline.sh overlap` scores it through the reusable evaluator.
-- Pinned official POSH scoring calls to `logs/posh_coarse_outputs.jsonl` so
-  diagnostic baseline artifacts cannot enter the reproduction scores.
-- Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`,
-  `scripts/evaluate_test.sh`, and `python3 validate.py --compare
-  --post-reproducer`; all passed.
+- Renamed `eval/evaluate_posh.py` to `eval/evaluate_coarse.py`, changed the
+  remaining method-specific comments/function names to neutral artifact
+  wording, and rewired `scripts/evaluate.sh`.
+- Updated `scripts/baseline.sh` and `scripts/reproduce.sh` to use `overlap` as
+  the documented baseline name.
+- Added `curl --fail` to the spaCy wheel fetch in `scripts/download.sh`.
+- Removed generated Python `__pycache__` directories.
+- Verified all explicit download endpoints in `scripts/download.sh`: the
+  spaCy model wheel and the Hugging Face API endpoints for Qwen3-14B,
+  Maverick, DeBERTa v3 large, DOCENT coarse, DOCENT granular, and DOCENT all
+  returned HTTP 200.
+- Re-ran:
+  `COARSE_OUTPUTS_GLOB=/home/user/logs/posh_coarse_outputs.jsonl bash scripts/evaluate.sh coarse_docent`,
+  `COARSE_OUTPUTS_GLOB=/home/user/logs/posh_coarse_outputs.jsonl bash scripts/evaluate_train.sh all`,
+  `COARSE_OUTPUTS_GLOB=/home/user/logs/posh_coarse_outputs.jsonl bash scripts/evaluate_test.sh all`,
+  and `python3 validate.py --compare --post-reproducer`; all passed.
 
 ## Final Judgment
 
 The workspace is ready to serve as a research gym. Improve-mode scientists can
-inspect the paper method and results, while from-scratch scientists can use the
-clean problem/evaluation/data interface without seeing method internals.
+inspect the paper method and results, while from-scratch scientists get a
+method-agnostic problem definition, fixed data interface, and reusable
+evaluator. The scoring rubric rewards agreement with human pairwise judgments
+and includes balanced accuracy checks to discourage tie-heavy shortcuts.
 
 - Milestone: core_claim
 - Ready for gym use: yes

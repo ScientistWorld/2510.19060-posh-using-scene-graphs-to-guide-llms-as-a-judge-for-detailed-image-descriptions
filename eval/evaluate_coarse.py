@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Evaluate POSH outputs against DOCENT human judgments.
+"""Evaluate candidate score artifacts against DOCENT coarse human judgments.
 
-This module does not import method code.  It reads per-description POSH scores
-written by method/run_posh.py and computes the reusable benchmark metrics.
+This module does not import method code. It reads per-description score JSONL
+artifacts and computes the reusable benchmark metrics.
 """
 import argparse
 import glob
@@ -40,7 +40,7 @@ def load_docent_coarse() -> pd.DataFrame:
     )
 
 
-def load_posh_coarse_outputs(path: Path) -> dict[tuple[str, str], dict[str, float]]:
+def load_coarse_outputs(path: Path) -> dict[tuple[str, str], dict[str, float]]:
     scores = {}
     with path.open() as f:
         for line in f:
@@ -85,7 +85,7 @@ def discover_output_files(pattern: str) -> dict[str, Path]:
 
 def evaluate_coarse_docent(output_path: Path, min_coverage: float) -> dict[str, float]:
     coarse_df = load_docent_coarse()
-    scores = load_posh_coarse_outputs(output_path)
+    scores = load_coarse_outputs(output_path)
     pairwise_rankings = []
     missing = 0
 

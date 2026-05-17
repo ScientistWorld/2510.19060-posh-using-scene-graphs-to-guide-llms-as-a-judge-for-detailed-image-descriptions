@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-17 05:31] - core_claim
+- Final verifier confirmed the `core_claim` milestone remains justified.
+- Renamed the reusable full evaluator to method-neutral `eval/evaluate_coarse.py` and removed remaining method-specific evaluator comments.
+- Verified explicit download endpoints and reran full, train, and test POSH scoring plus `python3 validate.py --compare --post-reproducer`; all passed.
+
 ### [2026-05-17 05:26] - core_claim
 - Hardened the reusable evaluator contract: method artifacts are discovered from `*_coarse_outputs.jsonl`, method names are inferred from filenames, and missing DOCENT coarse coverage is now an error by default.
 - Added a diagnostic overlap baseline that writes the same output schema and can be scored through `scripts/baseline.sh overlap`.

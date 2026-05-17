@@ -77,7 +77,7 @@ SPACY_WHEEL="data/downloads/en_core_web_trf-3.8.0-py3-none-any.whl"
 SPACY_MODEL_DIR="checkpoints/en_core_web_trf"
 if [ ! -f "$SPACY_WHEEL" ]; then
     echo "Downloading spaCy en_core_web_trf model wheel..."
-    curl -L \
+    curl -L --fail \
         https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.8.0/en_core_web_trf-3.8.0-py3-none-any.whl \
         -o "$SPACY_WHEEL"
     echo "Done."

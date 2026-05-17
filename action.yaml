@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Core claim reproduced and packaged; evaluator is reusable, coverage-checked, baseline contract added, and post-reproducer validation passed."
+notes: "Final verification passed at core_claim; method-neutral evaluator, verified downloads, reusable scoring, and post-reproducer validation all confirmed."

@@ -4,12 +4,12 @@
 # Baselines: simple unigram-overlap baseline
 #
 # Usage:
-#   bash scripts/baseline.sh [bleu]
+#   bash scripts/baseline.sh [overlap]
 
 set -e
 cd /home/user
 
-BASELINE=${1:-bleu}
+BASELINE=${1:-overlap}
 
 if [ "$BASELINE" == "bleu" ] || [ "$BASELINE" == "overlap" ]; then
     echo "=== Running unigram-overlap baseline on DOCENT coarse ==="

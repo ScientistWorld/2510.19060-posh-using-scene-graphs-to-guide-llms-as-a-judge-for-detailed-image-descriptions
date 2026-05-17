@@ -1,6 +1,7 @@
 # Progress
 
 ## What Works
+- Final verifier pass on 2026-05-17 05:31 confirmed the workspace at `core_claim`, renamed the reusable full evaluator to method-neutral `eval/evaluate_coarse.py`, verified explicit download endpoints, and reran full/train/test scoring plus post-reproducer validation successfully.
 - Final packaging pass on 2026-05-17 05:26 hardened the gym interface: `scripts/evaluate.sh` now discovers any `*_coarse_outputs.jsonl` method artifact, enforces full output coverage by default, and can be pinned with `COARSE_OUTPUTS_GLOB` for official POSH-only scoring.
 - A lightweight `baseline/overlap_coarse.py` diagnostic baseline now writes the same per-description JSONL artifact contract and is runnable through `scripts/baseline.sh overlap`.
 - Final verification on 2026-05-17 05:17 confirmed the workspace is ready for gym use at `core_claim`: method-agnostic docs were cleaned, full-run balanced accuracy is now emitted for all nonzero scoring metrics, and full/train/test evaluation plus validation pass.
