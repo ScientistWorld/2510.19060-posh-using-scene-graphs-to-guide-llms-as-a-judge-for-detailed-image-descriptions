@@ -1,28 +1,24 @@
 {
-  "experiments": {
-    "granular_docent": {
-      "results": {
-        "posh": {
-          "type": "proposed",
-          "mistakes_f1": 0.0,
-          "omissions_f1": 0.0
-        }
+  "granular_docent": {
+    "results": {
+      "posh": {
+        "mistakes_f1": 0.0,
+        "omissions_f1": 0.0
       }
-    },
-    "coarse_docent": {
-      "results": {
-        "posh": {
-          "type": "proposed",
-          "mistakes_acc": 0.0,
-          "mistakes_spearman": 0.0,
-          "mistakes_kendall": 0.0,
-          "omissions_acc": 0.0,
-          "omissions_spearman": 0.0,
-          "omissions_kendall": 0.0,
-          "overall_acc": 0.0,
-          "overall_spearman": 0.0,
-          "overall_kendall": 0.0
-        }
+    }
+  },
+  "coarse_docent": {
+    "results": {
+      "posh": {
+        "mistakes_acc": 0.0,
+        "mistakes_spearman": 0.0,
+        "mistakes_kendall": 0.0,
+        "omissions_acc": 0.0,
+        "omissions_spearman": 0.0,
+        "omissions_kendall": 0.0,
+        "overall_acc": 0.0,
+        "overall_spearman": 0.0,
+        "overall_kendall": 0.0
       }
     }
   }
