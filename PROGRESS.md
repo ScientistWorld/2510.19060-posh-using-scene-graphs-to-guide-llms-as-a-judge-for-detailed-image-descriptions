@@ -21,7 +21,7 @@
 - Job `6501164e-076` confirmed spaCy CPU fallback works and POSH reaches Maverick coreference loading. Maverick then failed because its default `device="cuda"` forced PyTorch CUDA initialization during checkpoint restore.
 - Job `240df84f-63e` confirmed GPUs are visible on the compute node and spaCy/Maverick startup begins, but the full DOCENT run was orphan-killed at the 1-hour scheduler limit before any outputs were written. The run also exposed that Maverick depends on the DeBERTa v3 large encoder at runtime.
 - Job `d8d1d87a-aa1` confirmed the bounded offline setup works through scene graph extraction on the DOCENT subset. It failed when writing the scene-graph cache because the nested cache directory had not been created.
-- `scoring/scores.json` currently contains zero placeholder values and must be overwritten by the submitted GPU job.
+- `scoring/scores.json` currently records that no scored POSH run has completed; the previous placeholder zero metrics were removed because they were not measured results.
 
 ## Remaining
 1. Retry the bounded DOCENT coarse subset after the cache-directory fix and verify that POSH writes real method outputs.
