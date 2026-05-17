@@ -18,7 +18,7 @@ mkdir -p logs scoring checkpoints/cache
 EXPERIMENT=${1:-all}
 
 echo "=== Writing scoring/scores.json ==="
-python eval/evaluate_posh.py \
+python3 eval/evaluate_posh.py \
     --experiment "$EXPERIMENT" \
     --coarse-outputs logs/posh_coarse_outputs.jsonl \
     --output scoring/scores.json

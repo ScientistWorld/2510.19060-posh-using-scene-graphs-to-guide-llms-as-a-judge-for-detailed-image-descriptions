@@ -11,6 +11,7 @@
 ## Results
 - No successful POSH GPU run has completed in the current state.
 - The previous attempted run failed before POSH executed because `posh` was not on the import path.
+- The latest attempted run reached the POSH entrypoint but failed while importing vLLM because the container lacked CUDA runtime libraries (`libcudart.so.12`); evaluation also failed because `scripts/evaluate.sh` invoked `python` instead of `python3`.
 - `scoring/scores.json` currently contains zero placeholder values and must be overwritten by the submitted GPU job.
 
 ## Remaining
@@ -23,6 +24,7 @@
 - The current runnable target covers DOCENT coarse. DOCENT granular and CapArena remain paper-reported in `reference.json` but are not packaged as current scoring targets.
 - `environment/setup.sh` has been corrected to install Python packages with `uv pip install --system`; the next job will verify the container setup.
 - The first retry container build failed because `container.def` used the deadsnakes PPA, and `add-apt-repository` failed under fakeroot when starting `gpg-agent`. The container now uses Ubuntu 22.04's default Python 3.10 packages and avoids that PPA.
+- The next retry adds CUDA 12.4 system libraries to the container, switches evaluation to `python3`, and uses workspace-local Hugging Face caches so the job can write tokenizer/model cache metadata.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.

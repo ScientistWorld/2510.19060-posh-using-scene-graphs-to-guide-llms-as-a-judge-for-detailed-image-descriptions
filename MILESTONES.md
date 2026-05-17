@@ -14,5 +14,9 @@
 - Fixed a container build failure by removing the deadsnakes PPA from `container.def`.
 - Kept Python dependencies in `environment/setup.sh` and added a small `uv` bootstrap fallback.
 
+### [2026-05-17 01:39] - none
+- Reviewed failed job `f7d97b1f-586`: POSH reached the method runner, then vLLM import failed on missing `libcudart.so.12`; the evaluator also failed because `python` was unavailable.
+- Added CUDA 12.4 toolkit libraries to the container, changed evaluation to `python3`, and moved runtime caches to writable workspace paths.
+
 ## Stop Justification
 - Not stopped.

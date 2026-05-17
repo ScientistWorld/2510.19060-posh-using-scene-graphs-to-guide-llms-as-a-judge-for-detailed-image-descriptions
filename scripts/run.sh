@@ -10,11 +10,13 @@ set -e
 cd /home/user
 
 export PYTHONUNBUFFERED=1
-export HF_HOME="/home/user/shared/models/hf"
-export TRANSFORMERS_CACHE="/home/user/shared/models/hf/transformers"
+export HF_HOME="/home/user/checkpoints/hf_cache"
+export TRANSFORMERS_CACHE="$HF_HOME/transformers"
+export HF_DATASETS_CACHE="$HF_HOME/datasets"
+export TORCH_HOME="$HF_HOME/torch"
 export TMPDIR="/dev/shm"
 
-mkdir -p checkpoints/cache logs scoring
+mkdir -p "$TRANSFORMERS_CACHE" "$HF_DATASETS_CACHE" "$TORCH_HOME" checkpoints/cache logs scoring
 export PYTHONPATH="/home/user/method:${PYTHONPATH:-}"
 
 bash scripts/method.sh

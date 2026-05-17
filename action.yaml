@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Run artifact-based POSH on DOCENT coarse: method writes per-description POSH scores, eval computes pairwise accuracy and correlations for core-claim validation."
+notes: "Retry POSH DOCENT coarse after adding CUDA 12.4 runtime libraries, using writable HF caches, and fixing evaluate.sh to invoke python3."
