@@ -22,6 +22,7 @@
 ## Issues
 - The current runnable target covers DOCENT coarse. DOCENT granular and CapArena remain paper-reported in `reference.json` but are not packaged as current scoring targets.
 - `environment/setup.sh` has been corrected to install Python packages with `uv pip install --system`; the next job will verify the container setup.
+- The first retry container build failed because `container.def` used the deadsnakes PPA, and `add-apt-repository` failed under fakeroot when starting `gpg-agent`. The container now uses Ubuntu 22.04's default Python 3.10 packages and avoids that PPA.
 
 ## Deviations from Paper
 - No algorithmic deviation is intended for POSH on DOCENT.
