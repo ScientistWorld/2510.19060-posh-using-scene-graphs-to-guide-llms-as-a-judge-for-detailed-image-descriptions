@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-05-17 04:40] - core_claim
+- Continuing-agent audit reset the starting assumption to `method_runs` and re-checked the implementation, evaluator boundary, documentation, and recorded scores.
+- Confirmed the implementation is the paper's POSH computation rather than a surrogate: spaCy/Maverick scene graphs, Qwen3-14B graph-component QA, granular score caching, and coarse precision/recall/F1 aggregation.
+- Re-ran `bash scripts/evaluate.sh coarse_docent` and `python3 validate.py --compare`; both passed and reproduced the stored DOCENT coarse scores.
+- Restored `core_claim` because the active target is complete and trustworthy.
+
 ### [2026-05-17 04:38] - core_claim
 - Verified the existing full DOCENT coarse POSH run: 400 per-description method outputs cover all 600 human pairwise judgments.
 - Re-ran `bash scripts/evaluate.sh coarse_docent` and `python3 validate.py --compare`; both passed.

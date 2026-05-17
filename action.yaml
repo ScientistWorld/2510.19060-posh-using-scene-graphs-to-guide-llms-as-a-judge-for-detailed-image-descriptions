@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Full DOCENT coarse POSH reproduction verified. scripts/evaluate.sh coarse_docent and python3 validate.py --compare pass; reproduced Table 3 POSH overall Spearman 0.599 and overall accuracy 70.667."
+notes: "Continuing-agent audit restored core_claim. Implementation is real POSH, evaluate.sh is method-independent, and scripts/evaluate.sh coarse_docent plus python3 validate.py --compare pass with Table 3-level DOCENT coarse scores."

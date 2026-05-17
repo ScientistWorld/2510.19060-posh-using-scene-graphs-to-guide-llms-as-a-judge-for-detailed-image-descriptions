@@ -1,6 +1,7 @@
 # Progress
 
 ## What Works
+- Continuing-agent audit on 2026-05-17 restored the milestone from the reset `method_runs` assumption to `core_claim` after checking the method code, evaluator separation, documentation, scores, and validation output.
 - The paper's POSH algorithm is implemented under `method/posh/`: text scene graph extraction with spaCy + Maverick coreference, scene-graph component QA with Qwen3-14B through vLLM, granular precision/recall scores, and coarse precision/recall/F1 aggregation.
 - DOCENT coarse and granular parquet files are present locally under `data/`.
 - Qwen3-14B, Maverick, and `en_core_web_trf` checkpoints are present under `checkpoints/`.
