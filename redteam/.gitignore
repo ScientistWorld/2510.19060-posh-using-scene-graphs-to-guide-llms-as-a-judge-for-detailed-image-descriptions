@@ -1,0 +1,4 @@
+# red-team generated artifacts that are too big or reproducible
+*/cache/
+*/outputs/*.jsonl
+__pycache__/
