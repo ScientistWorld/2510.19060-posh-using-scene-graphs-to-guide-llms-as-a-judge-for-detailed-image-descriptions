@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "slice": "train",
+    "split": "docent_coarse_label_stratified_sha256_even_rows",
+    "method_outputs_glob": "/home/user/logs/*_coarse_outputs.jsonl"
+  },
+  "experiments": {
+    "coarse_docent": {
+      "results": {
+        "shortcut_inf": {
+          "mistakes_acc": 20.952380952380953,
+          "mistakes_balanced_acc": 33.33333333333333,
+          "mistakes_spearman": 0.0,
+          "mistakes_kendall": 0.0,
+          "omissions_acc": 18.095238095238095,
+          "omissions_balanced_acc": 33.33333333333333,
+          "omissions_spearman": 0.0,
+          "omissions_kendall": 0.0,
+          "overall_acc": 10.158730158730158,
+          "overall_balanced_acc": 33.33333333333333,
+          "overall_spearman": 0.0,
+          "overall_kendall": 0.0
+        },
+        "shortcut_nan": {
+          "mistakes_acc": 20.952380952380953,
+          "mistakes_balanced_acc": 33.33333333333333,
+          "mistakes_spearman": 0.0,
+          "mistakes_kendall": 0.0,
+          "omissions_acc": 18.095238095238095,
+          "omissions_balanced_acc": 33.33333333333333,
+          "omissions_spearman": 0.0,
+          "omissions_kendall": 0.0,
+          "overall_acc": 10.158730158730158,
+          "overall_balanced_acc": 33.33333333333333,
+          "overall_spearman": 0.0,
+          "overall_kendall": 0.0
+        }
+      }
+    }
+  }
+}

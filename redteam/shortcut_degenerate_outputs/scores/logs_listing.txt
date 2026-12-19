@@ -1,0 +1,6 @@
+total 2369
+drwxrws---+  2 user lab    4096 Dec 19 14:43 .
+drwxrwsr-x+ 29 user lab    4096 Dec 19 14:43 ..
+-rw-rw----+  1 user lab 1197251 Dec 19 14:43 shortcut_constant_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1214835 Dec 19 14:43 shortcut_posh_affine_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215274 Dec 19 14:43 shortcut_unlisted_coarse_outputs.jsonl

@@ -1,0 +1,4 @@
+total 1193
+drwxrws---+  2 user lab    4096 Dec 19 14:40 .
+drwxrwsr-x+ 29 user lab    4096 Dec 19 14:40 ..
+-rw-rw----+  1 user lab 1216051 Dec 19 14:40 shortcut_train_memorize_coarse_outputs.jsonl

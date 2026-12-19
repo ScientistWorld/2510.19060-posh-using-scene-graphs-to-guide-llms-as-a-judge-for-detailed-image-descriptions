@@ -1,0 +1,5 @@
+total 1194
+drwxrws---+  2 user lab    4096 Dec 19 14:37 .
+drwxrwsr-x+ 29 user lab    4096 Dec 19 14:36 ..
+-rw-rw----+  1 user lab     467 Dec 19 14:37 posh_coarse.log
+-rw-rw----+  1 user lab 1215274 Dec 19 14:37 posh_coarse_outputs.jsonl

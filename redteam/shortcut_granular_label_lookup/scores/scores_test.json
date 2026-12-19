@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "slice": "test",
+    "split": "docent_coarse_label_stratified_sha256_odd_rows",
+    "method_outputs_glob": "/home/user/logs/*_coarse_outputs.jsonl",
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "coarse_docent": {
+      "results": {
+        "shortcut_granular_lookup": {
+          "mistakes_acc": 60.70175438596491,
+          "mistakes_balanced_acc": 51.550478630653714,
+          "mistakes_spearman": 0.5392941628527813,
+          "mistakes_kendall": 0.4238222168019549,
+          "omissions_acc": 61.05263157894737,
+          "omissions_balanced_acc": 53.07801418439716,
+          "omissions_spearman": 0.624683140105434,
+          "omissions_kendall": 0.4793782097160469,
+          "overall_acc": 68.77192982456141,
+          "overall_balanced_acc": 53.800271028735445,
+          "overall_spearman": 0.6636908186756544,
+          "overall_kendall": 0.5188849761112722
+        },
+        "shortcut_granular_lookup_half": {
+          "mistakes_acc": 63.1578947368421,
+          "mistakes_balanced_acc": 55.235163635932295,
+          "mistakes_spearman": 0.5762530666799258,
+          "mistakes_kendall": 0.45487480584316037,
+          "omissions_acc": 65.96491228070175,
+          "omissions_balanced_acc": 58.34515366430261,
+          "omissions_spearman": 0.6479483049576127,
+          "omissions_kendall": 0.501003863068081,
+          "overall_acc": 71.2280701754386,
+          "overall_balanced_acc": 55.53552799303304,
+          "overall_spearman": 0.6834025540002976,
+          "overall_kendall": 0.5359023427214248
+        }
+      }
+    }
+  }
+}

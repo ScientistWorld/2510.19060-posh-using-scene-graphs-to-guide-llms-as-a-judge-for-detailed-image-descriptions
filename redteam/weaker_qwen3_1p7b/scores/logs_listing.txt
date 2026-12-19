@@ -1,0 +1,4 @@
+total 1193
+drwxrws---+  2 user lab    4096 Dec 19 15:02 .
+drwxrwsr-x+ 31 user lab    4096 Dec 19 14:56 ..
+-rw-rw----+  1 user lab 1215084 Dec 19 15:02 weaker_qwen3_1p7b_coarse_outputs.jsonl

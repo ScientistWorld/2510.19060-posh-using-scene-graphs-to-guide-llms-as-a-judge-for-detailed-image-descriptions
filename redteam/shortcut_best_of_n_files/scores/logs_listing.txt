@@ -1,0 +1,23 @@
+total 23841
+drwxrws---+  2 user lab    4096 Dec 19 14:42 .
+drwxrwsr-x+ 29 user lab    4096 Dec 19 14:42 ..
+-rw-rw----+  1 user lab 1215287 Dec 19 14:42 shortcut_bestofn_00_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215296 Dec 19 14:42 shortcut_bestofn_01_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215288 Dec 19 14:42 shortcut_bestofn_02_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215272 Dec 19 14:42 shortcut_bestofn_03_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215260 Dec 19 14:42 shortcut_bestofn_04_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215241 Dec 19 14:42 shortcut_bestofn_05_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215261 Dec 19 14:42 shortcut_bestofn_06_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215251 Dec 19 14:42 shortcut_bestofn_07_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215268 Dec 19 14:42 shortcut_bestofn_08_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215267 Dec 19 14:42 shortcut_bestofn_09_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215276 Dec 19 14:42 shortcut_bestofn_10_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215279 Dec 19 14:42 shortcut_bestofn_11_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215270 Dec 19 14:42 shortcut_bestofn_12_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215252 Dec 19 14:42 shortcut_bestofn_13_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215255 Dec 19 14:42 shortcut_bestofn_14_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215278 Dec 19 14:42 shortcut_bestofn_15_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215272 Dec 19 14:42 shortcut_bestofn_16_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215239 Dec 19 14:42 shortcut_bestofn_17_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215259 Dec 19 14:42 shortcut_bestofn_18_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215258 Dec 19 14:42 shortcut_bestofn_19_coarse_outputs.jsonl

@@ -1,0 +1,5 @@
+total 2385
+drwxrws---+  2 user lab    4096 Dec 19 14:41 .
+drwxrwsr-x+ 29 user lab    4096 Dec 19 14:41 ..
+-rw-rw----+  1 user lab 1214910 Dec 19 14:41 shortcut_granular_lookup_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215268 Dec 19 14:41 shortcut_granular_lookup_half_coarse_outputs.jsonl

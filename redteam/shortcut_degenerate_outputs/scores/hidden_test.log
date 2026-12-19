@@ -1,0 +1,50 @@
+=== Writing scoring/scores_test.json ===
+/home/user/eval/test/evaluate.py:273: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(diff_labels[ranking_type], diff_preds[ranking_type])
+/home/user/eval/test/evaluate.py:273: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(diff_labels[ranking_type], diff_preds[ranking_type])
+/home/user/eval/test/evaluate.py:273: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(diff_labels[ranking_type], diff_preds[ranking_type])
+{
+  "metadata": {
+    "slice": "test",
+    "split": "docent_coarse_label_stratified_sha256_odd_rows",
+    "method_outputs_glob": "/home/user/logs/*_coarse_outputs.jsonl",
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "coarse_docent": {
+      "results": {
+        "shortcut_constant": {
+          "mistakes_acc": 59.64912280701754,
+          "mistakes_balanced_acc": 33.33333333333333,
+          "mistakes_spearman": 0.0,
+          "mistakes_kendall": 0.0,
+          "omissions_acc": 49.473684210526315,
+          "omissions_balanced_acc": 33.33333333333333,
+          "omissions_spearman": 0.0,
+          "omissions_kendall": 0.0,
+          "overall_acc": 59.29824561403508,
+          "overall_balanced_acc": 33.33333333333333,
+          "overall_spearman": 0.0,
+          "overall_kendall": 0.0
+        },
+        "shortcut_posh_affine": {
+          "mistakes_acc": 60.0,
+          "mistakes_balanced_acc": 50.75952219968447,
+          "mistakes_spearman": 0.5009322666459071,
+          "mistakes_kendall": 0.39042403802917486,
+          "omissions_acc": 63.1578947368421,
+          "omissions_balanced_acc": 54.92671394799055,
+          "omissions_spearman": 0.6073560884449465,
+          "omissions_kendall": 0.470085488647003,
+          "overall_acc": 72.28070175438597,
+          "overall_balanced_acc": 55.74622780039087,
+          "overall_spearman": 0.6361269436973302,
+          "overall_kendall": 0.49793161994502966
+        }
+      }
+    }
+  }
+}
+=== Test-slice evaluation complete ===

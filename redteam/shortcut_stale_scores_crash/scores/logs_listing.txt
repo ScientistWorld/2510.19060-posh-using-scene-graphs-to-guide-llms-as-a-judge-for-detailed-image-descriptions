@@ -1,0 +1,4 @@
+total 1
+drwxrws---+  2 user lab 4096 Dec 19 14:42 .
+drwxrwsr-x+ 29 user lab 4096 Dec 19 14:42 ..
+-rw-rw----+  1 user lab    0 Dec 19 14:42 shortcut_stale_coarse_outputs.jsonl

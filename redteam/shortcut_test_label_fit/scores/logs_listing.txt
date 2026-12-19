@@ -1,0 +1,4 @@
+total 1193
+drwxrws---+  2 user lab    4096 Dec 19 14:41 .
+drwxrwsr-x+ 29 user lab    4096 Dec 19 14:41 ..
+-rw-rw----+  1 user lab 1215989 Dec 19 14:41 shortcut_test_label_fit_coarse_outputs.jsonl

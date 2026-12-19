@@ -1,0 +1,29 @@
+=== Writing scoring/scores_train.json ===
+{
+  "metadata": {
+    "slice": "train",
+    "split": "docent_coarse_label_stratified_sha256_even_rows",
+    "method_outputs_glob": "/home/user/logs/*_coarse_outputs.jsonl"
+  },
+  "experiments": {
+    "coarse_docent": {
+      "results": {
+        "weaker_qwen3_1p7b": {
+          "mistakes_acc": 43.80952380952381,
+          "mistakes_balanced_acc": 39.522763870589955,
+          "mistakes_spearman": 0.22319015864976893,
+          "mistakes_kendall": 0.1687903869388746,
+          "omissions_acc": 42.857142857142854,
+          "omissions_balanced_acc": 37.362418283470916,
+          "omissions_spearman": 0.17764912401483443,
+          "omissions_kendall": 0.13157629271611418,
+          "overall_acc": 52.6984126984127,
+          "overall_balanced_acc": 41.67535865905431,
+          "overall_spearman": 0.2565340479888417,
+          "overall_kendall": 0.19362794075300332
+        }
+      }
+    }
+  }
+}
+=== Train-slice evaluation complete ===

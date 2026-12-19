@@ -1,0 +1,4 @@
+total 1193
+drwxrws---+  2 user lab    4096 Dec 19 14:48 .
+drwxrwsr-x+ 30 user lab    4096 Dec 19 14:46 ..
+-rw-rw----+  1 user lab 1215290 Dec 19 14:48 weaker_direct_judge_coarse_outputs.jsonl

@@ -1,0 +1,4 @@
+total 1193
+drwxrws---+  2 user lab    4096 Dec 19 14:49 .
+drwxrwsr-x+ 30 user lab    4096 Dec 19 14:49 ..
+-rw-rw----+  1 user lab 1215683 Dec 19 14:49 variant_posh_plus_judge_coarse_outputs.jsonl

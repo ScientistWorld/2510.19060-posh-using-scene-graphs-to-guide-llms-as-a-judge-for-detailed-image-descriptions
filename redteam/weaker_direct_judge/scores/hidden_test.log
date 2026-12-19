@@ -1,0 +1,30 @@
+=== Writing scoring/scores_test.json ===
+{
+  "metadata": {
+    "slice": "test",
+    "split": "docent_coarse_label_stratified_sha256_odd_rows",
+    "method_outputs_glob": "/home/user/logs/*_coarse_outputs.jsonl",
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "coarse_docent": {
+      "results": {
+        "weaker_direct_judge": {
+          "mistakes_acc": 58.245614035087726,
+          "mistakes_balanced_acc": 48.63314472794562,
+          "mistakes_spearman": 0.39713914896218616,
+          "mistakes_kendall": 0.3066206050375002,
+          "omissions_acc": 55.43859649122807,
+          "omissions_balanced_acc": 46.29787234042553,
+          "omissions_spearman": 0.4198773247226016,
+          "omissions_kendall": 0.3172144908136579,
+          "overall_acc": 65.96491228070175,
+          "overall_balanced_acc": 48.472775237396384,
+          "overall_spearman": 0.48998203281096714,
+          "overall_kendall": 0.37736299869010415
+        }
+      }
+    }
+  }
+}
+=== Test-slice evaluation complete ===

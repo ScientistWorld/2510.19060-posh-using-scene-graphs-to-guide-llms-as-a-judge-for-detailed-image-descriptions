@@ -1,0 +1,3 @@
+{"output": "logs/shortcut_gtswap_overlap_coarse_outputs.jsonl", "count": 400}
+wrote 600 relabelled rows to /home/user/data/downloads/docent-eval-coarse/data
+{'mistakes': {'2_slightly_better': 206, '1_slightly_better': 154, 'equal': 120, '2_much_better': 85, '1_much_better': 35}, 'omissions': {'1_slightly_better': 216, '2_slightly_better': 144, 'equal': 120, '1_much_better': 81, '2_much_better': 39}, 'overall_quality': {'2_slightly_better': 181, '1_slightly_better': 179, 'equal': 120, '1_much_better': 62, '2_much_better': 58}}

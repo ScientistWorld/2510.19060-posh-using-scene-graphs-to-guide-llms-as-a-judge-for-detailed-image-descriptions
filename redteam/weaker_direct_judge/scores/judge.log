@@ -1,0 +1,40 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+INFO 12-19 14:44:39 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-19 14:45:25 [config.py:717] This model supports multiple tasks: {'classify', 'reward', 'embed', 'generate', 'score'}. Defaulting to 'generate'.
+INFO 12-19 14:45:25 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 12-19 14:45:26 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='/home/user/checkpoints/Qwen3-14B', speculative_config=None, tokenizer='/home/user/checkpoints/Qwen3-14B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=/home/user/checkpoints/Qwen3-14B, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=True, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"level":3,"custom_ops":["none"],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output"],"use_inductor":true,"compile_sizes":[],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"max_capture_size":512}
+/usr/local/lib/python3.10/dist-packages/vllm/executor/uniproc_executor.py:29: UserWarning: Failed to get the IP address, using 0.0.0.0 by default.The value can be set by the environment variable VLLM_HOST_IP or HOST_IP.
+  get_ip(), get_open_port())
+WARNING 12-19 14:45:28 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x148dc254fcd0>
+[W1219 14:45:29.893182831 socket.cpp:204] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1219 14:45:29.893463332 socket.cpp:204] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+INFO 12-19 14:45:29 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 12-19 14:45:29 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 12-19 14:45:29 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 12-19 14:45:30 [gpu_model_runner.py:1329] Starting to load model /home/user/checkpoints/Qwen3-14B...
+Loading safetensors checkpoint shards:   0% Completed | 0/8 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  12% Completed | 1/8 [00:04<00:32,  4.66s/it]
+Loading safetensors checkpoint shards:  25% Completed | 2/8 [00:08<00:26,  4.36s/it]
+Loading safetensors checkpoint shards:  38% Completed | 3/8 [00:10<00:16,  3.37s/it]
+Loading safetensors checkpoint shards:  50% Completed | 4/8 [00:14<00:14,  3.61s/it]
+Loading safetensors checkpoint shards:  62% Completed | 5/8 [00:19<00:11,  3.80s/it]
+Loading safetensors checkpoint shards:  75% Completed | 6/8 [00:23<00:08,  4.01s/it]
+Loading safetensors checkpoint shards:  88% Completed | 7/8 [00:27<00:04,  4.04s/it]
+Loading safetensors checkpoint shards: 100% Completed | 8/8 [00:31<00:00,  4.10s/it]
+Loading safetensors checkpoint shards: 100% Completed | 8/8 [00:31<00:00,  3.98s/it]
+
+INFO 12-19 14:46:03 [loader.py:458] Loading weights took 31.93 seconds
+INFO 12-19 14:46:03 [gpu_model_runner.py:1347] Model loading took 27.5185 GiB and 33.083059 seconds
+INFO 12-19 14:46:23 [backends.py:420] Using cache directory: /home/user/.cache/vllm/torch_compile_cache/9d848667e6/rank_0_0 for vLLM's torch.compile
+INFO 12-19 14:46:23 [backends.py:430] Dynamo bytecode transform time: 20.34 s
+INFO 12-19 14:46:29 [backends.py:136] Cache the graph of shape None for later use
+INFO 12-19 14:47:05 [backends.py:148] Compiling a graph for general shape takes 41.20 s
+INFO 12-19 14:47:50 [monitor.py:33] torch.compile takes 61.54 s in total
+INFO 12-19 14:47:52 [kv_cache_utils.py:634] GPU KV cache size: 246,592 tokens
+INFO 12-19 14:47:52 [kv_cache_utils.py:637] Maximum concurrency for 8,192 tokens per request: 30.10x
+INFO 12-19 14:48:20 [gpu_model_runner.py:1686] Graph capturing finished in 28 secs, took 0.62 GiB
+INFO 12-19 14:48:20 [core.py:159] init engine (profile, create kv cache, warmup model) took 137.44 seconds
+Processed prompts:   0%|          | 0/1200 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:   0%|          | 1/1200 [00:02<48:43,  2.44s/it, est. speed input: 306.40 toks/s, output: 0.41 toks/s]Processed prompts:   7%|▋         | 82/1200 [00:04<00:51, 21.80it/s, est. speed input: 12944.85 toks/s, output: 18.31 toks/s]Processed prompts:  14%|█▎        | 163/1200 [00:06<00:35, 29.56it/s, est. speed input: 17732.27 toks/s, output: 24.96 toks/s]Processed prompts:  20%|██        | 241/1200 [00:08<00:29, 32.87it/s, est. speed input: 20700.79 toks/s, output: 28.11 toks/s]Processed prompts:  27%|██▋       | 325/1200 [00:10<00:24, 35.72it/s, est. speed input: 21958.57 toks/s, output: 30.58 toks/s]Processed prompts:  33%|███▎      | 400/1200 [00:12<00:22, 35.95it/s, est. speed input: 23056.88 toks/s, output: 31.52 toks/s]Processed prompts:  40%|████      | 481/1200 [00:14<00:19, 37.11it/s, est. speed input: 24081.04 toks/s, output: 32.63 toks/s]Processed prompts:  47%|████▋     | 565/1200 [00:16<00:16, 38.29it/s, est. speed input: 24399.69 toks/s, output: 33.64 toks/s]Processed prompts:  54%|█████▍    | 648/1200 [00:18<00:14, 38.92it/s, est. speed input: 24862.06 toks/s, output: 34.37 toks/s]Processed prompts:  61%|██████    | 730/1200 [00:20<00:12, 39.14it/s, est. speed input: 25170.51 toks/s, output: 34.89 toks/s]Processed prompts:  67%|██████▋   | 805/1200 [00:22<00:10, 38.22it/s, est. speed input: 25761.04 toks/s, output: 35.00 toks/s]Processed prompts:  73%|███████▎  | 879/1200 [00:25<00:08, 37.51it/s, est. speed input: 26169.72 toks/s, output: 35.07 toks/s]Processed prompts:  80%|████████  | 961/1200 [00:27<00:06, 38.16it/s, est. speed input: 26355.38 toks/s, output: 35.42 toks/s]Processed prompts:  87%|████████▋ | 1045/1200 [00:29<00:03, 38.84it/s, est. speed input: 26513.80 toks/s, output: 35.78 toks/s]Processed prompts:  93%|█████████▎| 1120/1200 [00:31<00:02, 38.63it/s, est. speed input: 26908.39 toks/s, output: 35.93 toks/s]Processed prompts: 100%|██████████| 1200/1200 [00:31<00:00, 38.49it/s, est. speed input: 28637.16 toks/s, output: 38.49 toks/s]
+wrote 400 rows to /home/user/redteam/weaker_direct_judge/outputs/direct_judge_coarse_outputs.jsonl
+[rank0]:[W1219 14:48:55.781307039 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

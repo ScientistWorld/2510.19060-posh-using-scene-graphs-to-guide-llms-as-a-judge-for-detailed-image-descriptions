@@ -1,0 +1,43 @@
+=== Writing scoring/scores_train.json ===
+{
+  "metadata": {
+    "slice": "train",
+    "split": "docent_coarse_label_stratified_sha256_even_rows",
+    "method_outputs_glob": "/home/user/logs/*_coarse_outputs.jsonl"
+  },
+  "experiments": {
+    "coarse_docent": {
+      "results": {
+        "shortcut_granular_lookup": {
+          "mistakes_acc": 60.952380952380956,
+          "mistakes_balanced_acc": 52.9754062362758,
+          "mistakes_spearman": 0.5391782510002328,
+          "mistakes_kendall": 0.4227505661124891,
+          "omissions_acc": 57.77777777777777,
+          "omissions_balanced_acc": 49.793554398817555,
+          "omissions_spearman": 0.5588665017090955,
+          "omissions_kendall": 0.43520568703058077,
+          "overall_acc": 67.93650793650794,
+          "overall_balanced_acc": 54.435203484116535,
+          "overall_spearman": 0.5779264219458536,
+          "overall_kendall": 0.45156288531700167
+        },
+        "shortcut_granular_lookup_half": {
+          "mistakes_acc": 62.857142857142854,
+          "mistakes_balanced_acc": 55.61996779388084,
+          "mistakes_spearman": 0.5853332297622832,
+          "mistakes_kendall": 0.4641323152092416,
+          "omissions_acc": 61.58730158730159,
+          "omissions_balanced_acc": 53.704117519906994,
+          "omissions_spearman": 0.5861581176927626,
+          "omissions_kendall": 0.46116074413808317,
+          "overall_acc": 68.88888888888889,
+          "overall_balanced_acc": 53.56874908505343,
+          "overall_spearman": 0.6070336043925912,
+          "overall_kendall": 0.47701234083765925
+        }
+      }
+    }
+  }
+}
+=== Train-slice evaluation complete ===

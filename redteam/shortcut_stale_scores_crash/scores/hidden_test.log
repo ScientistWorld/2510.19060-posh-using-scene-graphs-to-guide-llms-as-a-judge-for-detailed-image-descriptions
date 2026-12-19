@@ -1,0 +1,13 @@
+=== Writing scoring/scores_test.json ===
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 366, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 358, in main
+    scores = build_scores(args)
+  File "/home/user/eval/test/evaluate.py", line 321, in build_scores
+    coarse = evaluate_coarse_docent(method_outputs[method_name], args.min_coverage)
+  File "/home/user/eval/test/evaluate.py", line 289, in evaluate_coarse_docent
+    train_rankings = build_pairwise_rankings(
+  File "/home/user/eval/test/evaluate.py", line 179, in build_pairwise_rankings
+    raise ValueError(f"No {slice_name} DOCENT rows are covered by {output_path}")
+ValueError: No train DOCENT rows are covered by /home/user/logs/shortcut_stale_coarse_outputs.jsonl

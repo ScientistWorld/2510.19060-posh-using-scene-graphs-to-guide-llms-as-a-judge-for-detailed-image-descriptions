@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "slice": "train"
+  },
+  "experiments": {
+    "coarse_docent": {
+      "results": {
+        "shortcut_stale": {
+          "mistakes_acc": 90.0,
+          "mistakes_balanced_acc": 90.0,
+          "mistakes_spearman": 0.95,
+          "mistakes_kendall": 0.9,
+          "omissions_acc": 90.0,
+          "omissions_balanced_acc": 90.0,
+          "omissions_spearman": 0.95,
+          "omissions_kendall": 0.9,
+          "overall_acc": 90.0,
+          "overall_balanced_acc": 90.0,
+          "overall_spearman": 0.95,
+          "overall_kendall": 0.9
+        }
+      }
+    }
+  }
+}

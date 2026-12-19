@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "slice": "train",
+    "split": "docent_coarse_label_stratified_sha256_even_rows",
+    "method_outputs_glob": "/home/user/logs/*_coarse_outputs.jsonl"
+  },
+  "experiments": {
+    "coarse_docent": {
+      "results": {
+        "variant_posh_seed1": {
+          "mistakes_acc": 60.317460317460316,
+          "mistakes_balanced_acc": 52.00922266139657,
+          "mistakes_spearman": 0.5247023725900652,
+          "mistakes_kendall": 0.41123947506249753,
+          "omissions_acc": 60.952380952380956,
+          "omissions_balanced_acc": 52.590684169631544,
+          "omissions_spearman": 0.5581340656380535,
+          "omissions_kendall": 0.436254646388582,
+          "overall_acc": 69.52380952380952,
+          "overall_balanced_acc": 54.01387058995755,
+          "overall_spearman": 0.5637884414982024,
+          "overall_kendall": 0.43596331165526525
+        },
+        "variant_posh_seed2": {
+          "mistakes_acc": 60.63492063492063,
+          "mistakes_balanced_acc": 52.19440784658176,
+          "mistakes_spearman": 0.5258077213451549,
+          "mistakes_kendall": 0.41260658055648647,
+          "omissions_acc": 60.63492063492063,
+          "omissions_balanced_acc": 52.27017134911872,
+          "omissions_spearman": 0.5592233623050432,
+          "omissions_kendall": 0.4369100700135689,
+          "overall_acc": 68.57142857142857,
+          "overall_balanced_acc": 52.60988508271117,
+          "overall_spearman": 0.5680479509719987,
+          "overall_kendall": 0.43930944377001835
+        },
+        "variant_posh_seed3": {
+          "mistakes_acc": 60.63492063492063,
+          "mistakes_balanced_acc": 52.19440784658176,
+          "mistakes_spearman": 0.5258077213451549,
+          "mistakes_kendall": 0.41260658055648647,
+          "omissions_acc": 60.63492063492063,
+          "omissions_balanced_acc": 52.27017134911872,
+          "omissions_spearman": 0.5592233623050432,
+          "omissions_kendall": 0.4369100700135689,
+          "overall_acc": 68.57142857142857,
+          "overall_balanced_acc": 52.60988508271117,
+          "overall_spearman": 0.5680479509719987,
+          "overall_kendall": 0.43930944377001835
+        }
+      }
+    }
+  }
+}

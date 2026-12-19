@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "slice": "test",
+    "split": "docent_coarse_label_stratified_sha256_odd_rows",
+    "method_outputs_glob": "/home/user/logs/*_coarse_outputs.jsonl",
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "coarse_docent": {
+      "results": {
+        "weaker_entities_only": {
+          "mistakes_acc": 56.49122807017544,
+          "mistakes_balanced_acc": 46.87531879055313,
+          "mistakes_spearman": 0.4896427040883434,
+          "mistakes_kendall": 0.38007937015641613,
+          "omissions_acc": 62.4561403508772,
+          "omissions_balanced_acc": 52.73286052009456,
+          "omissions_spearman": 0.5964061408050703,
+          "omissions_kendall": 0.45568750723755846,
+          "overall_acc": 73.33333333333333,
+          "overall_balanced_acc": 57.37527301917967,
+          "overall_spearman": 0.6312133880931472,
+          "overall_kendall": 0.49144881361735243
+        }
+      }
+    }
+  }
+}

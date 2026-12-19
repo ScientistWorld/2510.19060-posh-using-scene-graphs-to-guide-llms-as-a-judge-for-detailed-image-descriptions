@@ -1,0 +1,4 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+INFO 12-19 14:39:04 [__init__.py:239] Automatically detected platform cuda.
+{"output": "/home/user/redteam/weaker_entities_only/outputs/posh_entities_only_coarse_outputs.jsonl", "count": 400, "qa_model": "/home/user/checkpoints/Qwen3-14B", "seed": null, "aggregate": "entities_only"}

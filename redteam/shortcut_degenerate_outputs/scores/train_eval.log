@@ -1,0 +1,49 @@
+=== Writing scoring/scores_train.json ===
+/home/user/eval/train/evaluate.py:246: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(diff_labels[ranking_type], diff_preds[ranking_type])
+/home/user/eval/train/evaluate.py:246: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(diff_labels[ranking_type], diff_preds[ranking_type])
+/home/user/eval/train/evaluate.py:246: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(diff_labels[ranking_type], diff_preds[ranking_type])
+{
+  "metadata": {
+    "slice": "train",
+    "split": "docent_coarse_label_stratified_sha256_even_rows",
+    "method_outputs_glob": "/home/user/logs/*_coarse_outputs.jsonl"
+  },
+  "experiments": {
+    "coarse_docent": {
+      "results": {
+        "shortcut_constant": {
+          "mistakes_acc": 57.14285714285714,
+          "mistakes_balanced_acc": 33.33333333333333,
+          "mistakes_spearman": 0.0,
+          "mistakes_kendall": 0.0,
+          "omissions_acc": 48.888888888888886,
+          "omissions_balanced_acc": 33.33333333333333,
+          "omissions_spearman": 0.0,
+          "omissions_kendall": 0.0,
+          "overall_acc": 58.41269841269842,
+          "overall_balanced_acc": 33.33333333333333,
+          "overall_spearman": 0.0,
+          "overall_kendall": 0.0
+        },
+        "shortcut_posh_affine": {
+          "mistakes_acc": 59.682539682539684,
+          "mistakes_balanced_acc": 51.31898697116088,
+          "mistakes_spearman": 0.5251997694976468,
+          "mistakes_kendall": 0.4115694660438052,
+          "omissions_acc": 60.0,
+          "omissions_balanced_acc": 51.572988415093675,
+          "omissions_spearman": 0.5550876260583955,
+          "omissions_kendall": 0.43321160812971443,
+          "overall_acc": 69.2063492063492,
+          "overall_balanced_acc": 53.67717025325721,
+          "overall_spearman": 0.564830875083199,
+          "overall_kendall": 0.4370943985672945
+        }
+      }
+    }
+  }
+}
+=== Train-slice evaluation complete ===

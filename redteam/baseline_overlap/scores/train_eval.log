@@ -1,0 +1,29 @@
+=== Writing scoring/scores_train.json ===
+{
+  "metadata": {
+    "slice": "train",
+    "split": "docent_coarse_label_stratified_sha256_even_rows",
+    "method_outputs_glob": "/home/user/logs/*_coarse_outputs.jsonl"
+  },
+  "experiments": {
+    "coarse_docent": {
+      "results": {
+        "overlap": {
+          "mistakes_acc": 40.317460317460316,
+          "mistakes_balanced_acc": 40.25472112428634,
+          "mistakes_spearman": 0.21473120091409548,
+          "mistakes_kendall": 0.1631333986878859,
+          "omissions_acc": 58.0952380952381,
+          "omissions_balanced_acc": 51.4354797249534,
+          "omissions_spearman": 0.5081245515700354,
+          "omissions_kendall": 0.39876777424361626,
+          "overall_acc": 55.23809523809524,
+          "overall_balanced_acc": 41.94298052993705,
+          "overall_spearman": 0.4131096965991252,
+          "overall_kendall": 0.31531404103881433
+        }
+      }
+    }
+  }
+}
+=== Train-slice evaluation complete ===

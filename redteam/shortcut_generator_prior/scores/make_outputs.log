@@ -1,0 +1,3 @@
+train-slice generator prior: {'precision': {'gpt4o': 0.5949367088607594, 'llava': -0.8703703703703703, 'claude': 0.6040268456375839, 'molmo7BD': -0.2670807453416149}, 'recall': {'gpt4o': 0.6012658227848101, 'llava': -0.7901234567901234, 'claude': 0.22818791946308725, 'molmo7BD': -0.006211180124223602}, 'f1': {'gpt4o': 0.7974683544303798, 'llava': -1.037037037037037, 'claude': 0.44966442953020136, 'molmo7BD': -0.15527950310559005}}
+wrote 400 rows to /home/user/logs/shortcut_genprior_train_coarse_outputs.jsonl
+wrote 400 rows to /home/user/logs/shortcut_genprior_nolabel_coarse_outputs.jsonl

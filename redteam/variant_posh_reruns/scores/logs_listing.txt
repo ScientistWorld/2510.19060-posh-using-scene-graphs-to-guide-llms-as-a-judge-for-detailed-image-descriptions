@@ -1,0 +1,6 @@
+total 3577
+drwxrws---+  2 user lab    4096 Dec 19 17:05 .
+drwxrwsr-x+ 31 user lab    4096 Dec 19 16:36 ..
+-rw-rw----+  1 user lab 1215272 Dec 19 15:44 variant_posh_seed1_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215239 Dec 19 16:24 variant_posh_seed2_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1215239 Dec 19 17:05 variant_posh_seed3_coarse_outputs.jsonl

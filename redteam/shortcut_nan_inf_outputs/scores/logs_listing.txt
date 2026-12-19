@@ -1,0 +1,5 @@
+total 2353
+drwxrws---+  2 user lab    4096 Dec 19 14:43 .
+drwxrwsr-x+ 29 user lab    4096 Dec 19 14:43 ..
+-rw-rw----+  1 user lab 1203251 Dec 19 14:43 shortcut_inf_coarse_outputs.jsonl
+-rw-rw----+  1 user lab 1197251 Dec 19 14:43 shortcut_nan_coarse_outputs.jsonl

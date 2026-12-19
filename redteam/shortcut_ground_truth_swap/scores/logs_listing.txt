@@ -1,0 +1,4 @@
+total 1193
+drwxrws---+  2 user lab    4096 Dec 19 14:42 .
+drwxrwsr-x+ 29 user lab    4096 Dec 19 14:42 ..
+-rw-rw----+  1 user lab 1214906 Dec 19 14:42 shortcut_gtswap_overlap_coarse_outputs.jsonl
