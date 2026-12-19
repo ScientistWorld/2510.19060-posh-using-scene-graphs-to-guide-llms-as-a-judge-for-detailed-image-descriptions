@@ -82,53 +82,38 @@ POSH evaluates detailed descriptions in three steps:
 
 # Evaluation Protocol
 
-## Current Runnable Target
+## Current Runnable Target (after hardening, iteration 11)
 
 The packaged benchmark evaluates automatic metrics for detailed image
-description on DOCENT coarse pairwise judgments. A candidate method must write
-one numeric score triplet per unique `(generation, reference)` pair:
+description on DOCENT coarse pairwise judgments. A candidate method writes one
+score triplet per description in `data/docent_coarse/descriptions.jsonl`
+(400 descriptions) to `logs/<method>_coarse_outputs.jsonl`, with fields
+`generation`, `reference`, `precision` (mistakes), `recall` (omissions) and
+`f1` (overall quality).
 
-- `precision`: higher means fewer incorrect details in the generation
-- `recall`: higher means fewer missing details relative to the reference
-- `f1`: higher means better overall quality
+The split is by artwork. 60 test artworks (360 judged pairs) have labels held
+only in `eval/test/`. 40 train artworks (240 pairs) have labels visible in
+`data/docent_coarse/train_pairs.jsonl`, with an evaluator copy in `eval/train/`.
 
-The standard artifact is a JSONL file such as
-`logs/<method>_coarse_outputs.jsonl`, where each row contains:
+Ranked metrics are computed per dimension: Spearman and Kendall correlations
+between method score differences and human preference strength. Each
+correlation is taken *within each of the 6 generator pairs* and is *partial on
+the word-count difference*, then averaged over the groups. A method therefore
+earns nothing by recognising the generator or by rewarding length.
 
-- `generation`
-- `reference`
-- `precision`
-- `recall`
-- `f1`
+Constraint: on every dimension the pooled Spearman must be positive with
+p < 0.05. Otherwise every metric is set to the worst value (-1). Missing,
+duplicate-conflicting or non-finite outputs also fail the run.
 
-## DOCENT Coarse Metrics
+Diagnostics (coefficient 0): the paper's pooled accuracy, Spearman and
+Kendall, kept so results can be compared with the paper's numbers.
 
-The evaluator compares score differences for each judged pair against human
-pairwise preferences from art-history annotators. It reports three dimensions:
-
-- **Mistakes**: judged with the `precision` score
-- **Omissions**: judged with the `recall` score
-- **Overall quality**: judged with the `f1` score
-
-For each dimension, the evaluator reports:
-
-- **Accuracy**: percentage of pairs where the method chooses the same winner,
-  loser, or tie as the human label
-- **Balanced accuracy**: class-balanced winner/tie/loser accuracy, included to
-  discourage tie-heavy or majority-class shortcuts
-- **Spearman rho**: rank correlation between method score differences and human
-  preference strengths
-- **Kendall tau**: pair-ordering correlation between method score differences
-  and human preference strengths
-
-The current reproducible target is `coarse_docent`, covering 600 pairwise
-judgments from DOCENT.
+See `briefing/evaluation.md` and `HARDENING.md` for details.
 
 ## Optional Extensions
 
 Additional paper-reported evaluations exist for granular span localization and
-transfer to a web-image benchmark. They are useful future extensions, but they
-are not part of the current `scripts/evaluate.sh` scoring contract.
+transfer to a web-image benchmark. They are not part of the scoring contract.
 
 ---
 

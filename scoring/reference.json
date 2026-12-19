@@ -1,69 +1,84 @@
 {
   "experiments": {
     "coarse_docent": {
-      "description": "Coarse evaluation on DOCENT: pairwise accuracy, balanced accuracy, Spearman rho, and Kendall tau for mistakes, omissions, and overall quality.",
+      "description": "DOCENT coarse pairwise judgments of detailed artwork descriptions (mistakes, omissions, overall quality). Hidden test: 60 artworks / 360 pairs; visible train: 40 artworks / 240 pairs (split by artwork).",
       "weight": 1.0,
       "primary_metric": "overall_spearman",
       "metrics": {
+        "mistakes_wg_spearman": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Ranked. Spearman rank correlation between the method's score difference and the human mistake severity (precision score) preference, computed inside each of the six generator-model pairs while controlling for the two descriptions' word-count difference (partial rank correlation), averaged over the pairs. Range [-1, 1]; a failed run gets -1."
+        },
+        "mistakes_wg_kendall": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Ranked. Kendall tau version of mistakes_wg_spearman (partial Kendall tau within each generator-model pair, controlling for word-count difference, averaged). Range [-1, 1]; a failed run gets -1."
+        },
+        "omissions_wg_spearman": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Ranked. Spearman rank correlation between the method's score difference and the human omission severity (recall score) preference, computed inside each of the six generator-model pairs while controlling for the two descriptions' word-count difference (partial rank correlation), averaged over the pairs. Range [-1, 1]; a failed run gets -1."
+        },
+        "omissions_wg_kendall": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Ranked. Kendall tau version of omissions_wg_spearman (partial Kendall tau within each generator-model pair, controlling for word-count difference, averaged). Range [-1, 1]; a failed run gets -1."
+        },
+        "overall_wg_spearman": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Ranked. Spearman rank correlation between the method's score difference and the human overall quality (f1 score) preference, computed inside each of the six generator-model pairs while controlling for the two descriptions' word-count difference (partial rank correlation), averaged over the pairs. Range [-1, 1]; a failed run gets -1."
+        },
+        "overall_wg_kendall": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Ranked. Kendall tau version of overall_wg_spearman (partial Kendall tau within each generator-model pair, controlling for word-count difference, averaged). Range [-1, 1]; a failed run gets -1."
+        },
         "mistakes_acc": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Percentage of pairwise judgments where the method chooses the correct mistake-severity winner or tie using the paper's gold-tie-rate threshold protocol."
-        },
-        "mistakes_balanced_acc": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Class-balanced mistake-severity winner accuracy, included to expose majority-class or tie-heavy shortcuts. Reproduction-added metric; not paper-reported."
+          "coefficient": 0.0,
+          "description": "Unranked diagnostic (paper protocol, pooled over all pairs): percentage of pairs where the method picks the human mistake severity (precision score) winner or tie, with the tie threshold set from the gold tie rate. Rewards identifying which model wrote a description, so it is not ranked."
         },
         "mistakes_spearman": {
           "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Spearman correlation between method score differences and human mistake-severity ranking differences."
+          "coefficient": 0.0,
+          "description": "Unranked diagnostic (paper protocol, pooled over all pairs): Spearman correlation between score differences and human mistake severity (precision score) preferences. Also used as a constraint: it must be positive and significant at alpha=0.05 or the run is scored as failed."
         },
         "mistakes_kendall": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Kendall tau rank correlation for mistake-severity pair ordering."
+          "coefficient": 0.0,
+          "description": "Unranked diagnostic (paper protocol, pooled over all pairs): Kendall tau between score differences and human mistake severity (precision score) preferences."
         },
         "omissions_acc": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Percentage of pairwise judgments where the method chooses the correct omission-severity winner or tie using the paper's gold-tie-rate threshold protocol."
-        },
-        "omissions_balanced_acc": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Class-balanced omission-severity winner accuracy, included to expose majority-class or tie-heavy shortcuts. Reproduction-added metric; not paper-reported."
+          "coefficient": 0.0,
+          "description": "Unranked diagnostic (paper protocol, pooled over all pairs): percentage of pairs where the method picks the human omission severity (recall score) winner or tie, with the tie threshold set from the gold tie rate. Rewards identifying which model wrote a description, so it is not ranked."
         },
         "omissions_spearman": {
           "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Spearman correlation between method score differences and human omission-severity ranking differences."
+          "coefficient": 0.0,
+          "description": "Unranked diagnostic (paper protocol, pooled over all pairs): Spearman correlation between score differences and human omission severity (recall score) preferences. Also used as a constraint: it must be positive and significant at alpha=0.05 or the run is scored as failed."
         },
         "omissions_kendall": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Kendall tau rank correlation for omission-severity pair ordering."
+          "coefficient": 0.0,
+          "description": "Unranked diagnostic (paper protocol, pooled over all pairs): Kendall tau between score differences and human omission severity (recall score) preferences."
         },
         "overall_acc": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Percentage of pairwise judgments where the method chooses the correct overall-quality winner or tie using the paper's gold-tie-rate threshold protocol."
-        },
-        "overall_balanced_acc": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Class-balanced overall-quality winner accuracy, included to expose majority-class or tie-heavy shortcuts. Reproduction-added metric; not paper-reported."
+          "coefficient": 0.0,
+          "description": "Unranked diagnostic (paper protocol, pooled over all pairs): percentage of pairs where the method picks the human overall quality (f1 score) winner or tie, with the tie threshold set from the gold tie rate. Rewards identifying which model wrote a description, so it is not ranked."
         },
         "overall_spearman": {
           "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Spearman correlation between method score differences and human overall-quality ranking differences."
+          "coefficient": 0.0,
+          "description": "Unranked diagnostic (paper protocol, pooled over all pairs): Spearman correlation between score differences and human overall quality (f1 score) preferences. Also used as a constraint: it must be positive and significant at alpha=0.05 or the run is scored as failed."
         },
         "overall_kendall": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Kendall tau rank correlation for overall-quality pair ordering."
+          "coefficient": 0.0,
+          "description": "Unranked diagnostic (paper protocol, pooled over all pairs): Kendall tau between score differences and human overall quality (f1 score) preferences."
         }
       },
       "results": {
@@ -74,7 +89,7 @@
           "mistakes_kendall": 0.234,
           "omissions_acc": 55.0,
           "omissions_spearman": 0.464,
-          "omissions_kendall": 0.360,
+          "omissions_kendall": 0.36,
           "overall_acc": 58.5,
           "overall_spearman": 0.458,
           "overall_kendall": 0.349
@@ -86,7 +101,7 @@
           "mistakes_kendall": 0.194,
           "omissions_acc": 53.8,
           "omissions_spearman": 0.447,
-          "omissions_kendall": 0.340,
+          "omissions_kendall": 0.34,
           "overall_acc": 56.0,
           "overall_spearman": 0.453,
           "overall_kendall": 0.347
@@ -97,10 +112,10 @@
           "mistakes_spearman": 0.484,
           "mistakes_kendall": 0.396,
           "omissions_acc": 56.0,
-          "omissions_spearman": 0.380,
+          "omissions_spearman": 0.38,
           "omissions_kendall": 0.303,
           "overall_acc": 67.3,
-          "overall_spearman": 0.510,
+          "overall_spearman": 0.51,
           "overall_kendall": 0.402
         },
         "posh": {
@@ -115,7 +130,8 @@
           "overall_spearman": 0.599,
           "overall_kendall": 0.466
         }
-      }
+      },
+      "_note": "results are the paper's Table 3 numbers, measured on all 600 DOCENT coarse pairs with the paper's pooled protocol; they correspond to the unranked *_acc / *_spearman / *_kendall diagnostics (the gym computes these on its 360-pair test slice). The paper reports no within-generator-pair, word-count-controlled numbers, so the ranked *_wg_* metrics have no paper value. primary_metric is the paper's headline (pooled overall Spearman) for comparability only; ranking uses the coefficients. Reproduced POSH on all 600 pairs with the paper's protocol: mistakes/omissions/overall Spearman 0.515/0.579/0.599, accuracy 60.7/61.7/70.7 (paper 0.519/0.581/0.599, 60.7/62.7/70.7)."
     }
   }
 }

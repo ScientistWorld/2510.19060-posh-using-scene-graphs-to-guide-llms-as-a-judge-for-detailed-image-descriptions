@@ -1,21 +1,53 @@
 {
+  "metadata": {
+    "slice": "train",
+    "split": "docent_coarse_artwork_split_60_test_40_train",
+    "n_pairs": 240,
+    "n_artworks": 40,
+    "scored_metrics": [
+      "mistakes_wg_spearman",
+      "mistakes_wg_kendall",
+      "omissions_wg_spearman",
+      "omissions_wg_kendall",
+      "overall_wg_spearman",
+      "overall_wg_kendall"
+    ],
+    "unscored_diagnostics": [
+      "mistakes_acc",
+      "mistakes_spearman",
+      "mistakes_kendall",
+      "omissions_acc",
+      "omissions_spearman",
+      "omissions_kendall",
+      "overall_acc",
+      "overall_spearman",
+      "overall_kendall"
+    ],
+    "constraint_alpha": 0.05
+  },
   "experiments": {
     "coarse_docent": {
       "results": {
         "posh": {
-          "mistakes_acc": 60.66666666666667,
-          "mistakes_balanced_acc": 51.71392600315205,
-          "mistakes_spearman": 0.5148993807284614,
-          "mistakes_kendall": 0.4019758029797679,
-          "omissions_acc": 61.66666666666667,
-          "omissions_balanced_acc": 53.270734697948384,
-          "omissions_spearman": 0.5792947647909727,
-          "omissions_kendall": 0.4502244028407556,
-          "overall_acc": 70.66666666666667,
-          "overall_balanced_acc": 54.66163841467381,
-          "overall_spearman": 0.5987291095890047,
-          "overall_kendall": 0.4660007904931655
+          "mistakes_wg_spearman": 0.23819276380647084,
+          "mistakes_wg_kendall": 0.1832887602347453,
+          "omissions_wg_spearman": 0.2409189796429941,
+          "omissions_wg_kendall": 0.2115472163319874,
+          "overall_wg_spearman": 0.20353513402656595,
+          "overall_wg_kendall": 0.1688526052062451,
+          "mistakes_acc": 62.916666666666664,
+          "mistakes_spearman": 0.5112317137299827,
+          "mistakes_kendall": 0.3994733306918165,
+          "omissions_acc": 61.25000000000001,
+          "omissions_spearman": 0.5432285538711173,
+          "omissions_kendall": 0.4160960178790944,
+          "overall_acc": 70.83333333333334,
+          "overall_spearman": 0.583675729059963,
+          "overall_kendall": 0.4562552711841869
         }
+      },
+      "_status": {
+        "posh": "ok"
       }
     }
   }

@@ -219,3 +219,6 @@ python_wheels/
 *.bundle
 *.bundle.lock
 core.[0-9]*
+# hardening run caches (QA answers / scene graphs) and full output files
+hardening/cache_*/
+hardening/outputs/

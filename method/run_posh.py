@@ -7,13 +7,13 @@ each generated description.  Human judgment metrics are computed separately in
 eval/.
 """
 import argparse
+import hashlib
 import json
 import os
 import sys
 from operator import itemgetter
 from pathlib import Path
 
-import pandas as pd
 
 WORKSPACE = Path("/home/user")
 sys.path.insert(0, str(WORKSPACE / "method"))
@@ -21,29 +21,24 @@ sys.path.insert(0, str(WORKSPACE / "method"))
 from posh.posh import PoSh
 
 
-def load_docent_coarse() -> pd.DataFrame:
-    base = WORKSPACE / "data" / "downloads" / "docent-eval-coarse" / "data"
-    if not base.exists():
-        base = WORKSPACE / "data" / "docent-eval-coarse" / "data"
-    return pd.concat(
-        [pd.read_parquet(path) for path in sorted(base.glob("*.parquet"))],
-        ignore_index=True,
-    )
+def load_descriptions() -> list[dict]:
+    """Every DOCENT coarse description to score (train and test artworks)."""
+    path = WORKSPACE / "data" / "docent_coarse" / "descriptions.jsonl"
+    with path.open() as f:
+        return [json.loads(line) for line in f if line.strip()]
 
 
 def run_coarse_docent(args: argparse.Namespace) -> None:
-    coarse_df = load_docent_coarse()
+    descriptions = load_descriptions()
     if args.max_rows is not None:
-        coarse_df = coarse_df.head(args.max_rows).copy()
+        descriptions = descriptions[: args.max_rows]
 
     generation_reference_pairs = set()
-
-    for _, row in coarse_df.iterrows():
-        reference = row["reference"]
-        for key in ["model1", "model2"]:
-            generation_reference_pairs.add(
-                (f"{row['uuid']}-{row[key]}", row[f"{key}_generation"], reference)
-            )
+    for item in descriptions:
+        text_id = hashlib.sha256(item["generation"].encode("utf-8")).hexdigest()[:16]
+        generation_reference_pairs.add(
+            (f"{item['artwork_id']}-{text_id}", item["generation"], item["reference"])
+        )
 
     generation_reference_pairs = list(sorted(generation_reference_pairs))
     cache_keys = list(map(itemgetter(0), generation_reference_pairs))
@@ -52,8 +47,9 @@ def run_coarse_docent(args: argparse.Namespace) -> None:
 
     posh = PoSh(
         sg_spacy_model=args.sg_spacy_model,
+        qa_model=args.qa_model,
         qa_gpu_memory_utilization=args.gpu_memory_utilization,
-        qa_tensor_parallel_size=1,
+        qa_tensor_parallel_size=args.tensor_parallel_size,
         qa_enable_prefix_caching=True,
         cache_dir=args.cache_dir,
         verbosity=args.verbosity,
@@ -102,10 +98,16 @@ def main() -> None:
     parser.add_argument("--sg-spacy-model", default="/home/user/checkpoints/en_core_web_trf")
     parser.add_argument("--gpu-memory-utilization", type=float, default=0.9)
     parser.add_argument(
+        "--qa-model",
+        default="/home/user/checkpoints/Qwen3-14B",
+        help="QA scorer LLM (the paper uses Qwen3-14B).",
+    )
+    parser.add_argument("--tensor-parallel-size", type=int, default=1)
+    parser.add_argument(
         "--max-rows",
         type=int,
         default=None,
-        help="Deterministic DOCENT coarse row subset for bounded reproduction jobs.",
+        help="Score only the first N descriptions (bounded smoke tests).",
     )
     parser.add_argument("--verbosity", default="quiet")
     args = parser.parse_args()

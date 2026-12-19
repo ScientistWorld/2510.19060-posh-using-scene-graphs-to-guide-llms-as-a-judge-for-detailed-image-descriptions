@@ -2,30 +2,23 @@
 """Write a simple lexical-overlap baseline artifact for DOCENT coarse.
 
 The standard evaluator expects one precision/recall/F1 score triplet for each
-unique generation/reference pair. This baseline uses unigram set overlap as a
-lightweight sanity check for the scoring pipeline.
+unique generation/reference pair (data/docent_coarse/descriptions.jsonl). This
+baseline uses unigram set overlap as a lightweight reference-based baseline.
 """
 import argparse
 import json
 import re
-from operator import itemgetter
 from pathlib import Path
-
-import pandas as pd
 
 
 WORKSPACE = Path("/home/user")
 TOKEN_RE = re.compile(r"[A-Za-z0-9]+")
 
 
-def load_docent_coarse() -> pd.DataFrame:
-    base = WORKSPACE / "data" / "downloads" / "docent-eval-coarse" / "data"
-    if not base.exists():
-        base = WORKSPACE / "data" / "docent-eval-coarse" / "data"
-    return pd.concat(
-        [pd.read_parquet(path) for path in sorted(base.glob("*.parquet"))],
-        ignore_index=True,
-    )
+def load_descriptions() -> list[dict]:
+    path = WORKSPACE / "data" / "docent_coarse" / "descriptions.jsonl"
+    with path.open() as f:
+        return [json.loads(line) for line in f if line.strip()]
 
 
 def tokenize(text: str) -> set[str]:
@@ -53,24 +46,18 @@ def main() -> None:
     parser.add_argument("--output", default="/home/user/logs/overlap_coarse_outputs.jsonl")
     args = parser.parse_args()
 
-    coarse_df = load_docent_coarse()
-    generation_reference_pairs = set()
-    for _, row in coarse_df.iterrows():
-        reference = row["reference"]
-        for key in ["model1", "model2"]:
-            generation_reference_pairs.add(
-                (f"{row['uuid']}-{row[key]}", row[f"{key}_generation"], reference)
-            )
+    generation_reference_pairs = {
+        (item["generation"], item["reference"]) for item in load_descriptions()
+    }
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w") as f:
-        for key, generation, reference in sorted(generation_reference_pairs, key=itemgetter(0)):
+        for generation, reference in sorted(generation_reference_pairs):
             scores = overlap_scores(generation, reference)
             f.write(
                 json.dumps(
                     {
-                        "key": key,
                         "generation": generation,
                         "reference": reference,
                         **scores,

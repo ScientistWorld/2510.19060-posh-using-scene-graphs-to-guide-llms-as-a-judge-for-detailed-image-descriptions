@@ -1,26 +1,53 @@
 {
   "metadata": {
     "slice": "train",
-    "split": "docent_coarse_label_stratified_sha256_even_rows",
-    "method_outputs_glob": "/home/user/logs/posh_coarse_outputs.jsonl"
+    "split": "docent_coarse_artwork_split_60_test_40_train",
+    "n_pairs": 240,
+    "n_artworks": 40,
+    "scored_metrics": [
+      "mistakes_wg_spearman",
+      "mistakes_wg_kendall",
+      "omissions_wg_spearman",
+      "omissions_wg_kendall",
+      "overall_wg_spearman",
+      "overall_wg_kendall"
+    ],
+    "unscored_diagnostics": [
+      "mistakes_acc",
+      "mistakes_spearman",
+      "mistakes_kendall",
+      "omissions_acc",
+      "omissions_spearman",
+      "omissions_kendall",
+      "overall_acc",
+      "overall_spearman",
+      "overall_kendall"
+    ],
+    "constraint_alpha": 0.05
   },
   "experiments": {
     "coarse_docent": {
       "results": {
         "posh": {
-          "mistakes_acc": 59.682539682539684,
-          "mistakes_balanced_acc": 51.31898697116088,
-          "mistakes_spearman": 0.5251997694976468,
-          "mistakes_kendall": 0.4115694660438052,
-          "omissions_acc": 60.0,
-          "omissions_balanced_acc": 51.572988415093675,
-          "omissions_spearman": 0.5550876260583955,
-          "omissions_kendall": 0.43321160812971443,
-          "overall_acc": 69.2063492063492,
-          "overall_balanced_acc": 53.67717025325721,
-          "overall_spearman": 0.564830875083199,
-          "overall_kendall": 0.4370943985672945
+          "mistakes_wg_spearman": 0.23819276380647084,
+          "mistakes_wg_kendall": 0.1832887602347453,
+          "omissions_wg_spearman": 0.2409189796429941,
+          "omissions_wg_kendall": 0.2115472163319874,
+          "overall_wg_spearman": 0.20353513402656595,
+          "overall_wg_kendall": 0.1688526052062451,
+          "mistakes_acc": 62.916666666666664,
+          "mistakes_spearman": 0.5112317137299827,
+          "mistakes_kendall": 0.3994733306918165,
+          "omissions_acc": 61.25000000000001,
+          "omissions_spearman": 0.5432285538711173,
+          "omissions_kendall": 0.4160960178790944,
+          "overall_acc": 70.83333333333334,
+          "overall_spearman": 0.583675729059963,
+          "overall_kendall": 0.4562552711841869
         }
+      },
+      "_status": {
+        "posh": "ok"
       }
     }
   }

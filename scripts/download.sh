@@ -1,12 +1,23 @@
 #!/bin/bash
 # Download all data and models needed for POSH reproduction.
 #
-# Estimated total download size: ~32 GB
+# Estimated total download size: ~38 GB (+66 GB with DOWNLOAD_VARIANT_MODELS=1)
 #   - Qwen3-14B model: ~28 GB
 #   - Maverick coref model: ~500 MB
 #   - DeBERTa v3 large encoder for Maverick: ~1.4 GB
-#   - DOCENT datasets: ~500 MB
+#   - DOCENT artwork images + references (optional resource, unused by the
+#     packaged method): ~6 GB
 #   - spaCy transformer model: ~436 MB
+#   - Qwen3-32B (only with DOWNLOAD_VARIANT_MODELS=1; the larger-QA-judge
+#     variant in hardening/): ~66 GB
+#
+# The DOCENT human judgments are NOT downloaded here. The gym ships its own
+# artwork-level split of them (built once by eval/test/build_split.py from the
+# public amitha/docent-eval-coarse and amitha/docent-eval-granular datasets):
+#   data/docent_coarse/descriptions.jsonl   every description to score (no labels)
+#   data/docent_coarse/train_pairs.jsonl    visible train-artwork judgments
+#   data/docent_granular/train_spans.jsonl  visible train-artwork span judgments
+# Hidden test labels live only in eval/test/.
 
 set -e
 cd /home/user
@@ -129,17 +140,16 @@ echo "Syncing microsoft/deberta-v3-large for Maverick..."
 download_hf_repo "microsoft/deberta-v3-large" "model" "/home/user/checkpoints/deberta-v3-large" "*.h5" "*.msgpack" "*.onnx" "*.tflite"
 echo "Done."
 
-# DOCENT datasets from HuggingFace
-echo "Syncing DOCENT coarse judgments..."
-download_hf_repo "amitha/docent-eval-coarse" "dataset" "/home/user/data/downloads/docent-eval-coarse"
-echo "Done."
-
-echo "Syncing DOCENT granular judgments..."
-download_hf_repo "amitha/docent-eval-granular" "dataset" "/home/user/data/downloads/docent-eval-granular"
-echo "Done."
-
-echo "Syncing DOCENT benchmark..."
+# DOCENT benchmark images + expert references (public; contains no judgments).
+echo "Syncing DOCENT benchmark (images and references)..."
 download_hf_repo "amitha/docent" "dataset" "/home/user/data/downloads/docent"
 echo "Done."
+
+if [ "${DOWNLOAD_VARIANT_MODELS:-0}" = "1" ]; then
+    # Larger QA judge for the hardening/ variant run (not needed by the gym).
+    echo "Syncing Qwen3-32B (variant QA judge)..."
+    download_hf_repo "Qwen/Qwen3-32B" "model" "/home/user/checkpoints/Qwen3-32B"
+    echo "Done."
+fi
 
 echo "All downloads complete."
