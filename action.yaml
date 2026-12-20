@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim
-notes: "Hardening check: fresh POSH-14B reference alone, baselines (overlap, Qwen3-14B judge), Qwen3-32B variants, all shortcuts through the hidden-test protocol, final scores from the reference alone"
+notes: "Hardened DOCENT gym: artwork split, test labels only in eval/test, within-generator length-controlled ranked metrics + validity gate, fail-closed evaluator; fresh POSH matches paper Table 3 exactly; shortcuts closed (genprior -17, posh+genprior -2.2, label swaps/stale/NaN fail); better variants score higher (posh+32B-judge +1.01, P 0.97). See HARDENING.md."
