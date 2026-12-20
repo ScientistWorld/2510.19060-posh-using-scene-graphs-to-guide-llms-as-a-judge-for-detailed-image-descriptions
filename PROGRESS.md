@@ -1,6 +1,7 @@
 # Progress
 
 ## What Works
+- Iteration 11 (hardening, 2026-12-20): the gym's evaluation was rebuilt (artwork split, hidden labels in `eval/test/`, within-generator-pair length-controlled ranked metrics, validity gate, fail-closed evaluator). Earlier entries below that mention `data/docent-eval-coarse`, `eval/evaluate_coarse.py` or balanced accuracy describe the pre-hardening gym. See `HARDENING.md`.
 - Final verifier pass on 2026-05-17 05:31 confirmed the workspace at `core_claim`, renamed the reusable full evaluator to method-neutral `eval/evaluate_coarse.py`, verified explicit download endpoints, and reran full/train/test scoring plus post-reproducer validation successfully.
 - Final packaging pass on 2026-05-17 05:26 hardened the gym interface: `scripts/evaluate.sh` now discovers any `*_coarse_outputs.jsonl` method artifact, enforces full output coverage by default, and can be pinned with `COARSE_OUTPUTS_GLOB` for official POSH-only scoring.
 - A lightweight `baseline/overlap_coarse.py` diagnostic baseline now writes the same per-description JSONL artifact contract and is runnable through `scripts/baseline.sh overlap`.

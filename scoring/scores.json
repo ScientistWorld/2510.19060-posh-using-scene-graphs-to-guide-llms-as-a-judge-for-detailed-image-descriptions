@@ -28,46 +28,12 @@
   "experiments": {
     "coarse_docent": {
       "results": {
-        "direct_judge": {
-          "mistakes_wg_spearman": 0.19693527333372127,
-          "mistakes_wg_kendall": 0.1503386779767644,
-          "omissions_wg_spearman": 0.16899159459006274,
-          "omissions_wg_kendall": 0.12398284555744683,
-          "overall_wg_spearman": 0.2314585878863769,
-          "overall_wg_kendall": 0.1813198586055158,
-          "mistakes_acc": 59.583333333333336,
-          "mistakes_spearman": 0.3959350224563733,
-          "mistakes_kendall": 0.2996768088384526,
-          "omissions_acc": 55.00000000000001,
-          "omissions_spearman": 0.3743228780029028,
-          "omissions_kendall": 0.278499621968698,
-          "overall_acc": 65.41666666666667,
-          "overall_spearman": 0.45645058642715963,
-          "overall_kendall": 0.3518706441371399
-        },
-        "overlap": {
-          "mistakes_wg_spearman": 0.015378235415864057,
-          "mistakes_wg_kendall": 0.009697489060470512,
-          "omissions_wg_spearman": 0.2448145287154797,
-          "omissions_wg_kendall": 0.21867441289332046,
-          "overall_wg_spearman": 0.14039378946573336,
-          "overall_wg_kendall": 0.10305952827865655,
-          "mistakes_acc": 44.166666666666664,
-          "mistakes_spearman": 0.3208904973672685,
-          "mistakes_kendall": 0.24600763941252665,
-          "omissions_acc": 58.333333333333336,
-          "omissions_spearman": 0.5408035952656955,
-          "omissions_kendall": 0.4179795486030378,
-          "overall_acc": 58.75,
-          "overall_spearman": 0.48705397091131425,
-          "overall_kendall": 0.37157507451575567
-        },
         "posh": {
-          "mistakes_wg_spearman": 0.24739510135516757,
+          "mistakes_wg_spearman": 0.24739510135516748,
           "mistakes_wg_kendall": 0.19104917169476424,
-          "omissions_wg_spearman": 0.25635678100911685,
+          "omissions_wg_spearman": 0.2563567810091168,
           "omissions_wg_kendall": 0.2209713498105076,
-          "overall_wg_spearman": 0.2069265070652057,
+          "overall_wg_spearman": 0.20692650706520574,
           "overall_wg_kendall": 0.17169335261878488,
           "mistakes_acc": 62.5,
           "mistakes_spearman": 0.5157288741144307,
@@ -81,8 +47,6 @@
         }
       },
       "_status": {
-        "direct_judge": "ok",
-        "overlap": "ok",
         "posh": "ok"
       }
     }

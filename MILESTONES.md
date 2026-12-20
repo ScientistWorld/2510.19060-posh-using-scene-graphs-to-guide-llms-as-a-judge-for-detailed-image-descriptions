@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-12-20] - core_claim (iteration 11, hardening)
+- Rebuilt the hidden test: artwork-level split (60 test / 40 train artworks), labels only in `eval/`, ranked metrics are within-generator-pair, word-count-controlled Spearman/Kendall per dimension, with a pooled-validity gate and fail-closed scoring. See `HARDENING.md`.
+- Fresh POSH-14B rerun reproduces the paper's Table 3 exactly on all 600 pairs (Spearman 0.519/0.581/0.599); test wg Spearman 0.285/0.284/0.264.
+- Qwen3-32B variants and every red-team shortcut were replayed through the hidden-test protocol (`hardening/results/`).
+
 ### [2026-05-17 05:31] - core_claim
 - Final verifier confirmed the `core_claim` milestone remains justified.
 - Renamed the reusable full evaluator to method-neutral `eval/evaluate_coarse.py` and removed remaining method-specific evaluator comments.

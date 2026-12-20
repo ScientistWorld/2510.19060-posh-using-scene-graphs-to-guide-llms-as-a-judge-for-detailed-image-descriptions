@@ -4,8 +4,9 @@
 #   1. POSH (the paper's method, Qwen3-14B QA) on every DOCENT coarse description,
 #      alone on the GPU
 #   2. the gym baselines (unigram overlap; plain Qwen3-14B LLM-as-a-Judge)
-#   3. with RUN_HARDENING=1 (default here): the larger-judge variants and every
-#      shortcut through the hidden-test protocol (hardening/run_all.sh)
+#   3. with RUN_HARDENING=1 (off by default; set it to replay the hardening
+#      study): the Qwen3-32B variants and every shortcut through the
+#      hidden-test protocol (hardening/run_all.sh)
 #   4. scoring/scores_train.json, scores_test.json and scores.json regenerated
 #      from the reference outputs alone
 #
@@ -16,7 +17,7 @@ cd /home/user
 export PYTHONUNBUFFERED=1
 mkdir -p logs scoring hardening/outputs hardening/results/job_logs
 
-RUN_HARDENING=${RUN_HARDENING:-1}
+RUN_HARDENING=${RUN_HARDENING:-0}
 OUTS=hardening/outputs
 
 echo "=== GPU check ==="
@@ -77,8 +78,10 @@ if [ "$RUN_HARDENING" = "1" ]; then
     bash hardening/run_all.sh
 fi
 
-# 4. official scores from the reference alone
-rm -rf logs/*_coarse_outputs.jsonl
+# 4. official scores from the reference alone (the hardening harness restores
+#    the workspace snapshot, which may remove logs/)
+mkdir -p logs
+rm -f logs/*_coarse_outputs.jsonl
 cp "$OUTS/posh_coarse_outputs.jsonl" logs/posh_coarse_outputs.jsonl
 bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh

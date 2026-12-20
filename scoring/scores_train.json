@@ -29,21 +29,21 @@
     "coarse_docent": {
       "results": {
         "posh": {
-          "mistakes_wg_spearman": 0.23819276380647084,
-          "mistakes_wg_kendall": 0.1832887602347453,
-          "omissions_wg_spearman": 0.2409189796429941,
-          "omissions_wg_kendall": 0.2115472163319874,
-          "overall_wg_spearman": 0.20353513402656595,
-          "overall_wg_kendall": 0.1688526052062451,
-          "mistakes_acc": 62.916666666666664,
-          "mistakes_spearman": 0.5112317137299827,
-          "mistakes_kendall": 0.3994733306918165,
-          "omissions_acc": 61.25000000000001,
-          "omissions_spearman": 0.5432285538711173,
-          "omissions_kendall": 0.4160960178790944,
+          "mistakes_wg_spearman": 0.24739510135516748,
+          "mistakes_wg_kendall": 0.19104917169476424,
+          "omissions_wg_spearman": 0.2563567810091168,
+          "omissions_wg_kendall": 0.2209713498105076,
+          "overall_wg_spearman": 0.20692650706520574,
+          "overall_wg_kendall": 0.17169335261878488,
+          "mistakes_acc": 62.5,
+          "mistakes_spearman": 0.5157288741144307,
+          "mistakes_kendall": 0.4030023195402496,
+          "omissions_acc": 60.416666666666664,
+          "omissions_spearman": 0.545432679516224,
+          "omissions_kendall": 0.4173058337868646,
           "overall_acc": 70.83333333333334,
-          "overall_spearman": 0.583675729059963,
-          "overall_kendall": 0.4562552711841869
+          "overall_spearman": 0.5853491531878244,
+          "overall_kendall": 0.45690665731240554
         }
       },
       "_status": {
